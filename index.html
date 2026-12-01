@@ -541,6 +541,7 @@ body.locked>*:not(#gate):not(#snack):not(script){display:none!important}
 .sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
 .sh-tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);min-width:0;transition:background .2s ease,border-color .2s ease}
 .sh-tile.wide{grid-column:span 2}
+.elset{margin-top:10px;font-size:.92rem}.elset summary{cursor:pointer;color:var(--muted)}.elset[open] summary{margin-bottom:10px}.elset-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}.elset-g small{display:block;font-size:.75rem;margin-top:2px}
 .prn-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;width:100%}.prn-head h3{margin:2px 0 0;font:700 1.5rem var(--f-display)}
 .prn-spec{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.prn-spec b{color:var(--fg)}
 .prn-mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;width:100%;margin-top:14px}
@@ -3040,13 +3041,25 @@ const Smart=(function(){
     EP.key=key;EP.busy=true;EP.err="";EP.data=null;const url=`https://www.elprisetjustnu.se/api/v1/prices/${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}_SE4.json`;
     fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const h=Array.from({length:24},()=>[]);a.forEach(x=>{const t=new Date(x.time_start);h[t.getHours()].push(x.SEK_per_kWh*100)});EP.data=h.map(v=>v.length?v.reduce((p,q)=>p+q,0)/v.length:null)})
       .catch(()=>{EP.err="Kunde inte hämta elpriset just nu."}).finally(()=>{EP.busy=false;refresh()});return EP}
+  // Totalpris: spot + elhandelns påslag + elnätets överföring + energiskatt, sedan moms. Allt i öre/kWh exkl. moms.
+  const ELC=()=>Object.assign({on:true,pa:0,nat:0,skatt:36,moms:25},store.get("elcost",{}));
+  function elView(){const e=elpris(),c=ELC();if(!e.data||!c.on)return e;
+    return Object.assign({},e,{data:e.data.map(v=>v==null?null:(v+(+c.pa||0)+(+c.nat||0)+(+c.skatt||0))*(1+(+c.moms||0)/100)),total:true})}
+  function elSetHTML(){const c=ELC(),f=(k,l,h)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="decimal" step="0.1" data-elc="${k}" value="${esc(String(c[k]))}">${h?`<small class="muted">${h}</small>`:""}</label>`;
+    return `<details class="elset"><summary>${c.on?"Visar totalpris med skatt, avgifter och moms":"Visar spotpris utan skatt och avgifter"} · <u>Ändra</u></summary>
+      <label class="chk"><input type="checkbox" data-elc="on"${c.on?" checked":""}><span>Visa totalpris (det du faktiskt betalar per kWh)</span></label>
+      <div class="elset-g">${f("pa","Elhandelns påslag, öre/kWh","Står på elfakturan, exkl. moms")}${f("nat","Elnätets överföringsavgift, öre/kWh","Står på nätfakturan, exkl. moms")}${f("skatt","Energiskatt, öre/kWh","36,0 öre 2026, exkl. moms")}${f("moms","Moms, %","")}</div>
+      <p class="muted" style="margin:0;font-size:.85rem">Fasta avgifter per månad (abonnemang och nätets fasta avgift) ingår inte i timpriset.</p></details>`}
+  document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.elc==null)return;const c=ELC();
+    c[t.dataset.elc]=t.type==="checkbox"?t.checked:(parseFloat(String(t.value).replace(",","."))||0);store.set("elcost",c);
+    const d=t.closest("details");const op=d&&d.open;refresh();if(typeof Dash!=="undefined"&&Dash.repaint)Dash.repaint();if(op){const nd=document.querySelector("details.elset");if(nd)nd.open=true}});
   function cheapest(h,from,len){let best=null;for(let i=from;i+len<=24;i++){const s=h.slice(i,i+len);if(s.some(x=>x==null))continue;const t=s.reduce((a,b)=>a+b,0);if(!best||t<best.t)best={i,t}}return best}
-  function elHTML(big){const e=elpris(),h=e.data,now=new Date().getHours();
-    if(!h)return `<div class="elbox"><p class="note">${e.err||"Hämtar dagens elpris …"}</p></div>`;
+  function elHTML(big){const e=elView(),h=e.data,now=new Date().getHours();
+    if(!h)return `<div class="elbox"><p class="note">${e.err||"Hämtar dagens elpris …"}</p>${elSetHTML()}</div>`;
     const cur=h[now],min=Math.min(...h.filter(x=>x!=null)),max=Math.max(...h.filter(x=>x!=null)),c3=cheapest(h,now,3),lvl=cur<=min+(max-min)*.33?"ok":cur>=min+(max-min)*.66?"late":"soon";
-    return `<div class="elbox${big?" big":""}"><div class="elnow"><div><small>Elpris just nu · SE4</small><b>${Math.round(cur)} <span>öre/kWh</span></b></div><span class="st ${lvl}">${lvl==="ok"?"Billigt":lvl==="late"?"Dyrt":"Mellan"}</span></div>`+
+    return `<div class="elbox${big?" big":""}"><div class="elnow"><div><small>Elpris just nu · SE4${e.total?" · totalpris":" · spotpris"}</small><b>${Math.round(cur)} <span>öre/kWh</span></b></div><span class="st ${lvl}">${lvl==="ok"?"Billigt":lvl==="late"?"Dyrt":"Mellan"}</span></div>`+
       `<div class="elbars">${h.map((v,i)=>`<i class="${i===now?"now":""}${i<now?" past":""}" style="height:${v==null?0:Math.max(4,(v-Math.min(0,min))/(max-Math.min(0,min)||1)*100)}%" title="${String(i).padStart(2,"0")}:00 · ${v==null?"–":Math.round(v)} öre"></i>`).join("")}</div><div class="elaxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`+
-      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt). Spotpris utan moms, nätavgift och påslag.</p>`:"")+`</div>`}
+      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt).</p>`:"")+elSetHTML()+`</div>`}
 
   // Visningsläge: dina enheter, simulerade tills Home Assistant är på plats
   const DEMO=()=>({
@@ -3248,7 +3261,7 @@ const Smart=(function(){
   V.addEventListener("input",e=>{if(gEd&&e.target.id==="g-name")gEd.name=e.target.value});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elpris(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
+  return{route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
 /* ---------- iPad-vy på väggen ---------- */
