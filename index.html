@@ -573,6 +573,7 @@ body.locked>*:not(#gate):not(#snack):not(script){display:none!important}
 .lb-txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;box-sizing:border-box;padding:0 5.7%;line-height:1.2;font-family:"Plus Jakarta Sans",Helvetica,Arial,sans-serif;font-weight:500;color:#46505c;white-space:nowrap;letter-spacing:-.01em}.lb-txt .b{font-weight:800;color:#141c24}.lb-txt.fr{border:max(1px,.57cqw) solid #141c24;border-radius:4.6cqw;margin:4.3cqw;height:calc(100% - 8.6cqw);width:calc(100% - 8.6cqw);padding:0 5%}.lb-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sh-ged{margin-bottom:16px}.sh-gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.sh-gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px}.sh-tile.grp{border-style:dashed}.sh-gname{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px}.sh-gname span{font-size:.78rem;color:var(--accent);font-weight:600}.sh-gm{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}.sh-gmr{display:flex;flex-direction:column;gap:4px}.sh-gmh{display:flex;align-items:center;gap:10px}.sh-gmh span{flex:1;min-width:0;font-weight:600}.sh-gmh small{color:var(--muted)}.sh-gnote{font-size:.85rem;margin:4px 0 0}.sh-tile.grp.on{border-style:solid}
 @media (max-width:420px){.sh-tile.wide{grid-column:span 1}}
+@media (max-width:430px){.back span{display:none}.back{padding:7px 10px}.top-in{gap:8px}}
 .sh-tile b{font:700 1.02rem/1.25 var(--f-display);overflow-wrap:anywhere}
 .sh-tile small{color:var(--muted);font-size:.82rem}
 .sh-tile.on{background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
@@ -653,6 +654,11 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .d-rr{display:flex;align-items:center;gap:8px;flex:none}.d-rr .delq{min-height:34px;min-width:38px;padding:0 8px}.d-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}.d-row small{color:var(--muted)}
 .d-demo{grid-column:1/-1;text-align:center;font-size:.75rem;color:var(--muted);letter-spacing:.04em;margin:4px 0 0}
 
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.st-card{display:flex;flex-direction:column;gap:10px;min-width:0}.st-h{display:flex;gap:12px;align-items:flex-start}.st-h p{margin:2px 0 0;font-size:.9rem}.st-h .sh-ic{flex:none}
+.st-card .eyebrow{margin:0}.st-ok{margin:0;font-weight:600;color:var(--muted)}.st-ok.on{color:var(--ok)}
+.st-list{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.st-ev{display:flex;flex-direction:column;gap:8px}.st-ev small{font-weight:400}
+.st-card pre{max-height:240px;overflow:auto;margin:0}.st-d summary{cursor:pointer;font-weight:600;margin-bottom:8px}.st-card .elset{border:0;padding:0}
 /* väggvyn */
 .mv .mv-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:6px}.mv .mv-row .fld{flex:0 0 auto}.mv .mv-row input[type=time]{min-width:7.5em}
 .mv-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.mv-days button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:700 .85rem var(--f-ui);cursor:pointer}
@@ -768,6 +774,7 @@ body.walling .rail,body.locked .rail{display:none!important}
     <nav class="crumbs" id="crumbs" aria-label="Var du är"></nav>
     <span class="sp"></span>
     <button class="themebtn syncbtn" id="syncbtn" data-go="synk" data-state="off" aria-label="Synk mellan era enheter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg><i></i></button>
+    <button class="themebtn" id="setbtn" data-go="installningar" aria-label="Inställningar" title="Inställningar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="themebtn" id="themebtn" aria-label="Byt mellan ljust och mörkt"></button>
     <button class="back" id="back" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Tillbaka</span></button>
   </div>
@@ -911,6 +918,7 @@ body.walling .rail,body.locked .rail{display:none!important}
   <section class="page" id="v-smart" hidden></section>
   <section id="v-wall" hidden></section>
   <section class="page" id="v-sync" hidden></section>
+  <section class="page" id="v-set" hidden></section>
 </main>
 
 <div id="print-area"></div>
@@ -945,6 +953,8 @@ const I={
  text:'<path d="M4 18 8.5 6 13 18M5.7 14h5.6"/><circle cx="17" cy="14.5" r="2.7"/><path d="M19.7 11.5V18"/>',
  hanger:'<path d="M10 6.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.4-.6.8V10"/><path d="M12 10l-8.5 6.2c-.8.6-.4 1.8.6 1.8h15.8c1 0 1.4-1.2.6-1.8z"/>',
  frame:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h16M10 4v16" stroke-dasharray="2 2.2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
  maze:'<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h11M9 15h12M9 9v6M15 3v6"/>',
  list:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.3 4.8M3.5 12l1.3 1.3 2.5-2.5"/><rect x="3.6" y="16.6" width="2.8" height="2.8" rx=".5"/>',
@@ -1010,7 +1020,7 @@ const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]||""
   let t=store.get("theme","auto");apply(t);
   const draw=()=>{b.innerHTML=t==="auto"?AUTO:t==="dark"?MOON:ico("sun");b.title=LBL[t];b.setAttribute("aria-label",LBL[t]+". Tryck för att byta.")};draw();
   b.onclick=()=>{t=t==="auto"?"light":t==="light"?"dark":"auto";apply(t);store.set("theme",t);draw()}})();
-const VIEWS=["#v-home","#v-print","#v-tool","#v-garage","#v-box","#v-lbl","#v-kids","#v-house","#v-budget","#v-smart","#v-wall","#v-sync"];
+const VIEWS=["#v-home","#v-print","#v-tool","#v-garage","#v-box","#v-lbl","#v-kids","#v-house","#v-budget","#v-smart","#v-wall","#v-sync","#v-set"];
 function showView(x){VIEWS.forEach(y=>$(y).hidden=y!==x)}
 function crumbs(parts){
   $("#crumbs").innerHTML=parts.map((p,i)=>i<parts.length-1?`<a href="#${p[1]}">${esc(p[0])}</a><span aria-hidden="true">/</span>`:`<span>${esc(p[0])}</span>`).join("");
@@ -1018,7 +1028,7 @@ function crumbs(parts){
 }
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g||g.disabled)return;const m=g.dataset.go;if(location.hash.slice(1)===m)route();else location.hash=m});
 window.addEventListener("hashchange",route);
-const LEGACY={fritext:"t-text",kemtvatt:"t-text",test:"t-etiketter",installningar:"t-etiketter","t-kemtvatt":"t-text","t-test":"t-etiketter"};
+const LEGACY={fritext:"t-text",kemtvatt:"t-text",test:"t-etiketter","t-kemtvatt":"t-text","t-test":"t-etiketter"};
 function route(){
   document.body.classList.remove("walling");
   const m=decodeURIComponent(location.hash.slice(1));
@@ -1036,6 +1046,7 @@ function route(){
   else if(m==="budget"){showView("#v-budget");Budget.route()}
   else if(m==="smart"){showView("#v-smart");Smart.route()}
   else if(m==="synk"){showView("#v-sync");Sync.route()}
+  else if(m==="installningar"){showView("#v-set");Smart.settings()}
   else if(m==="vagg"){showView("#v-wall");document.body.classList.add("walling");Dash.show($("#v-wall"));return}
   else{showView("#v-home");crumbs([["Hem",""]]);renderHome()}
   window.scrollTo(0,0);
@@ -3076,11 +3087,11 @@ const Smart=(function(){
     const d=t.closest("details");const op=d&&d.open;refresh();if(typeof Dash!=="undefined"&&Dash.repaint)Dash.repaint();if(op){const nd=document.querySelector("details.elset");if(nd)nd.open=true}});
   function cheapest(h,from,len){let best=null;for(let i=from;i+len<=24;i++){const s=h.slice(i,i+len);if(s.some(x=>x==null))continue;const t=s.reduce((a,b)=>a+b,0);if(!best||t<best.t)best={i,t}}return best}
   function elHTML(big){const e=elView(),h=e.data,now=new Date().getHours();
-    if(!h)return `<div class="elbox"><p class="note">${e.err||"Hämtar dagens elpris …"}</p>${elSetHTML()}</div>`;
+    if(!h)return `<div class="elbox"><p class="note">${e.err||"Hämtar dagens elpris …"}</p></div>`;
     const cur=h[now],min=Math.min(...h.filter(x=>x!=null)),max=Math.max(...h.filter(x=>x!=null)),c3=cheapest(h,now,3),lvl=cur<=min+(max-min)*.33?"ok":cur>=min+(max-min)*.66?"late":"soon";
     return `<div class="elbox${big?" big":""}"><div class="elnow"><div><small>Elpris just nu · SE4${e.total?" · totalpris":" · spotpris"}</small><b>${Math.round(cur)} <span>öre/kWh</span></b></div><span class="st ${lvl}">${lvl==="ok"?"Billigt":lvl==="late"?"Dyrt":"Mellan"}</span></div>`+
       `<div class="elbars">${h.map((v,i)=>`<i class="${i===now?"now":""}${i<now?" past":""}" style="height:${v==null?0:Math.max(4,(v-Math.min(0,min))/(max-Math.min(0,min)||1)*100)}%" title="${String(i).padStart(2,"0")}:00 · ${v==null?"–":Math.round(v)} öre"></i>`).join("")}</div><div class="elaxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`+
-      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt).</p>`:"")+elSetHTML()+`</div>`}
+      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt).</p>`:"")+`<p class="muted" style="margin:0;font-size:.85rem">${ELC().on?"Totalpris med skatt, avgifter och moms":"Spotpris utan skatt och avgifter"} · <button class="linkb" data-go="installningar">Ändra</button></p></div>`}
 
   // Visningsläge: dina enheter, simulerade tills Home Assistant är på plats
   const DEMO=()=>({
@@ -3096,13 +3107,13 @@ const Smart=(function(){
   function haLoad(){if(!live())return;haCall("/api/states").then(s=>{haStates=s;haErr=""}).catch(e=>{haErr="Kunde inte nå Home Assistant ("+e.message+"). Kolla adressen och nyckeln."}).finally(render)}
 
   // --- Home Assistant live via WebSocket ---
-  let diag="",probe="",ws=null,wsId=1,wsState="off",wsMsg="",haMap={},areas={},devArea={},devs={},entReg={},pend={},rTimer=0,retry=0,edit=false;
+  let phones=[],diag="",probe="",ws=null,wsId=1,wsState="off",wsMsg="",haMap={},areas={},devArea={},devs={},entReg={},pend={},rTimer=0,retry=0,edit=false;
   let hidden=new Set(store.get("ha-hidden",[]));const saveHidden=()=>store.set("ha-hidden",[...hidden]);
   const base=()=>HA.url.trim().replace(/\/+$/,"");
   function send(o){return new Promise((ok,no)=>{if(!ws||ws.readyState!==1)return no(new Error("Inte ansluten till Home Assistant"));const id=wsId++;o.id=id;pend[id]={ok,no};ws.send(JSON.stringify(o))})}
   let gEd=null,gOpen="";const GR=()=>store.get("ha-groups",[]),saveGR=g=>store.set("ha-groups",g);
   const dragging=()=>{const a=document.activeElement;return a&&(a.type==="range"||(gEd&&a.closest&&a.closest(".sh-ged")))};
-  function soon(){clearTimeout(rTimer);rTimer=setTimeout(()=>{if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody();if(typeof Dash!=="undefined")Dash.repaint()},250)}
+  function soon(){clearTimeout(rTimer);rTimer=setTimeout(()=>{if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody();if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
   function haConnect(){if(!live())return;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}
     if(location.protocol==="https:"&&/^http:/i.test(base())){wsState="err";wsMsg="Adressen måste börja med https:// när Hemma öppnas från webben. Använd Tailscale-adressen som slutar på .ts.net.";render();return}
     if(retry<3){wsState="busy";wsMsg=""}
@@ -3115,7 +3126,8 @@ const Smart=(function(){
         Promise.all([send({type:"get_states"}),send({type:"config/area_registry/list"}),send({type:"config/device_registry/list"}),send({type:"config/entity_registry/list"})]).then(([st,ar,dv,en])=>{
           haMap={};(st||[]).forEach(x=>haMap[x.entity_id]=x);areas={};(ar||[]).forEach(a=>areas[a.area_id]=a.name);devArea={};devs={};(dv||[]).forEach(d=>{devArea[d.id]=d.area_id;devs[d.id]=d});entReg={};(en||[]).forEach(e=>entReg[e.entity_id]=e);
           wsState="ok";wsMsg="";render();if(typeof Dash!=="undefined")Dash.repaint();syncSched()}).catch(e=>{wsState="err";wsMsg=e.message;render()});
-        send({type:"subscribe_events",event_type:"state_changed"}).catch(()=>{});return}
+        send({type:"subscribe_events",event_type:"state_changed"}).catch(()=>{});
+        send({type:"get_services"}).then(sv=>{phones=Object.keys((sv&&sv.notify)||{}).filter(k=>k.startsWith("mobile_app_"));setSig()}).catch(()=>{});return}
       if(m.type==="event"&&m.event&&m.event.data){const d=m.event.data;if(d.new_state)haMap[d.entity_id]=d.new_state;else delete haMap[d.entity_id];soon();return}
       if(m.type==="result"&&pend[m.id]){const q=pend[m.id];delete pend[m.id];m.success?q.ok(m.result):q.no(new Error((m.error&&m.error.message)||"Home Assistant svarade med ett fel"))}};
     sk.onclose=ev=>{if(ws!==sk)return;ws=null;diag=`WebSocket ${opened?"öppnades":"öppnades aldrig"}${gotReq?", fick svar":""}, kod ${ev&&ev.code||"?"}`;Object.values(pend).forEach(q=>q.no(new Error("Anslutningen bröts")));pend={};if(retry>=99)return;retry++;
@@ -3222,7 +3234,7 @@ actions:
           <label class="chk"><input type="checkbox" data-mvon="${e}" data-u="${isU?1:0}"${sch?" checked":""}><span>Schema på</span></label></div>
         ${isU?"":`<div class="mv-days" role="group" aria-label="Dagar">${"MTOTFLS".split("").map((l,i)=>`<button type="button" data-mvday="${e}" data-d="${i+1}" aria-pressed="${(cf.d||"12345").includes(String(i+1))}" aria-label="${DAYN[i]}">${l}</button>`).join("")}</div>`}
         <p class="mv-st">${stx}</p></div>`};
-    return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Bilar och ute</h2><span class="muted">${t!=null?`${String(Math.round(t)).replace("-","−")}° ute just nu`:""}</span></div>${setupHTML()}
+    return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Bilar och ute</h2><span class="muted">${t!=null?`${String(Math.round(t)).replace("-","−")}° ute just nu`:""}</span></div>${haMap[SCH_E]&&autoEnt()&&autoEnt().state!=="off"?"":`<div class="loan"><span>Schemat är inte inkopplat än. Det görs en gång under Inställningar.</span><button class="btn sm pri" data-go="installningar">Koppla in</button></div>`}
       <div class="sh-grid">${H.map(x=>card(x,false)).join("")}${U.map(x=>card(x,true)).join("")}</div>
       ${H.length?`<p class="muted mv-rule">Tumregel: över +10° behövs ingen motorvärmare, 0 till +10° en halvtimme, 0 till −10° en timme, kallare än −10° två timmar. Värmaren stängs av en halvtimme efter avresetiden om du inte redan dragit ur sladden.</p>`:""}</section>`}
   // --- fontänen ---
@@ -3256,7 +3268,7 @@ actions:
   function alarmCtl(x,wall){const id=x.entity_id,st=x.state,P=PIN();
     const seg=`<div class="seg al-seg">${[["disarmed","Av","alarm_disarm"],["armed_home","Skal","alarm_arm_home"],["armed_away","På","alarm_arm_away"]].map(([s,l,sv])=>`<button type="button" data-halarm="${id}" data-sv="${sv}" aria-pressed="${st===s}">${l}</button>`).join("")}</div>`;
     const pad=pinFor===id?`<form class="al-pin" data-hpin="${id}"><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="${pinNew?"Ny PIN, 4–8 siffror":"PIN-kod"}" aria-label="PIN-kod"><button class="btn sm pri">${pinNew?"Spara PIN":"Stäng av"}</button><button type="button" class="btn sm" data-hpinx>Avbryt</button></form>`:"";
-    const foot=pinFor===id?"":P?`<small>Avlarmning kräver PIN · <button class="linkb" data-hpinset="${id}">byt PIN</button></small>`:`<small><button class="linkb" data-hpinset="${id}">Sätt en PIN-kod</button> så kan ingen stänga av larmet med ett slarvigt tryck</small>`;
+    const foot=pinFor===id?"":P?`<small>Avlarmning kräver PIN-kod</small>`:`<small>Tips: sätt en PIN-kod under <button class="linkb" data-go="installningar">Inställningar</button> så kan ingen stänga av larmet med ett slarvigt tryck</small>`;
     return seg+pad+(wall?"":foot)}
   async function alarmGo(id,sv,b){if(sv!=="alarm_disarm"){call("alarm_control_panel",sv,id);return}
     if(PIN()){pinFor=id;pinNew=false;soon();setTimeout(()=>{const i=document.querySelector(`[data-hpin="${id}"] input`);if(i)i.focus()},300);return}
@@ -3279,6 +3291,118 @@ actions:
     if(d.mvt||d.mvon){const c=SCH(),k=d.u==="1"?"ute":"mv",e_=d.mvt||d.mvon,x=c[k][e_]=c[k][e_]||{t:k==="ute"?"23:00":"07:00",d:"12345",on:false};
       if(d.mvt){x.t=t.value||x.t;x.on=true}else x.on=t.checked;saveSCH(c);soon()}
     if(d.ftn){const f=FT();f[d.ftn]=Math.max(1,parseInt(t.value)||f[d.ftn]);store.set("fontan",f);soon()}});
+
+  // ====== Inställningar: allt som ställs in en gång samlat på ett ställe ======
+  const NT=()=>Object.assign({phones:null,ev:{upplast:true,olast:true,fast:true,robotfel:true,robotklar:false,batteri:true,borta:true,larm:true,varmare:true}},store.get("ha-notify",{}));
+  const EVL=[["upplast","Ytterdörren låses upp","Med namn eller sätt om låset berättar det"],["olast","Dörren står olåst i 10 minuter",""],["fast","Låset har fastnat",""],
+    ["robotfel","Dammsugaren har fastnat eller visar fel",""],["robotklar","Dammsugaren är klar",""],["batteri","Lågt batteri, under 20 %","Lås, sensorer och annat på batteri"],
+    ["borta","En viktig pryl tappar kontakten i 15 minuter","Lås, larm, dammsugare, kameror och motorvärmare"],["larm","Larmet går, slås på eller stängs av","Syns när Yale-larmet är inkopplat"],["varmare","Motorvärmaren har varit på i 3 timmar","Glömt dra ur sladden?"]];
+  const ids=dm=>Object.keys(haMap).filter(id=>id.startsWith(dm+".")&&!(entReg[id]&&(entReg[id].disabled_by)));
+  const batts=()=>Object.values(haMap).filter(x=>x.entity_id.startsWith("sensor.")&&x.attributes&&x.attributes.device_class==="battery"&&!(entReg[x.entity_id]&&entReg[x.entity_id].disabled_by)).map(x=>x.entity_id);
+  const phoneName=k=>{const n=k.replace(/^mobile_app_/,"").replace(/_/g," ");return n.charAt(0).toUpperCase()+n.slice(1)};
+  const myPhones=()=>{const c=NT();return (c.phones||phones).filter(p=>phones.includes(p))};
+  const hsh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36).slice(-4)};
+  function notifyYaml(){const c=NT(),E=c.ev,L=ids("lock"),V=ids("vacuum"),A=ids("alarm_control_panel"),B=batts(),Hs=heaters().map(x=>x.sw.entity_id),
+      imp=[...L,...A,...V,...ids("camera"),...Hs],P=myPhones(),T=[],li=a=>"\n"+a.map(x=>"      - "+x).join("\n");
+    const tr=(on,list,body,id)=>{if(on&&list.length)T.push(`  - trigger: ${body.t||"state"}\n    entity_id:${li(list)}\n${body.x}    id: ${id}`)};
+    tr(E.upplast,L,{x:`    to: unlocked\n`},"upplast");tr(E.olast,L,{x:`    to: unlocked\n    for: "00:10:00"\n`},"olast");tr(E.fast,L,{x:`    to: jammed\n`},"fast");
+    tr(E.robotfel,V,{x:`    to: error\n`},"robotfel");tr(E.robotklar,V,{x:`    from: cleaning\n    to:\n      - returning\n      - docked\n`},"robotklar");
+    tr(E.batteri,B,{t:"numeric_state",x:`    below: 20\n`},"batteri");tr(E.borta,imp,{x:`    to: unavailable\n    for: "00:15:00"\n`},"borta");
+    tr(E.larm,A,{x:`    to: triggered\n`},"larmar");tr(E.larm,A,{x:`    to:\n      - armed_away\n      - armed_home\n      - disarmed\n    from:\n      - armed_away\n      - armed_home\n      - disarmed\n      - arming\n      - pending\n`},"larmlage");
+    tr(E.varmare,Hs,{x:`    to: "on"\n    for: "03:00:00"\n`},"varmare");
+    if(!T.length||!P.length)return null;
+    const body=`description: Skapad i Hemma-appen. Ändra under Inställningar → Notiser i Hemma och klistra in den nya koden här.
+mode: queued
+max: 20
+triggers:
+${T.join("\n")}
+actions:
+  - delay: "{{ 3 if trigger.id == 'upplast' else 0 }}"
+  - variables:
+      namn: "{{ trigger.to_state.name }}"
+      op: "{{ states('sensor.' ~ trigger.entity_id.split('.')[1] ~ '_operator') }}"
+      hur: "{{ state_attr('sensor.' ~ trigger.entity_id.split('.')[1] ~ '_operator', 'method') | default('', true) }}"
+      larmtext: "{{ {'armed_away': 'Larmet är på', 'armed_home': 'Skalskyddet är på', 'disarmed': 'Larmet är avstängt'}.get(trigger.to_state.state, trigger.to_state.state) }}"
+      text: >-
+        {% if trigger.id == 'upplast' %}🔓 {{ namn }} låstes upp{% if op not in ['unknown', 'unavailable', ''] %} av {{ op }}{% endif %}{% if hur %} ({{ {'keypad': 'med kod', 'manual': 'för hand', 'remote': 'via appen', 'autounlock': 'automatiskt', 'tag': 'med bricka'}.get(hur, hur) }}){% endif %}
+        {% elif trigger.id == 'olast' %}🚪 {{ namn }} har stått olåst i 10 minuter
+        {% elif trigger.id == 'fast' %}⚠️ {{ namn }} har fastnat
+        {% elif trigger.id == 'robotfel' %}🤖 {{ namn }} har fastnat eller visar fel{% if trigger.to_state.attributes.error is defined %}: {{ trigger.to_state.attributes.error }}{% endif %}
+        {% elif trigger.id == 'robotklar' %}✨ {{ namn }} är klar
+        {% elif trigger.id == 'batteri' %}🔋 {{ namn }} har {{ trigger.to_state.state }} % kvar
+        {% elif trigger.id == 'borta' %}📴 {{ namn }} har tappat kontakten
+        {% elif trigger.id == 'larmar' %}🚨 LARMET GÅR: {{ namn }}
+        {% elif trigger.id == 'larmlage' %}🛡️ {{ larmtext }}
+        {% elif trigger.id == 'varmare' %}🚗 {{ namn }} har varit på i 3 timmar. Glömt dra ur sladden?
+        {% endif %}
+      bradskande: "{{ trigger.id in ['upplast', 'olast', 'fast', 'larmar'] }}"
+  - repeat:
+      for_each:${P.map(x=>"\n        - "+x).join("")}
+      sequence:
+        - action: "notify.{{ repeat.item }}"
+          data:
+            title: Hemma
+            message: "{{ text | trim }}"
+            data:
+              push:
+                interruption-level: "{{ 'time-sensitive' if bradskande else 'active' }}"
+`;
+    return {tag:hsh(body),yaml:`alias: Hemma – notiser (${hsh(body)})\n`+body}}
+  const notAuto=()=>Object.values(haMap).find(x=>x.entity_id.startsWith("automation.")&&/hemma.*notiser/i.test(nm(x)));
+  let sig="";
+  function setSig(){const a=notAuto(),b=autoEnt(),n=[!!haMap[SCH_E],b&&b.state,a&&nm(a),a&&a.state,phones.join(),wsState].join("|");if(n===sig)return;sig=n;
+    const v=$("#v-set");if(v&&!v.hidden){const f=document.activeElement;if(!(f&&v.contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))paintSet()}}
+  const card=(icon,title,sub,body,id)=>`<section class="card pad st-card"${id?` id="${id}"`:""}><div class="st-h"><span class="sh-ic">${ico(icon)}</span><div><h2 class="hm-h">${title}</h2>${sub?`<p class="muted">${sub}</p>`:""}</div></div>${body}</section>`;
+  const okRow=(ok,t)=>`<p class="st-ok ${ok?"on":""}">${ok?"✓":"•"} ${t}</p>`;
+  function setHAHTML(){const st=!live()?"Inte inkopplat":wsState==="ok"?"Ansluten":wsState==="err"?"Ingen kontakt":"Ansluter …";
+    return card("house","Home Assistant",`Status: <b>${st}</b>${live()&&wsState==="ok"?` · ${Object.keys(haMap).length} saker`:""}`,
+      `${wsState==="err"&&live()?`<p class="note warn">${esc(wsMsg)}</p>`:""}
+      <details class="st-d"${live()?"":" open"}><summary>Adress och nyckel</summary>
+      <label class="fld"><span class="fl">Adress</span><input id="ha-url" value="${esc(HA.url)}" placeholder="https://homeassistant.tailxxxx.ts.net" autocapitalize="off" spellcheck="false" inputmode="url"></label>
+      <label class="fld" style="margin-top:10px"><span class="fl">Nyckel (långlivad åtkomsttoken)</span><input id="ha-token" type="password" value="${esc(HA.token)}" autocomplete="off" spellcheck="false"></label>
+      <ol class="ha-help"><li><b>Adress:</b> Home Assistants adress som slutar på .ts.net.</li><li><b>Nyckel:</b> i Home Assistant, tryck på ditt namn längst ner i menyn → Säkerhet → Långlivade åtkomsttoken → Skapa token. Klistra in den här och ingen annanstans.</li></ol>
+      <div class="acts" style="margin-top:10px"><button class="btn pri" id="ha-save">Spara och koppla</button>${live()?`<button class="btn" id="ha-off">Koppla bort</button>`:""}${live()&&wsState!=="ok"?`<button class="btn" id="ha-retry2">Försök igen</button>`:""}</div></details>
+      <div class="acts" style="margin-top:10px"><button class="btn sm" data-go="smart" id="st-vis">Välj vad som visas i Styr</button></div>`)}
+  function setNotHTML(){if(!live()||wsState!=="ok")return card("bell","Notiser","Koppla in Home Assistant först.","");
+    const c=NT(),P=myPhones(),y=notifyYaml(),a=notAuto(),cur=a&&y&&nm(a).includes("("+y.tag+")");
+    const ph=phones.length?`<div class="st-list">${phones.map(k=>`<label class="chk"><input type="checkbox" data-ntph="${k}"${P.includes(k)?" checked":""}><span>${esc(phoneName(k))}</span></label><button class="btn sm" data-nttest="${k}">Skicka test</button>`).join("")}</div>`
+      :`<p class="note warn">Hittar inga telefoner. Ladda ner appen <b>Home Assistant</b> från App Store på era telefoner, logga in med HA-adressen och tillåt notiser. Sedan dyker de upp här.</p>`;
+    return card("bell","Notiser","Home Assistant skickar notiserna till era telefoner, även när Hemma är stängd.",
+      `<h3 class="eyebrow">Telefoner</h3>${ph}<h3 class="eyebrow" style="margin-top:16px">Skicka notis när</h3>
+      <div class="st-ev">${EVL.map(([k,t,h])=>`<label class="chk"><input type="checkbox" data-ntev="${k}"${c.ev[k]?" checked":""}><span>${t}${h?`<small class="muted"> · ${h}</small>`:""}</span></label>`).join("")}</div>
+      <h3 class="eyebrow" style="margin-top:16px">Koppla in</h3>
+      ${!y?`<p class="muted">Välj minst en telefon och en sak att få notis om.</p>`:a?(cur?okRow(true,"Notiserna är inkopplade och aktuella."+(a.state==="off"?" Men automationen är avstängd i Home Assistant.":"")):`<p class="note warn">Du har ändrat något. Kopiera den nya koden och ersätt den gamla i automationen <b>${esc(nm(a))}</b> (⋮ → Redigera i YAML).</p>`):`<p class="muted">Görs en gång. I Home Assistant: <b>Inställningar → Automationer och scener → Skapa automation → Skapa ny automation</b>. Tryck <b>⋮</b> → <b>Redigera i YAML</b>, radera det som står där, klistra in koden och tryck <b>Spara</b>.</p>`}
+      ${y&&!cur?`<pre class="sync-sql" id="nt-yaml">${esc(y.yaml)}</pre><button class="btn sm pri" id="nt-copy" type="button">Kopiera koden</button>`:""}`,"st-notiser")}
+  function setSchHTML(){if(!live()||wsState!=="ok"||(!heaters().length&&!uteLjus().length))return "";const okH=!!haMap[SCH_E],okA=autoEnt();
+    return card("car","Schema för motorvärmare och utebelysning","Tiderna ställer du in under Styr → Bilar och ute.",
+      okH&&okA?okRow(true,"Schemat är inkopplat."+(okA.state==="off"?" Men automationen är avstängd i Home Assistant, slå på den där.":"")):setupHTML())}
+  function setAlHTML(){const P=PIN(),has=live()&&wsState==="ok"&&ids("alarm_control_panel").length;
+    return card("shield","Larmet",has?"Yale-larmet är inkopplat.":"Larmet syns i Hemma när Yale Smart Alarm CE kan logga in.",
+      `<p class="muted" style="margin:0 0 10px">PIN-koden krävs för att stänga av larmet i Hemma, både i telefonen och på iPaden i hallen. Den sparas krypterad och synkas mellan era enheter.</p>
+      ${pinSet?`<form class="al-pin" id="st-pinf"><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="Ny PIN, 4–8 siffror" aria-label="Ny PIN-kod"><button class="btn sm pri">Spara PIN</button><button type="button" class="btn sm" id="st-pinx">Avbryt</button></form>`
+        :`${okRow(!!P,P?"PIN-kod är satt.":"Ingen PIN-kod satt.")}<div class="acts"><button class="btn sm${P?"":" pri"}" id="st-pin">${P?"Byt PIN":"Sätt PIN"}</button>${P?`<button class="btn sm" id="st-pindel">Ta bort PIN</button>`:""}</div>`}`)}
+  let pinSet=false;
+  function paintSet(){const v=$("#v-set");v.innerHTML=`<div class="hubhead"><div><p class="eyebrow">Hemma</p><h1>Inställningar</h1><p>Allt som kopplas in och ställs in en gång, samlat på ett ställe.</p></div></div>
+    <div class="st-grid">${setHAHTML()}${setNotHTML()}${setSchHTML()}${setAlHTML()}
+    ${card("spark","Elpris","Hur elpriset visas i Styr och på startsidan.",elSetHTML().replace('<details class="elset">','<details class="elset" open>'))}
+    ${card("wallet","Synk mellan era enheter","Allt sparas krypterat i ert Supabase-konto.",`<div class="acts"><button class="btn sm" data-go="synk">Öppna synk</button></div>`)}</div>`}
+  const SV=$("#v-set");
+  SV.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if(b.id==="ha-save"){HA.url=$("#ha-url").value.trim();HA.token=$("#ha-token").value.trim();store.set("ha",HA);retry=0;haMap={};wsState="busy";paintSet();haConnect();snackMsg("Sparat, kopplar …")}
+    else if(b.id==="ha-off"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}HA.url="";HA.token="";store.set("ha",HA);if(ws){const o=ws;ws=null;try{o.close()}catch(_){}}wsState="off";paintSet();if(typeof Dash!=="undefined")Dash.repaint()}
+    else if(b.id==="ha-retry2"){retry=0;haConnect();paintSet()}
+    else if(b.id==="st-vis"){setTimeout(()=>{edit=true;paintBody()},50)}
+    else if(d.nttest){send({type:"call_service",domain:"notify",service:d.nttest,service_data:{title:"Hemma",message:"Testnotis från Hemma 👋 Notiserna fungerar."}}).then(()=>snackMsg("Testnotis skickad")).catch(er=>snackMsg("Det gick inte: "+er.message))}
+    else if(b.id==="nt-copy"){const t=$("#nt-yaml").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Kopierat"}).catch(()=>{const r=document.createRange();r.selectNodeContents($("#nt-yaml"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Markerat, kopiera"});setTimeout(()=>b.textContent="Kopiera koden",2500)}
+    else if(b.id==="st-pin"){pinSet=true;paintSet();const i=$("#st-pinf input");if(i)i.focus()}
+    else if(b.id==="st-pinx"){pinSet=false;paintSet()}
+    else if(b.id==="st-pindel"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}store.set("alarm-pin","");paintSet();snackMsg("PIN-koden är borttagen")}});
+  SV.addEventListener("submit",async e=>{if(e.target.id!=="st-pinf")return;e.preventDefault();const v=e.target.querySelector("input").value.trim();
+    if(!/^\d{4,8}$/.test(v)){snackMsg("PIN-koden ska vara 4–8 siffror");return}store.set("alarm-pin",await hashPin(v));pinSet=false;paintSet();snackMsg("PIN-koden är sparad")});
+  SV.addEventListener("change",e=>{const d=e.target.dataset||{};
+    if(d.ntph){const c=NT(),P=new Set(myPhones());e.target.checked?P.add(d.ntph):P.delete(d.ntph);c.phones=[...P];store.set("ha-notify",c);paintSet()}
+    if(d.ntev){const c=NT();c.ev[d.ntev]=e.target.checked;store.set("ha-notify",c);paintSet()}});
+  function settings(){crumbs([["Hem",""],["Inställningar","installningar"]]);pinSet=false;if(live()&&!ws&&wsState!=="err")haConnect();paintSet()}
   function homeBits(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id));
     return{alarm:all.find(x=>x.entity_id.startsWith("alarm_control_panel."))||null,cars:heaters().map(x=>({name:dName(x.d),sw:x.sw,next:(SCH().mv[x.sw.entity_id]||{}).on?mvNext(SCH().mv[x.sw.entity_id]):null})),
       ute:uteLjus().map(x=>({name:dName(x.d),sw:x.sw})),cams:all.filter(x=>x.entity_id.startsWith("camera.")&&x.state!=="unavailable").map(x=>({id:x.entity_id,name:nm(x),pic:x.attributes.entity_picture?base()+x.attributes.entity_picture:""}))}}
@@ -3371,10 +3495,10 @@ actions:
     return Object.keys(DOMAIN).map(dm=>{const L=haStates.filter(s=>s.entity_id.startsWith(dm+".")&&(dm!=="sensor"||/temperature|power|energy/.test(s.attributes.device_class||"")));if(!L.length)return"";
       return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${DOMAIN[dm][0]}</h2></div><div class="sh-grid">${L.slice(0,40).map(s=>{const on=["on","unlocked","cleaning","mowing","armed_away","armed_home"].includes(s.state);
         return tile(on?"on":"",`<div class="sh-top"><span class="sh-ic">${ico(DOMAIN[dm][1])}</span>${["light","switch"].includes(dm)?tog(s.state==="on",`data-ha="${dm}:${s.entity_id}"`):""}</div><b>${esc(s.attributes.friendly_name||s.entity_id)}</b><small>${esc(s.state)}${s.attributes.unit_of_measurement?" "+esc(s.attributes.unit_of_measurement):""}</small>`)}).join("")}</div></section>`}).join("")}
-  $("#v-smart").innerHTML=`<div class="hubhead"><div><p class="eyebrow" id="sh-mode"></p><h1>Smarta hemmet</h1><p>Alla dina appar på ett ställe</p></div><div class="acts"><button class="btn" data-go="vagg">${ico("tablet")}iPad-vy</button><button class="btn" id="sh-set">${ico("sliders")}Koppla in</button></div></div>
+  $("#v-smart").innerHTML=`<div class="hubhead"><div><p class="eyebrow" id="sh-mode"></p><h1>Smarta hemmet</h1><p>Alla dina appar på ett ställe</p></div><div class="acts"><button class="btn" data-go="vagg">${ico("tablet")}iPad-vy</button><button class="btn" data-go="installningar">${ico("gear")}Inställningar</button></div></div>
     <div id="sh-setbox"></div><div class="card pad" id="sh-el"></div><div id="sh-body" class="page" style="gap:22px"></div>`;
-  function render(){$("#sh-mode").textContent=live()?(wsState==="ok"?"Home Assistant · ansluten":wsState==="err"?"Home Assistant · ingen kontakt":"Home Assistant · ansluter …"):"Visningsläge";
-    $("#sh-setbox").innerHTML=(!live()?`<div class="loan"><span><b>Visningsläge.</b> Knapparna styr inget på riktigt än. Koppla in Home Assistant med knappen Koppla in.</span></div>`:"")+
+  function render(){if(!$("#v-set").hidden)setSig();$("#sh-mode").textContent=live()?(wsState==="ok"?"Home Assistant · ansluten":wsState==="err"?"Home Assistant · ingen kontakt":"Home Assistant · ansluter …"):"Visningsläge";
+    $("#sh-setbox").innerHTML=(!live()?`<div class="loan"><span><b>Visningsläge.</b> Knapparna styr inget på riktigt än. Koppla in Home Assistant under Inställningar.</span></div>`:"")+
       (showSet?`<div class="card pad" style="margin-top:12px"><h3 class="eyebrow">Koppla in Home Assistant</h3>
         <label class="fld"><span class="fl">Adress</span><input id="ha-url" value="${esc(HA.url)}" placeholder="https://homeassistant.tailxxxx.ts.net" autocapitalize="off" spellcheck="false" inputmode="url"></label>
         <label class="fld" style="margin-top:10px"><span class="fl">Nyckel (långlivad åtkomsttoken)</span><input id="ha-token" type="password" value="${esc(HA.token)}" autocomplete="off" spellcheck="false"></label>
@@ -3385,7 +3509,6 @@ actions:
     paintBody();
     const sv=$("#ha-save");if(sv){sv.onclick=()=>{HA.url=$("#ha-url").value.trim();HA.token=$("#ha-token").value.trim();store.set("ha",HA);showSet=false;retry=0;haMap={};wsState="busy";render();haConnect()};
       const off=$("#ha-off");if(off)off.onclick=()=>{HA.url="";HA.token="";store.set("ha",HA);showSet=false;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}wsState="off";render();if(typeof Dash!=="undefined")Dash.repaint()}}}
-  $("#sh-set").onclick=()=>{showSet=!showSet;render()};
   const V=$("#v-smart");
   V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let ch=true;
     if(d.scene){SCENES.find(s=>s[0]===d.scene)[3]();b.classList.add("pulse")}
@@ -3415,7 +3538,7 @@ actions:
     else if(d.hgclr){const list=GR(),x=list.find(q=>q.id===d.hgclr);if(x){delete x.preset;saveGR(list);paintBody()}ch=false}
     else if(d.hgx){const x=GR().find(q=>q.id===d.hgx);if(x){const on=d.on==="1";if(on)call("homeassistant","turn_off",x.ents);else gOn(x);b.classList.toggle("on",!on);b.setAttribute("aria-pressed",String(!on))}ch=false}
     else if(b.id==="ha-retry"){retry=0;haConnect();render();ch=false}
-    else if(b.id==="ha-open"){showSet=true;render();ch=false}
+    else if(b.id==="ha-open"){location.hash="installningar";ch=false}
     else ch=false;
     if(ch){save();render()}});
   V.addEventListener("input",e=>{if(e.target.dataset.bri){const l=D.lights.find(x=>x.id===e.target.dataset.bri);l.bri=+e.target.value;save();const s=e.target.parentElement.querySelector("small");if(s)s.textContent=`${l.b} · ${l.bri} %`}});
@@ -3429,7 +3552,7 @@ actions:
   V.addEventListener("input",e=>{if(gEd&&e.target.id==="g-name")gEd.name=e.target.value});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
+  return{settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
 /* ---------- iPad-vy på väggen ---------- */
@@ -3725,7 +3848,7 @@ const Dash=(function(){
 const NAV=[["","house","Hem"],["smart","bulb","Styr"],["verkstan","hobby","Hobby"],["ekonomi","wallet","Ekonomi"]];
 const SUB={verkstan:[["garage","Garage"],["3d","3D"],["utskrifter","Utskrifter"],["forrad","Förrådet"]],ekonomi:[["budget","Budget"],["hemmet","Hemmet"]]};
 function sectionOf(m){if(!m)return "";if(m==="smart")return "smart";if(m==="garage"||m.startsWith("g-")||m==="3d"||m==="forrad")return "verkstan";
-  if(m.startsWith("t-")&&T[m.slice(2)])return "verkstan";if(m==="utskrifter"||m==="a4"||m==="adresslappar")return "verkstan";if(m==="budget"||m==="hemmet")return "ekonomi";return null}
+  if(m.startsWith("t-")&&T[m.slice(2)])return "verkstan";if(m==="utskrifter"||m==="a4"||m==="adresslappar")return "verkstan";if(m==="budget"||m==="hemmet")return "ekonomi";if(m==="installningar"||m==="synk")return "installningar";return null}
 (function(){const r=document.createElement("nav");r.className="rail";r.id="rail";r.setAttribute("aria-label","Meny");
   r.innerHTML=NAV.map(([go,ic,n])=>`<button data-go="${go}" data-sec="${go}">${ico(ic)}<span>${n}</span></button>`).join("")+`<span class="rail-sp"></span><button data-go="vagg" data-sec="vagg" class="rail-vila">${ico("tablet")}<span>Vila</span></button>`;
   document.body.appendChild(r);
