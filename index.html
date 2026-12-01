@@ -654,6 +654,27 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .d-demo{grid-column:1/-1;text-align:center;font-size:.75rem;color:var(--muted);letter-spacing:.04em;margin:4px 0 0}
 
 /* väggvyn */
+.mv .mv-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:6px}.mv .mv-row .fld{flex:0 0 auto}.mv .mv-row input[type=time]{min-width:7.5em}
+.mv-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.mv-days button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:700 .85rem var(--f-ui);cursor:pointer}
+.mv-days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mv-st{margin:4px 0 0;font-size:.9rem;color:var(--muted)}.mv-st b{color:var(--fg)}.mv-rule{font-size:.82rem;margin:0}
+.mv-setup{border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line))}.mv-steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:12px}.mv-steps li.done{color:var(--ok);font-weight:600}.mv-steps pre{max-height:220px;overflow:auto;margin:8px 0}
+.ft-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:4px 0}.ft-s span{display:flex;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:8px 10px}.ft-s b{font-size:.95rem}
+.ft-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ft-r.due span b{color:var(--danger)}.ft-n{width:3.6em;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+.al-seg{margin-top:6px}.al-pin{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.al-pin input{flex:1 1 8em;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;letter-spacing:.3em}
+.linkb{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
+.sh-tile.alarm.on .sh-ic{background:#fde2e1;color:#b42318}.sh-cam[data-hcam]{cursor:zoom-in}
+.camlive{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.camlive-in{width:min(100%,1100px);display:flex;flex-direction:column;gap:10px;color:#fff}.camlive-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.camlive-h b{font:700 1.2rem var(--f-display)}
+.camlive img{width:100%;max-height:78vh;object-fit:contain;border-radius:14px;background:#000;min-height:200px}.camlive small{opacity:.6}
+.wl-home{margin-top:clamp(10px,2.5vh,22px);display:flex;flex-direction:column;gap:10px;max-width:640px}
+.wl-chips2{display:flex;flex-wrap:wrap;gap:8px}
+.wl-chip{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.13);color:#fff;cursor:pointer;font:inherit;text-align:left;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wl-chip .ico{width:22px;height:22px;flex:none}.wl-chip span{display:flex;flex-direction:column;line-height:1.15}.wl-chip b{font:700 .95rem var(--f-display)}.wl-chip small{font-size:.75rem;opacity:.8}
+.wl-chip.on{background:#fff;color:#14213d;border-color:#fff}.wl-chip.on .ico{color:#e0861a}.wl-chip.al.on .ico{color:#d92d20}.wl-chip.alarm{background:#d92d20;color:#fff;border-color:#d92d20}
+.wl-chip:active{transform:scale(.97)}
+.wl-alc{padding:10px;align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wl-alc .seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);margin:0}.wl-alc .seg button{color:#fff;padding:8px 18px}.wl-alc .seg button[aria-pressed=true]{background:#fff;color:#14213d}
+.wl-alc .al-pin{margin:0}.wl-alc .al-pin input{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;width:7em;flex:0 1 7em}
 .wl{position:fixed;inset:0;overflow:auto;z-index:5;color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hero side" "strip strip";grid-template-rows:1fr auto;gap:16px;min-height:100dvh;box-sizing:border-box;
   padding-block:max(22px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-bottom,0px));padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));
   background:var(--wl-bg);transition:background 2s;font-family:var(--f-ui);color-scheme:dark}
@@ -3075,7 +3096,7 @@ const Smart=(function(){
   function haLoad(){if(!live())return;haCall("/api/states").then(s=>{haStates=s;haErr=""}).catch(e=>{haErr="Kunde inte nå Home Assistant ("+e.message+"). Kolla adressen och nyckeln."}).finally(render)}
 
   // --- Home Assistant live via WebSocket ---
-  let diag="",probe="",ws=null,wsId=1,wsState="off",wsMsg="",haMap={},areas={},devArea={},entReg={},pend={},rTimer=0,retry=0,edit=false;
+  let diag="",probe="",ws=null,wsId=1,wsState="off",wsMsg="",haMap={},areas={},devArea={},devs={},entReg={},pend={},rTimer=0,retry=0,edit=false;
   let hidden=new Set(store.get("ha-hidden",[]));const saveHidden=()=>store.set("ha-hidden",[...hidden]);
   const base=()=>HA.url.trim().replace(/\/+$/,"");
   function send(o){return new Promise((ok,no)=>{if(!ws||ws.readyState!==1)return no(new Error("Inte ansluten till Home Assistant"));const id=wsId++;o.id=id;pend[id]={ok,no};ws.send(JSON.stringify(o))})}
@@ -3092,8 +3113,8 @@ const Smart=(function(){
       if(m.type==="auth_invalid"){retry=99;wsState="err";wsMsg="Nyckeln godtogs inte. Skapa en ny långlivad åtkomsttoken i Home Assistant och klistra in den.";try{sk.close()}catch(e){}render();return}
       if(m.type==="auth_ok"){retry=0;
         Promise.all([send({type:"get_states"}),send({type:"config/area_registry/list"}),send({type:"config/device_registry/list"}),send({type:"config/entity_registry/list"})]).then(([st,ar,dv,en])=>{
-          haMap={};(st||[]).forEach(x=>haMap[x.entity_id]=x);areas={};(ar||[]).forEach(a=>areas[a.area_id]=a.name);devArea={};(dv||[]).forEach(d=>devArea[d.id]=d.area_id);entReg={};(en||[]).forEach(e=>entReg[e.entity_id]=e);
-          wsState="ok";wsMsg="";render();if(typeof Dash!=="undefined")Dash.repaint()}).catch(e=>{wsState="err";wsMsg=e.message;render()});
+          haMap={};(st||[]).forEach(x=>haMap[x.entity_id]=x);areas={};(ar||[]).forEach(a=>areas[a.area_id]=a.name);devArea={};devs={};(dv||[]).forEach(d=>{devArea[d.id]=d.area_id;devs[d.id]=d});entReg={};(en||[]).forEach(e=>entReg[e.entity_id]=e);
+          wsState="ok";wsMsg="";render();if(typeof Dash!=="undefined")Dash.repaint();syncSched()}).catch(e=>{wsState="err";wsMsg=e.message;render()});
         send({type:"subscribe_events",event_type:"state_changed"}).catch(()=>{});return}
       if(m.type==="event"&&m.event&&m.event.data){const d=m.event.data;if(d.new_state)haMap[d.entity_id]=d.new_state;else delete haMap[d.entity_id];soon();return}
       if(m.type==="result"&&pend[m.id]){const q=pend[m.id];delete pend[m.id];m.success?q.ok(m.result):q.no(new Error((m.error&&m.error.message)||"Home Assistant svarade med ett fel"))}};
@@ -3114,6 +3135,153 @@ const Smart=(function(){
   const IC={light:"bulb",switch:"bulb",fan:"spark",cover:"house",climate:"temp",water_heater:"temp",lock:"lock",vacuum:"robot",lawn_mower:"leaf",camera:"cam",alarm_control_panel:"shield"};
   const VAC={cleaning:"Städar",docked:"Dockad",returning:"Åker hem",idle:"Väntar",paused:"Pausad",error:"Fel"},LCK={locked:"Låst",unlocked:"Olåst",locking:"Låser …",unlocking:"Låser upp …",jammed:"Fastnat",open:"Öppen"},
     HV={heat:"Värme",cool:"Kyla",auto:"Auto",off:"Av",heat_cool:"Auto",dry:"Avfukt",fan_only:"Fläkt"},ALM={disarmed:"Avlarmat",armed_away:"Larmat",armed_home:"Skalskydd",armed_night:"Natt",triggered:"Larmar!",pending:"Väntar",arming:"Larmar på"};
+
+  // --- prylar som hittas på enhetens namn eller modell ---
+  const dName=d=>d?(d.name_by_user||d.name||""):"";
+  const devEnts=(d,dm)=>Object.values(haMap).filter(x=>{const r=entReg[x.entity_id];return r&&r.device_id===d.id&&!r.disabled_by&&!r.hidden_by&&(!dm||x.entity_id.startsWith(dm+"."))});
+  const findDevs=re=>Object.values(devs).filter(d=>re.test(dName(d))||re.test(d.model||""));
+  const mainSw=d=>devEnts(d,"switch").filter(x=>!entReg[x.entity_id].entity_category).sort((a,b)=>a.entity_id.length-b.entity_id.length)[0]||null;
+  const heaters=()=>findDevs(/värmare|motorvärm/i).map(d=>({d,sw:mainSw(d)})).filter(x=>x.sw).sort((a,b)=>dName(a.d).localeCompare(dName(b.d),"sv"));
+  const uteLjus=()=>findDevs(/utebelysning|uteljus|utelampa/i).map(d=>({d,sw:mainSw(d)||devEnts(d,"light")[0]})).filter(x=>x.sw);
+  const pad2=n=>String(n).padStart(2,"0"),hm=m=>pad2(Math.floor(((m%1440)+1440)%1440/60))+":"+pad2(((m%60)+60)%60),toM=t=>{const[a,b]=String(t||"0:0").split(":");return(+a||0)*60+(+b||0)};
+  const DAYN=["måndag","tisdag","onsdag","torsdag","fredag","lördag","söndag"];
+  // --- schema för motorvärmare och utebelysning; körs av en automation i Home Assistant ---
+  const SCH_E="input_text.hemma_schema",SCH=()=>Object.assign({mv:{},ute:{}},store.get("ha-sched",{})),saveSCH=c=>{store.set("ha-sched",c);pushSched()};
+  const schedStr=c=>[...Object.entries(c.mv).filter(([e,x])=>x.on&&x.t).map(([e,x])=>`m|${e}|${x.t}|d${x.d||"12345"}`),...Object.entries(c.ute).filter(([e,x])=>x.on&&x.t).map(([e,x])=>`u|${e}|${x.t}|d1234567`)].join(";");
+  function pushSched(){const v=schedStr(SCH());if(v.length>255){snackMsg("För många scheman på en gång. Stäng av något.");return}const h=haMap[SCH_E];if(h&&h.state!==v)call("input_text","set_value",SCH_E,{value:v})}
+  function syncSched(){if(store.get("ha-sched",null))pushSched()}
+  const autoEnt=()=>Object.values(haMap).find(x=>x.entity_id.startsWith("automation.")&&/hemma.*schema/i.test(nm(x)));
+  function uteTemp(){const w=Object.values(haMap).find(x=>x.entity_id.startsWith("weather.")&&x.attributes&&x.attributes.temperature!=null);return w?+w.attributes.temperature:null}
+  const fore=t=>t==null?60:t>=10?0:t>=0?30:t>=-10?60:120;
+  function mvNext(x){const t=uteTemp(),f=fore(t),dep=toM(x.t),now=new Date(),nm_=now.getHours()*60+now.getMinutes(),days=x.d||"12345";
+    for(let i=0;i<8;i++){const d=new Date(now);d.setDate(d.getDate()+i);const wd=String((d.getDay()+6)%7+1);if(!days.includes(wd))continue;if(i===0&&nm_>=dep+30)continue;
+      return{f,t,start:dep-f,dep,day:i===0?"idag":i===1?"imorgon":"på "+DAYN[+wd-1]}}return null}
+  const YAML=`alias: Hemma – schema
+description: Motorvärmare och utebelysning. Tiderna ställs in i Hemma-appen.
+mode: single
+triggers:
+  - trigger: time_pattern
+    minutes: /1
+actions:
+  - variables:
+      raw: "{{ states('input_text.hemma_schema') }}"
+      rader: "{{ [] if raw in ['unknown', 'unavailable', ''] else raw.split(';') | select | list }}"
+      ute: >-
+        {% set w = states.weather | selectattr('attributes.temperature', 'defined') | list %}
+        {{ (w[0].attributes.temperature if w else -5) | float(-5) }}
+      fore: "{{ 0 if ute >= 10 else 30 if ute >= 0 else 60 if ute >= -10 else 120 }}"
+      nu: "{{ now().hour * 60 + now().minute }}"
+      skymning: >-
+        {{ state_attr('sun.sun', 'elevation') | float(9) < 0 and state_attr('sun.sun', 'elevation') | float(9) > -5
+           and not state_attr('sun.sun', 'rising') and now().hour >= 12 }}
+  - repeat:
+      for_each: "{{ rader }}"
+      sequence:
+        - variables:
+            p: "{{ repeat.item.split('|') }}"
+            ent: "{{ p[1] }}"
+            tid: "{{ (p[2].split(':')[0] | int) * 60 + (p[2].split(':')[1] | int) }}"
+            idag: "{{ (now().isoweekday() | string) in p[3] }}"
+        - choose:
+            - conditions: "{{ p[0] == 'm' and idag and fore > 0 and nu >= tid - fore and nu < tid - fore + 3 and is_state(ent, 'off') }}"
+              sequence:
+                - action: homeassistant.turn_on
+                  target:
+                    entity_id: "{{ ent }}"
+            - conditions: "{{ p[0] == 'm' and idag and nu == tid + 30 and is_state(ent, 'on') }}"
+              sequence:
+                - action: homeassistant.turn_off
+                  target:
+                    entity_id: "{{ ent }}"
+            - conditions: "{{ p[0] == 'u' and skymning and (tid < 720 or nu < tid) and is_state(ent, 'off') }}"
+              sequence:
+                - action: homeassistant.turn_on
+                  target:
+                    entity_id: "{{ ent }}"
+            - conditions: "{{ p[0] == 'u' and nu == tid and is_state(ent, 'on') }}"
+              sequence:
+                - action: homeassistant.turn_off
+                  target:
+                    entity_id: "{{ ent }}"
+`;
+  function setupHTML(){const okH=!!haMap[SCH_E],okA=autoEnt();if(okH&&okA)return okA.state==="off"?`<p class="note warn">Automationen Hemma – schema är avstängd i Home Assistant. Slå på den där, annars händer inget.</p>`:"";
+    return `<div class="card pad mv-setup"><h3 class="eyebrow">Koppla in schemat · görs en gång</h3>
+      <p class="muted" style="margin:0 0 10px">Schemat körs i Home Assistant, så det fungerar även när Hemma är stängd och telefonen ligger i fickan.</p>
+      <ol class="mv-steps"><li class="${okH?"done":""}">${okH?"Hjälparen finns i Home Assistant.":`<span>Skapa hjälparen som håller tiderna.</span> <button class="btn sm pri" id="mv-mk">Skapa hjälparen</button>`}</li>
+      <li class="${okA?"done":""}">${okA?"Automationen finns.":`<span>I Home Assistant: <b>Inställningar → Automationer och scener → Skapa automation → Skapa ny automation</b>. Tryck på <b>⋮</b> uppe till höger → <b>Redigera i YAML</b>. Radera det som står där, klistra in koden och tryck <b>Spara</b>.</span>
+        <pre class="sync-sql" id="mv-yaml">${esc(YAML)}</pre><button class="btn sm" id="mv-copy" type="button">Kopiera koden</button>`}</li></ol></div>`}
+  function mvHTML(){const H=heaters(),U=uteLjus();if(!H.length&&!U.length)return "";const c=SCH(),t=uteTemp();
+    const card=(x,isU)=>{const e=x.sw.entity_id,on=x.sw.state==="on",cf=(isU?c.ute:c.mv)[e]||{},sch=!!cf.on,dm=e.split(".")[0];
+      let stx="";if(isU){const sun=haMap["sun.sun"],ns=sun&&sun.attributes.next_setting?new Date(sun.attributes.next_setting):null;
+          stx=sch?`Tänds i skymningen${ns?" (cirka "+ns.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"})+")":""} och släcks ${esc(cf.t||"23:00")}.`:"Schemat är avstängt."}
+        else if(!sch)stx="Schemat är avstängt.";
+        else{const n=mvNext(cf);stx=!n?"Välj minst en dag.":n.f===0?`Ute ${String(Math.round(n.t)).replace("-","−")}°. Värmaren behövs inte, den står kvar av.`:`Slås på <b>${hm(n.start)}</b> ${n.day}, ${n.f>=60?n.f/60+" tim":n.f+" min"} innan avresa${n.t!=null?` (${String(Math.round(n.t)).replace("-","−")}° ute)`:""}. Stängs av ${hm(n.dep+30)}.`}
+      return `<div class="sh-tile mv wide${on?" on":""}"><div class="sh-top"><span class="sh-ic">${ico(isU?"bulb":"car")}</span>${tog(on,`data-hx="${dm}:toggle:${e}"`)}</div>
+        <b>${esc(dName(x.d)||nm(x.sw))}</b><small>${on?(isU?"Tänd":"Värmer nu"):"Av"}</small>
+        <div class="mv-row"><label class="fld"><span>${isU?"Släcks kl":"Avresa"}</span><input type="time" data-mvt="${e}" data-u="${isU?1:0}" value="${esc(cf.t||(isU?"23:00":"07:00"))}"></label>
+          <label class="chk"><input type="checkbox" data-mvon="${e}" data-u="${isU?1:0}"${sch?" checked":""}><span>Schema på</span></label></div>
+        ${isU?"":`<div class="mv-days" role="group" aria-label="Dagar">${"MTOTFLS".split("").map((l,i)=>`<button type="button" data-mvday="${e}" data-d="${i+1}" aria-pressed="${(cf.d||"12345").includes(String(i+1))}" aria-label="${DAYN[i]}">${l}</button>`).join("")}</div>`}
+        <p class="mv-st">${stx}</p></div>`};
+    return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Bilar och ute</h2><span class="muted">${t!=null?`${String(Math.round(t)).replace("-","−")}° ute just nu`:""}</span></div>${setupHTML()}
+      <div class="sh-grid">${H.map(x=>card(x,false)).join("")}${U.map(x=>card(x,true)).join("")}</div>
+      ${H.length?`<p class="muted mv-rule">Tumregel: över +10° behövs ingen motorvärmare, 0 till +10° en halvtimme, 0 till −10° en timme, kallare än −10° två timmar. Värmaren stängs av en halvtimme efter avresetiden om du inte redan dragit ur sladden.</p>`:""}</section>`}
+  // --- fontänen ---
+  const FT=()=>Object.assign({fill:0,filter:0,fd:3,ff:30},store.get("fontan",{}));
+  const fDev=()=>findDevs(/fountain|fontän/i)[0]||null;
+  const ago=ms=>{if(!ms)return "aldrig";const d=Math.floor((Date.now()-ms)/864e5);return d<=0?"idag":d===1?"igår":`för ${d} dagar sedan`};
+  function fTodos(){const d=fDev();if(!d||!live())return[];const f=FT(),o=[],age=ms=>ms?Math.floor((Date.now()-ms)/864e5):999;
+    if(age(f.fill)>=f.fd)o.push({what:"Fyll på vatten",sub:dName(d),when:f.fill?ago(f.fill):"dags",state:"late",key:"sm|fill"});
+    if(age(f.filter)>=f.ff)o.push({what:"Byt filter",sub:dName(d),when:f.filter?ago(f.filter):"dags",state:"soon",key:"sm|filter"});return o}
+  function fHTML(){const d=fDev();if(!d)return "";const f=FT(),sw=mainSw(d),on=sw&&sw.state==="on",ss=devEnts(d).filter(x=>/^(sensor|binary_sensor)\./.test(x.entity_id)).slice(0,5),late=fTodos();
+    const val=x=>{const a=x.attributes||{};return x.entity_id.startsWith("binary_sensor.")?(x.state==="on"?"Ja":"Nej"):esc(x.state)+(a.unit_of_measurement?" "+esc(a.unit_of_measurement):"")};
+    return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Husdjur</h2></div><div class="sh-grid"><div class="sh-tile wide ft${on?" on":""}"><div class="sh-top"><span class="sh-ic">${ico("spark")}</span>${sw?tog(on,`data-hx="switch:toggle:${sw.entity_id}"`):""}</div>
+      <b>${esc(dName(d))}</b><small>${sw?(on?"Pumpen går":"Pumpen är av"):""}</small>
+      ${ss.length?`<div class="ft-s">${ss.map(x=>`<span><small>${esc(nm(x).replace(dName(d),"").trim()||nm(x))}</small><b>${val(x)}</b></span>`).join("")}</div>`:""}
+      <div class="ft-r${late.some(q=>q.key==="sm|fill")?" due":""}"><span>Vatten påfyllt <b>${ago(f.fill)}</b></span><button class="btn sm" data-ftdo="fill">Fyllde nyss</button></div>
+      <div class="ft-r${late.some(q=>q.key==="sm|filter")?" due":""}"><span>Filtret bytt <b>${ago(f.filter)}</b></span><button class="btn sm" data-ftdo="filter">Bytte nyss</button></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Påminn om vatten var <input class="ft-n" type="number" min="1" max="30" data-ftn="fd" value="${f.fd}"> dag och om filtret var <input class="ft-n" type="number" min="7" max="120" data-ftn="ff" value="${f.ff}"> dag. Påminnelserna syns under Att göra på startsidan.</p></div></div></section>`}
+  // --- kameror live ---
+  let camT=0;
+  function camOpen(id){let o=$("#camlive");if(!o){o=document.createElement("div");o.id="camlive";o.className="camlive";o.setAttribute("role","dialog");document.body.appendChild(o);
+      o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-camx]"))camClose()})}
+    const x=haMap[id];if(!x)return;o.innerHTML=`<div class="camlive-in"><div class="camlive-h"><b>${esc(nm(x))}</b><button class="btn sm" data-camx>Stäng</button></div><img alt="Livebild från ${esc(nm(x))}"><small>Livebild via Home Assistant</small></div>`;o.hidden=false;
+    const img=o.querySelector("img"),pic=()=>(haMap[id]&&haMap[id].attributes.entity_picture)||"";clearTimeout(camT);
+    const poll=()=>{if(o.hidden)return;const p=pic();if(!p)return;const n=new Image();n.onload=()=>{img.src=n.src;camT=setTimeout(poll,900)};n.onerror=()=>{camT=setTimeout(poll,3000)};n.src=base()+p+(p.includes("?")?"&":"?")+"t="+Date.now()};
+    const p=pic();img.onerror=()=>{img.onerror=null;poll()};img.src=base()+p.replace("/camera_proxy/","/camera_proxy_stream/")}
+  function camClose(){clearTimeout(camT);const o=$("#camlive");if(o){o.hidden=true;const i=o.querySelector("img");if(i)i.src=""}}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")camClose()});
+  // --- larmet ---
+  const PIN=()=>store.get("alarm-pin","");let pinFor="",pinNew=false;
+  const hashPin=async v=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("hemma-pin:"+v)))).map(b=>b.toString(16).padStart(2,"0")).join("");
+  function alarmCtl(x,wall){const id=x.entity_id,st=x.state,P=PIN();
+    const seg=`<div class="seg al-seg">${[["disarmed","Av","alarm_disarm"],["armed_home","Skal","alarm_arm_home"],["armed_away","På","alarm_arm_away"]].map(([s,l,sv])=>`<button type="button" data-halarm="${id}" data-sv="${sv}" aria-pressed="${st===s}">${l}</button>`).join("")}</div>`;
+    const pad=pinFor===id?`<form class="al-pin" data-hpin="${id}"><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="${pinNew?"Ny PIN, 4–8 siffror":"PIN-kod"}" aria-label="PIN-kod"><button class="btn sm pri">${pinNew?"Spara PIN":"Stäng av"}</button><button type="button" class="btn sm" data-hpinx>Avbryt</button></form>`:"";
+    const foot=pinFor===id?"":P?`<small>Avlarmning kräver PIN · <button class="linkb" data-hpinset="${id}">byt PIN</button></small>`:`<small><button class="linkb" data-hpinset="${id}">Sätt en PIN-kod</button> så kan ingen stänga av larmet med ett slarvigt tryck</small>`;
+    return seg+pad+(wall?"":foot)}
+  async function alarmGo(id,sv,b){if(sv!=="alarm_disarm"){call("alarm_control_panel",sv,id);return}
+    if(PIN()){pinFor=id;pinNew=false;soon();setTimeout(()=>{const i=document.querySelector(`[data-hpin="${id}"] input`);if(i)i.focus()},300);return}
+    if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker?";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Av"}},4000);return}
+    call("alarm_control_panel","alarm_disarm",id)}
+  document.addEventListener("click",e=>{const b=e.target.closest("button,[data-hcam]");if(!b)return;const d=b.dataset;
+    if(d.hcam){camOpen(d.hcam);return}
+    if(d.halarm){alarmGo(d.halarm,d.sv,b);return}
+    if(d.hpinset){pinFor=d.hpinset;pinNew=true;soon();setTimeout(()=>{const i=document.querySelector(`[data-hpin="${d.hpinset}"] input`);if(i)i.focus()},300);return}
+    if(d.hpinx!=null){pinFor="";soon();return}
+    if(d.mvday){const c=SCH(),x=c.mv[d.mvday]=c.mv[d.mvday]||{t:"07:00",d:"12345",on:false};let s_=x.d||"12345";s_=s_.includes(d.d)?s_.replace(d.d,""):[...s_+d.d].sort().join("");x.d=s_;saveSCH(c);soon();return}
+    if(d.ftdo){const f=FT();f[d.ftdo]=Date.now();store.set("fontan",f);snackMsg(d.ftdo==="fill"?"Bra, vattnet är påfyllt":"Bra, filtret är bytt");soon();return}
+    if(b.id==="mv-mk"){b.disabled=true;b.textContent="Skapar …";send({type:"input_text/create",name:"Hemma schema",min:0,max:255,mode:"text",icon:"mdi:car-clock"}).then(()=>{snackMsg("Hjälparen är skapad");setTimeout(pushSched,800)}).catch(er=>{b.disabled=false;b.textContent="Skapa hjälparen";snackMsg("Det gick inte: "+er.message)});return}
+    if(b.id==="mv-copy"){const t=YAML;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Kopierat"}).catch(()=>{const r=document.createRange();r.selectNodeContents($("#mv-yaml"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Markerat, kopiera"});setTimeout(()=>b.textContent="Kopiera koden",2500);return}});
+  document.addEventListener("submit",async e=>{const f=e.target.closest("[data-hpin]");if(!f)return;e.preventDefault();const v=f.querySelector("input").value.trim(),id=f.dataset.hpin;
+    if(pinNew){if(!/^\d{4,8}$/.test(v)){snackMsg("PIN-koden ska vara 4–8 siffror");return}store.set("alarm-pin",await hashPin(v));pinFor="";pinNew=false;snackMsg("PIN-koden är sparad");soon();return}
+    if(await hashPin(v)!==PIN()){snackMsg("Fel PIN-kod");f.querySelector("input").value="";return}
+    pinFor="";call("alarm_control_panel","alarm_disarm",id);snackMsg("Larmet stängs av");soon()});
+  document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+    if(d.mvt||d.mvon){const c=SCH(),k=d.u==="1"?"ute":"mv",e_=d.mvt||d.mvon,x=c[k][e_]=c[k][e_]||{t:k==="ute"?"23:00":"07:00",d:"12345",on:false};
+      if(d.mvt){x.t=t.value||x.t;x.on=true}else x.on=t.checked;saveSCH(c);soon()}
+    if(d.ftn){const f=FT();f[d.ftn]=Math.max(1,parseInt(t.value)||f[d.ftn]);store.set("fontan",f);soon()}});
+  function homeBits(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id));
+    return{alarm:all.find(x=>x.entity_id.startsWith("alarm_control_panel."))||null,cars:heaters().map(x=>({name:dName(x.d),sw:x.sw,next:(SCH().mv[x.sw.entity_id]||{}).on?mvNext(SCH().mv[x.sw.entity_id]):null})),
+      ute:uteLjus().map(x=>({name:dName(x.d),sw:x.sw})),cams:all.filter(x=>x.entity_id.startsWith("camera.")&&x.state!=="unavailable").map(x=>({id:x.entity_id,name:nm(x),pic:x.attributes.entity_picture?base()+x.attributes.entity_picture:""}))}}
   function haTile(x){const id=x.entity_id,dm=id.split(".")[0],a=x.attributes||{},st=x.state,un=st==="unavailable"||st==="unknown",hid=hidden.has(id);
     const hb=edit?`<button class="btn sm sh-hide${hid?"":" pri"}" data-hhide="${id}">${hid?"Dold":"Visas"}</button>`:"",nmh=`<b>${esc(nm(x))}</b>`,top=r=>`<div class="sh-top"><span class="sh-ic">${ico(IC[dm]||"spark")}</span>${hb||r||""}</div>`,cls=c=>c+(hid?" dim":"");
     if(un)return tile(cls("off"),top()+nmh+`<small>Otillgänglig</small>`);
@@ -3125,8 +3293,8 @@ const Smart=(function(){
       return tile(cls("heat"+(st!=="off"?" on":"")),top()+nmh+`<small>${cur!=null?"Nu "+f1(cur)+"°":""}${cur!=null?" · ":""}${HV[st]||esc(st)}</small>`+(t!=null&&!edit?`<div class="tstep"><button data-hct="${id}" data-d="-0.5" aria-label="Sänk">−</button><span>${f1(t)}°</span><button data-hct="${id}" data-d="0.5" aria-label="Höj">+</button></div>`:""))}
     if(dm==="lock"){const lk=st==="locked";return tile(cls("lock"+(lk?" on":"")),top()+nmh+`<small>${LCK[st]||esc(st)}</small>`+(edit?"":`<div class="acts"><button class="btn sm${lk?"":" pri"}" data-hlock="${id}" data-st="${st}">${lk?"Lås upp":"Lås"}</button></div>`))}
     if(dm==="vacuum"||dm==="lawn_mower"){const run=st==="cleaning"||st==="mowing";return tile(cls("robot"+(run?" on":"")),top(a.battery_level!=null?`<span class="pill">${a.battery_level} %</span>`:"")+nmh+`<small>${VAC[st]||esc(st)}</small>`+(edit?"":`<div class="acts"><button class="btn sm" data-hx="${dm}:${run?(dm==="vacuum"?"return_to_base":"dock"):(dm==="vacuum"?"start":"start_mowing")}:${id}">${run?"Åk hem":"Starta"}</button></div>`))}
-    if(dm==="camera"){return tile(cls("cam wide"),top()+nmh+(a.entity_picture?`<img class="sh-cam" loading="lazy" alt="Bild från ${esc(nm(x))}" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/10000))}">`:`<small>${esc(st)}</small>`))}
-    if(dm==="alarm_control_panel"){return tile(cls("alarm"),top()+nmh+`<small>${ALM[st]||esc(st)}</small>`)}
+    if(dm==="camera"){return tile(cls("cam wide"),top(edit?"":`<button class="btn sm" data-hcam="${id}">Live</button>`)+nmh+(a.entity_picture?`<img class="sh-cam" data-hcam="${id}" role="button" tabindex="0" loading="lazy" alt="Bild från ${esc(nm(x))}" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/10000))}">`:`<small>${esc(st)}</small>`))}
+    if(dm==="alarm_control_panel"){const off=st==="disarmed",tr=st==="triggered";return tile(cls("alarm wide"+(off?"":" on")),top(`<span class="st ${off?"ok":tr?"late":"soon"}">${ALM[st]||esc(st)}</span>`)+nmh+(edit?"":alarmCtl(x,false)))}
     return tile(cls(""),top()+nmh+`<small>${esc(st)}</small>`)}
   // egna lampgrupper, skapas i Hemma
   function gTile(g){const m=g.ents.map(id=>haMap[id]).filter(Boolean),onM=m.filter(x=>x.state==="on"),on=onM.length>0,
@@ -3162,7 +3330,7 @@ const Smart=(function(){
     return `<div class="hmbar"><span class="muted">${edit?"Tryck på en pryl för att dölja eller visa den.":`${rest.length} prylar i ${keys.filter(Boolean).length} rum · uppdateras direkt`}</span><span class="acts" style="margin:0"><button class="btn sm" id="ha-gnew">+ Lampgrupp</button><button class="btn sm${edit?" pri":""}" id="ha-edit">${edit?"Klar":"Välj vad som visas"}</button></span></div>`+(gEd?gEditor():"")+
       (sc.length?`<div class="sh-scenes">${sc.map(x=>`<button class="scene${hidden.has(x.entity_id)?" dim":""}" ${edit?`data-hhide="${x.entity_id}"`:`data-hx="${x.entity_id.split(".")[0]}:turn_on:${x.entity_id}"`}>${ico(x.entity_id.startsWith("scene")?"spark":"moon")}<span>${esc(nm(x))}</span></button>`).join("")}</div>`
         :note("Tips: skapa scener i Home Assistant, till exempel Godnatt och Lämnar hemmet, under Inställningar → Automationer och scener → Scener. De dyker upp här automatiskt."))+
-      keys.map(k=>`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${esc(k?(areas[k]||"Rum"):"Utan rum")}</h2><span class="muted">${g[k].length+(gg[k]||[]).length}</span></div><div class="sh-grid">${(gg[k]||[]).map(gTile).join("")}${g[k].map(haTile).join("")}</div></section>`).join("")}
+      (edit?"":mvHTML()+fHTML())+keys.map(k=>`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${esc(k?(areas[k]||"Rum"):"Utan rum")}</h2><span class="muted">${g[k].length+(gg[k]||[]).length}</span></div><div class="sh-grid">${(gg[k]||[]).map(gTile).join("")}${g[k].map(haTile).join("")}</div></section>`).join("")}
   function paintBody(){const b=$("#sh-body");if(b)b.innerHTML=live()?haBody():demoHTML()}
   function liveDash(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id)),by=dm=>all.filter(x=>x.entity_id.startsWith(dm+"."));
     return{scenes:by("scene").concat(by("script")).slice(0,4).map(x=>({id:x.entity_id,name:nm(x)})),lock:by("lock")[0]||null,climate:by("climate").find(x=>x.attributes.current_temperature!=null)||null,
@@ -3261,7 +3429,7 @@ const Smart=(function(){
   V.addEventListener("input",e=>{if(gEd&&e.target.id==="g-name")gEd.name=e.target.value});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
+  return{homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
 /* ---------- iPad-vy på väggen ---------- */
@@ -3419,7 +3587,7 @@ alter publication supabase_realtime add table public.hemma_data;`}
 
 /* ---------- översikt (hem + vägg), meny och undermenyer ---------- */
 const Dash=(function(){
-  const pad=n=>String(n).padStart(2,"0");
+  const pad=n=>String(n).padStart(2,"0"),hm2=m=>pad(Math.floor(((m%1440)+1440)%1440/60))+":"+pad(((m%60)+60)%60);
   const dagis=w=>{const snow=[71,73,75,77,85,86].includes(w.code),wet=w.rain>=50,m=Math.round(w.min);
     return snow||m<=-3?"Vinteroverall":m<=3?(wet?"Fodrade skalkläder":"Täckbyxor och vinterjacka"):wet?"Regnställ med fleece":m<10?"Skalkläder med fleece":m<15?"Tunn jacka":"Lätta kläder"};
   const ort=()=>((store.get("t-morgon",{})||{}).ort||"").trim();
@@ -3453,7 +3621,7 @@ const Dash=(function(){
     const wet=(c>=51&&c<=67)||(c>=80&&c<=82),sn=(c>=71&&c<=77)||c===85||c===86,th=c>=95;
     return `<svg class="wl-art" viewBox="0 0 120 104" aria-hidden="true">${c<=3?sun:""}${c>=2?cloud:""}${wet?rain:""}${sn?snow:""}${th?bolt:""}</svg>`}
   function wallHTML(){const L=Smart.liveDash(),d=new Date(),h=d.getHours(),S=Smart.dev(),s=Smart.summary(),o=ort(),w=o?wxFor(o):null,
-      cds=countdowns().slice(0,3),td=Garage.todos().slice(0,3),shop=String((store.get("t-inkop",{})||{}).items||"").split("\n").map(x=>x.trim()).filter(Boolean),
+      cds=countdowns().slice(0,3),td=Smart.todos().concat(Garage.todos()).slice(0,3),shop=String((store.get("t-inkop",{})||{}).items||"").split("\n").map(x=>x.trim()).filter(Boolean),
       f1=v=>String(Math.round(v*10)/10).replace(".",","),ph=phase(h);
     // dörren
     let door="";
@@ -3482,6 +3650,16 @@ const Dash=(function(){
     const weather=!o?`<form class="wl-ort" data-ortform><input name="ort" placeholder="Skriv in er ort för väder" aria-label="Din ort" autocomplete="address-level2"><button class="wl-pill">Spara</button></form>`
       :!w?`<p class="wl-sub">Hämtar vädret för ${esc(o)} …</p>`
       :`<div class="wl-wx">${wxArt(w.code,ph==="night")}<div><b class="wl-temp">${Math.round(w.now)}°</b><span class="wl-sub">${esc(WX_TXT(w.code))} · ${Math.round(w.min)}° till ${Math.round(w.max)}°${w.rain?` · ${w.rain} % nederbörd`:""}</span><span class="wl-sub dim">${esc(w.place||o)}${w.set?` · solen går ner ${esc(w.set)}`:""}</span></div></div>`;
+    const B=Smart.homeBits();let homeCard="";
+    if(B&&(B.alarm||B.cars.length||B.ute.length||B.cams.length)){const ALS={disarmed:"Avlarmat",armed_away:"Larmat",armed_home:"Skalskydd",armed_night:"Natt",triggered:"Larmar!",pending:"Väntar",arming:"Larmar på"};
+      const chip=(icon,name,sub,attr,on,cls)=>`<button class="wl-chip${on?" on":""}${cls?" "+cls:""}" ${attr}>${ico(icon)}<span><b>${esc(name)}</b><small>${sub}</small></span></button>`;
+      const al=B.alarm,alOn=al&&al.state!=="disarmed";
+      homeCard=`<div class="wl-home"><div class="wl-chips2">`+
+        (al?chip("shield","Larmet",ALS[al.state]||esc(al.state),`data-walarm aria-expanded="${alOpen}"`,alOn,"al"+(al.state==="triggered"?" alarm":"")):"")+
+        B.cars.map(c=>chip("car",c.name.replace(/s? ?värmare$/i,"").trim()||c.name,c.sw.state==="on"?"Värmer nu":c.next?(c.next.f?`På ${hm2(c.next.start)} ${c.next.day}`:"Behövs inte"):"Av",`data-dhx="${c.sw.entity_id.split(".")[0]}:toggle:${c.sw.entity_id}" aria-pressed="${c.sw.state==="on"}" aria-label="Motorvärmare ${esc(c.name)}"`,c.sw.state==="on")).join("")+
+        B.ute.map(u=>chip("bulb",u.name,u.sw.state==="on"?"Tänd":"Släckt",`data-dhx="${u.sw.entity_id.split(".")[0]}:toggle:${u.sw.entity_id}" aria-pressed="${u.sw.state==="on"}"`,u.sw.state==="on")).join("")+
+        B.cams.slice(0,3).map(c=>chip("cam",c.name.replace(/s? ?övervakare$/i,"").trim()||c.name,"Visa live",`data-hcam="${c.id}"`,false)).join("")+
+        `</div>${al&&alOpen?`<div class="wl-card wl-alc">${Smart.alarmCtl(al,true)}</div>`:""}</div>`}
     const panel=(t,body)=>`<div class="wl-card wl-panel"><span class="wl-lbl">${t}</span>${body}</div>`;
     return `<div class="wl ${ph}">
       <div class="wl-hero">
@@ -3489,6 +3667,7 @@ const Dash=(function(){
         <span class="wl-time" data-dclock>${pad(h)}:${pad(d.getMinutes())}</span>
         <span class="wl-date">${esc(d.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"}))}</span>
         ${weather}
+        ${homeCard}
       </div>
       <div class="wl-side">${door}${leaveBtn}${scenes}<div class="wl-minis">${lights}${inne}${el}</div>${dagisRow||lunchRow?`<div class="wl-card wl-today">${dagisRow}${lunchRow}</div>`:""}</div>
       <div class="wl-strip">
@@ -3498,7 +3677,7 @@ const Dash=(function(){
       </div>
       ${s.live?"":`<p class="wl-demo">Visningsläge · styr på riktigt när Home Assistant är inkopplat</p>`}
     </div>`}
-  function html(wall){const L=Smart.liveDash(),d=new Date(),S=Smart.dev(),s=Smart.summary(),o=ort(),w=o?wxFor(o):null,cds=countdowns().slice(0,wall?2:3),td=Garage.todos().slice(0,4),
+  function html(wall){const L=Smart.liveDash(),d=new Date(),S=Smart.dev(),s=Smart.summary(),o=ort(),w=o?wxFor(o):null,cds=countdowns().slice(0,wall?2:3),td=Smart.todos().concat(Garage.todos()).slice(0,4),
       shop=String((store.get("t-inkop",{})||{}).items||"").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,8),
       inne=S.heat&&S.heat[0]?S.heat[0].t:21,camsOn=S.cams.filter(c=>c.on).length,vac=S.robots.find(r=>r.kind==="vac")||{st:"–"},sc=S.scene||"";
     const SC=[["home","Hemma","house"],["away","Borta","lock"],["night","Godnatt","moon"],["clean","Städa","spark"]];
@@ -3519,13 +3698,13 @@ const Dash=(function(){
       </div>
       ${s.live?"":`<p class="d-demo">Visningsläge · styr på riktigt när Home Assistant är inkopplat</p>`}
     </div>`}
-  let host=null;
+  let host=null,alOpen=false;
   function paint(){if(host&&!host.hidden)host.innerHTML=host.id==="v-wall"?wallHTML():html(false)}
-  function onClick(e){const hx=e.target.closest("[data-dhx]"),hl=e.target.closest("[data-dhl]");
+  function onClick(e){if(e.target.closest("[data-walarm]")){alOpen=!alOpen;paint();return}if(e.target.closest("[data-halarm]")&&!e.target.closest('[data-sv="alarm_disarm"]'))setTimeout(()=>{alOpen=false;paint()},400);const hx=e.target.closest("[data-dhx]"),hl=e.target.closest("[data-dhl]");
     if(hx){const[dm,sv,id]=hx.dataset.dhx.split(":");Smart.call(dm,sv,id);hx.classList.add("on");return}
     if(hl){if(hl.dataset.st==="locked"&&!hl.dataset.armed){hl.dataset.armed="1";const c=(hl.closest(".wl-door")||hl.parentElement).querySelector(".d-cap");if(c)c.textContent="Tryck igen för att låsa upp";setTimeout(()=>{if(hl.isConnected){delete hl.dataset.armed;paint()}},4000);return}
       Smart.call("lock",hl.dataset.st==="locked"?"unlock":"lock",hl.dataset.dhl);return}
-    const dx=e.target.closest("[data-dtdrop]");if(dx){if(!dx.classList.contains("armed")){dx.classList.add("armed");dx.textContent="Ta bort?";setTimeout(()=>{if(dx.isConnected&&dx.classList.contains("armed"))paint()},4000);return}Garage.dropTodo(dx.dataset.dtdrop);paint();return}
+    const dx=e.target.closest("[data-dtdrop]");if(dx){if(!dx.classList.contains("armed")){dx.classList.add("armed");dx.textContent="Ta bort?";setTimeout(()=>{if(dx.isConnected&&dx.classList.contains("armed"))paint()},4000);return}if(dx.dataset.dtdrop.startsWith("sm|")){const f=Object.assign({fill:0,filter:0,fd:3,ff:30},store.get("fontan",{}));f[dx.dataset.dtdrop.slice(3)]=Date.now();store.set("fontan",f)}else Garage.dropTodo(dx.dataset.dtdrop);paint();return}
     const sc=e.target.closest("[data-dscene]"),ac=e.target.closest("[data-dact]");
     if(sc){Smart.runScene(sc.dataset.dscene);paint();return}
     if(ac){const S=Smart.dev(),a=ac.dataset.dact;
