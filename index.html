@@ -659,6 +659,12 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .st-card .eyebrow{margin:0}.st-ok{margin:0;font-weight:600;color:var(--muted)}.st-ok.on{color:var(--ok)}
 .st-list{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.st-ev{display:flex;flex-direction:column;gap:8px}.st-ev small{font-weight:400}
 .st-card pre{max-height:240px;overflow:auto;margin:0}.st-d summary{cursor:pointer;font-weight:600;margin-bottom:8px}.st-card .elset{border:0;padding:0}
+#t-stage:has(.k3set){flex-wrap:wrap;flex-direction:row;align-content:flex-start}#t-stage:has(.k3set) canvas{flex:0 0 auto;margin-inline:auto}
+.k3set{flex:1 1 100%;width:100%;box-sizing:border-box;margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px;text-align:left}
+.k3set-h{display:flex;flex-direction:column}.k3set-h small{color:var(--muted)}.k3seg{display:flex;width:100%;max-width:420px}.k3seg button{flex:1;white-space:nowrap}
+.k3dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:0}.k3dl div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.k3dl dt{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.k3dl dd{margin:2px 0 0;font-size:.92rem}
+.k3tips{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
 /* väggvyn */
 .mv .mv-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:6px}.mv .mv-row .fld{flex:0 0 auto}.mv .mv-row input[type=time]{min-width:7.5em}
 .mv-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.mv-days button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:700 .85rem var(--f-ui);cursor:pointer}
@@ -1750,10 +1756,16 @@ const K3F=()=>{
   function info(tri){const m=[1e9,1e9,1e9],M=[-1e9,-1e9,-1e9];let vol=0;
     for(let i=0;i<tri.length;i+=9){for(let k=0;k<9;k+=3)for(let a=0;a<3;a++){const x=tri[i+k+a];if(x<m[a])m[a]=x;if(x>M[a])M[a]=x}
       const[ax,ay,az,bx,by,bz,cx,cy,cz]=tri.slice(i,i+9);vol+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6}
-    return{min:m,max:M,size:[M[0]-m[0],M[1]-m[1],M[2]-m[2]],vol:Math.abs(vol),n:tri.length/9}}
+    // nedåtvända ytor: mot bädden (fot) eller i luften brantare än 45° (behöver stöd)
+    const sg=vol<0?-1:1;let foot=0,over=0,surf=0;
+    for(let i=0;i<tri.length;i+=9){const ux=tri[i+3]-tri[i],uy=tri[i+4]-tri[i+1],uz=tri[i+5]-tri[i+2],vx=tri[i+6]-tri[i],vy=tri[i+7]-tri[i+1],vz=tri[i+8]-tri[i+2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=(ux*vy-uy*vx)*sg,l=Math.hypot(nx,ny,nz);if(l<1e-12)continue;const ar=l/2,cz=(tri[i+2]+tri[i+5]+tri[i+8])/3;surf+=ar;
+      if(nz/l<-.99&&cz<m[2]+.05)foot+=ar;else if(nz/l<-.72&&cz>m[2]+.3)over+=ar}
+    return{min:m,max:M,size:[M[0]-m[0],M[1]-m[1],M[2]-m[2]],vol:Math.abs(vol),n:tri.length/9,foot,over,surf}}
   return{run,info}
 };const K3=K3F();
 const K3EX=`// Namn: Väggkrok
+// Utskrift: material=PLA; lager=0.2; väggar=4; fyllnad=25; mönster=gyroid; stöd=nej; brim=nej; ligg=På sidan, så att lagren går längs kroken och den blir stark; tips=Fler väggar gör kroken starkare än mer fyllnad
 // Exempel. Be Claude om en modell och klistra in koden här.
 const bredd = param("bredd", 20, "Bredd (mm)");
 const tjock = param("tjock", 5, "Tjocklek (mm)");
@@ -1831,8 +1843,37 @@ const K3SPEC=`Skriv koden i ETT kodblock (js) och följ formatet exakt:
 - Funktioner: cube(x,y,z,{center}) (hörn i origo), cylinder(r,h,{r1,r2,fn,center}) (står på z=0 längs z, centrerad i x/y), cone(r,h), sphere(r), tube(r,vägg,h), roundedBox(x,y,z,radie), extrude(punkter,höjd,{scale}) där punkter är [[x,y],...] eller circle(r), rect(w,d,{center}), roundedRect(w,d,r,{center}); union(a,b,...), difference(a,b,...), intersection(a,b).
 - Metoder: .translate(x,y,z) .rotate(x,y,z) (grader) .scale(k) .mirror("x") .center() .onFloor() .subtract(...) .union(...)
 - Hål ska sticka ut 1 mm på båda sidor. Platt undersida på z=0, inga överhäng över 45°, väggar minst 1,5 mm, skruvhål +0,4 mm.
-- Ingen text eller andra funktioner.`;
+- Ingen text eller andra funktioner.
+- Andra raden: // Utskrift: material=PLA; lager=0.2; väggar=3; fyllnad=15; mönster=gyroid; stöd=nej; brim=nej; ligg=<hur den ska ligga på bädden>; tips=<ett kort tips>
+  Välj värden som väger snabbhet mot kvalitet och styrka för just den här saken (lager 0.12–0.28 mm, väggar 2–6, fyllnad 10–60 %).`;
 function k3Prompt(desc,code){return `Gör en 3D-modell för min 3D-skrivare (FDM, ${PRN.name}, byggyta ${PRN.x} × ${PRN.y} × ${PRN.z} mm) till min app Hemma: ${desc}\n\n`+(code?`Utgå från och ändra den här modellen:\n\`\`\`js\n${code}\n\`\`\`\n\n`:"")+K3SPEC+`\n\nSkriv en rad om mått och material efter kodblocket.`}
+// --- utskriftsinställningar för modellen ---
+function k3Set(code){const r={},m=/^\s*\/\/\s*Utskrift:\s*(.+)$/im.exec(code||"");if(!m)return null;
+  m[1].split(";").forEach(p=>{const i=p.indexOf("=");if(i<0)return;const k=p.slice(0,i).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),v=p.slice(i+1).trim();if(k&&v)r[k]=v});return r}
+const K3MODES=[["snabb","Snabbt"],["balans","Balanserat"],["kval","Bästa kvalitet"]];
+function k3Plan(M,code,mode){const i=M.info,c=k3Set(code)||{},num=(v,d)=>{const x=parseFloat(String(v||"").replace(",","."));return isFinite(x)?x:d},yes=v=>/^(ja|yes|true|1)/i.test(String(v||""));
+  const mat=(c.material||"PLA").toUpperCase(),mg=MATG.find(x=>x.m.toUpperCase()===mat)||MATG[0];
+  const hi=i.size[2],fp=Math.max(1,Math.min(i.size[0],i.size[1])),overF=i.surf?i.over/i.surf:0,thin=hi/fp;
+  let L=num(c.lager,.2),W=Math.round(num(c.vaggar,i.vol>150000?3:2.5)),F=Math.round(num(c.fyllnad,15)),pat=c.monster||"gyroid";
+  const sup=c.stod!=null?yes(c.stod):overF>.02,brim=c.brim!=null?yes(c.brim):(thin>2.5||i.foot<250);
+  if(mode==="snabb"){L=Math.max(L,.28);W=Math.max(2,W-1);F=Math.min(F,12);pat="lightning"===pat?pat:(F<=12?"grid":pat)}
+  if(mode==="kval"){L=Math.min(L,.12);W=W+1;}
+  L=Math.min(.28,Math.max(.08,L));W=Math.max(2,Math.min(6,W));
+  const prof=L<=.1?"0.08 mm Extra Fine":L<=.13?"0.12 mm Fine":L<=.17?"0.16 mm Optimal":L<=.21?"0.20 mm Standard":L<=.25?"0.24 mm Draft":"0.28 mm Super Draft";
+  const lay=Math.ceil(hi/L);
+  const tips=[];if(sup)tips.push(`Ungefär ${Math.round(overF*100)} % av ytan hänger fritt brantare än 45°. Slå på <b>stöd</b> (träd, bara från byggplattan).`);
+  if(brim)tips.push(thin>2.5?"Hög och smal modell. Slå på <b>brim</b> så att den inte välter.":"Liten yta mot bädden. Slå på <b>brim</b> så att den sitter fast.");
+  if(mode==="kval")tips.push("Sänk gärna hastigheten på ytterväggen i Creality Print för slätare yta, och välj sömmen Bakåt (Back) så syns den mindre.");
+  if(mode==="snabb")tips.push("Snabbast, men lagren syns tydligare. Bra till provbitar och saker som inte syns.");
+  if(c.tips)tips.push(esc(c.tips));
+  return{mat:mg,L,W,F,pat,sup,brim,prof,lay,ligg:c.ligg||"",tips,fromClaude:!!k3Set(code)}}
+function k3SetHTML(M,code){if(!M||M.err||M.busy||!M.info)return "";const mode=store.get("k3-mode","balans"),P=k3Plan(M,code,mode),f=x=>String(x).replace(".",",");
+  const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<div class="k3set"><div class="k3set-h"><b>Inställningar för ${esc(PRN.name)}</b><small>${P.fromClaude?"Förslag från Claude, anpassat efter läget":"Uträknat från modellens form"}</small></div>
+    <div class="seg k3seg" role="group" aria-label="Snabbhet eller kvalitet">${K3MODES.map(([k,l])=>`<button type="button" data-k3m="${k}" aria-pressed="${mode===k}">${l}</button>`).join("")}</div>
+    <dl class="k3dl">${row("Material",`${esc(P.mat.m)} · munstycke ${P.mat.noz}, bädd ${P.mat.bed}`)}${row("Profil i Creality Print",`<b>${P.prof}</b> (${P.lay} lager)`)}${row("Väggar",`${P.W} st`)}${row("Fyllnad",`${P.F} % · ${esc(P.pat)}`)}
+      ${row("Stöd",P.sup?"<b>Ja</b>, träd från byggplattan":"Nej")}${row("Brim",P.brim?"<b>Ja</b>, 5 mm":"Nej")}${P.ligg?row("Så ska den ligga",esc(P.ligg)):""}</dl>
+    ${P.tips.length?`<ul class="k3tips">${P.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}</div>`}
 function k3Code(t){const m=/```(?:js|javascript)?[^\n]*\n([\s\S]*?)```/i.exec(t||"");return(m?m[1]:t||"").trim()}
 tool("kod",{group:"3d",kind:"3d",icon:"cube",title:"Egen modell från Claude",sub:"Beskriv saken för Claude, klistra in koden och ladda ner STL",
   form:()=>sec("Beskriv vad du vill ha",area("desc","",'rows="3" placeholder="En krok till garageväggen för en 25 mm stång, med två skruvhål"')+chk("fromcur","Ändra modellen som är öppen",false)+acts(act("ask","Fråga Claude",true))+`<p class="note" id="k3-ask" hidden></p>`)+sec("",fld("Modell",`<select data-k="mid" id="f-mid" data-nokeep></select>`)+acts(act("paste","Klistra in ny från Claude",true),act("ny","Tom modell"),act("copy","Kopiera koden"),act("del","Ta bort")))+
@@ -1860,7 +1901,8 @@ tool("kod",{group:"3d",kind:"3d",icon:"cube",title:"Egen modell från Claude",su
     if(M.busy){$("#t-print").disabled=true;return{canvas:cv,meta:"Räknar fram modellen …"}}
     if(M.err)return{canvas:cv,meta:"Rätta koden, eller be Claude om en ny version."};
     const i=M.info,g=i.vol/1000*PLA;
-    return{canvas:cv,meta:`${mm(i.size[0])} × ${mm(i.size[1])} × ${mm(i.size[2])} mm · högst ${qtyF(Math.round(g*10)/10)} g (${money(g/1000*P3.price)}) helt massiv`+(fitsPrn(i.size)?"":` · ⚠ Får inte plats i ${PRN.name} (${PRN.x} × ${PRN.y} × ${PRN.z} mm). Dela upp den eller gör den mindre.`)}},
+    return{extra:k3SetHTML(M,kNow().code),canvas:cv,meta:`${mm(i.size[0])} × ${mm(i.size[1])} × ${mm(i.size[2])} mm · högst ${qtyF(Math.round(g*10)/10)} g (${money(g/1000*P3.price)}) helt massiv`+(fitsPrn(i.size)?"":` · ⚠ Får inte plats i ${PRN.name} (${PRN.x} × ${PRN.y} × ${PRN.z} mm). Dela upp den eller gör den mindre.`)}},
+  onStage(e){const b=e.target.closest("[data-k3m]");if(!b)return;store.set("k3-mode",b.dataset.k3m);render(false)},
   full(){const M=kRun();if(M.busy)throw new Error("Modellen räknas fortfarande fram");if(M.err)throw new Error(M.err);return Array.from(M.tri)},
   fname:()=>`${kName(kNow().code).toLowerCase().replace(/[^a-z0-9åäö]+/g,"-").replace(/^-|-$/g,"")||"modell"}.stl`});
 
@@ -1899,7 +1941,7 @@ function render(anim){
   if(t.kind==="label"){renderLabel();return}
   if(t.kind==="lib"){$("#t-stage").innerHTML=t.build();$("#t-warn").hidden=true;return}
   if(t.kind==="calc"){$("#t-stage").innerHTML=t.build();$("#t-warn").hidden=true;return}
-  if(t.kind==="3d"){const r=t.preview(),st=$("#t-stage");st.innerHTML="";st.classList.toggle("night",!!r.night);st.appendChild(r.canvas);$("#t-meta").textContent=r.meta;$("#t-warn").hidden=true;$("#t-print").disabled=false;return}
+  if(t.kind==="3d"){const r=t.preview(),st=$("#t-stage");st.innerHTML="";st.classList.toggle("night",!!r.night);st.appendChild(r.canvas);if(r.extra)st.insertAdjacentHTML("beforeend",r.extra);$("#t-meta").textContent=r.meta;$("#t-warn").hidden=true;$("#t-print").disabled=false;return}
   lastHTML=wrapRC(t.build(),t.flush);previewRC("t",lastHTML,anim);
   const w=$("#t-warn"),msg=t.warn?t.warn():"";w.hidden=!msg;w.textContent=msg;$("#t-print").disabled=false;
 }
