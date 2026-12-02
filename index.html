@@ -671,7 +671,7 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .linkb{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
 .sh-tile.alarm.on .sh-ic{background:#fde2e1;color:#b42318}.sh-cam[data-hcam]{cursor:zoom-in}
 .camlive{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.camlive-in{width:min(100%,1100px);display:flex;flex-direction:column;gap:10px;color:#fff}.camlive-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.camlive-h b{font:700 1.2rem var(--f-display)}
+.camlive-in{width:min(100%,1100px);display:flex;flex-direction:column;gap:10px;color:#fff}.camlive-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.camlive-h b{font:700 1.2rem var(--f-display)}.camlive-h .btn{background:#fff;color:#14213d;border-color:#fff;min-width:5.5em}
 .camlive-v{position:relative;background:#000;border-radius:14px;min-height:220px;display:grid;place-items:center;overflow:hidden}.camlive video,.camlive img{width:100%;max-height:78vh;object-fit:contain;display:block}.camlive-m{color:#fff;opacity:.8;padding:24px;text-align:center;margin:0}.camlive small{opacity:.6}
 .wl-home{margin-top:clamp(10px,2.5vh,22px);display:flex;flex-direction:column;gap:10px;max-width:640px}
 .wl-chips2{display:flex;flex-wrap:wrap;gap:8px}
@@ -1639,7 +1639,7 @@ tool("skylt",{group:"3d",kind:"3d",icon:"tag3",title:"Namnskylt och nyckelring",
 
 
 // --- egen modell från kod (CSG med BSP-träd)
-const K3=(()=>{
+const K3F=()=>{
   const EPS=1e-5;
   class V{constructor(x,y,z){this.x=x;this.y=y;this.z=z}
     c(){return new V(this.x,this.y,this.z)}neg(){return new V(-this.x,-this.y,-this.z)}
@@ -1752,7 +1752,7 @@ const K3=(()=>{
       const[ax,ay,az,bx,by,bz,cx,cy,cz]=tri.slice(i,i+9);vol+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6}
     return{min:m,max:M,size:[M[0]-m[0],M[1]-m[1],M[2]-m[2]],vol:Math.abs(vol),n:tri.length/9}}
   return{run,info}
-})();
+};const K3=K3F();
 const K3EX=`// Namn: Väggkrok
 // Exempel. Be Claude om en modell och klistra in koden här.
 const bredd = param("bredd", 20, "Bredd (mm)");
@@ -1774,11 +1774,22 @@ const kNow=()=>KM.find(m=>m.id===kCur)||KM[0];
 const kName=c=>{const m=/^\s*\/\/\s*Namn:\s*(.+)$/m.exec(c||"");return m?m[1].trim():"Namnlös modell"};
 let kSaveT=0;const saveKM=()=>{clearTimeout(kSaveT);kSaveT=setTimeout(()=>{store.set("3d-kod",KM);store.set("3d-kod-cur",kCur)},600)};
 const KV={yaw:-38,pitch:28,zoom:1};let kMesh=null,kKey="",kSig="";
+// Modellen räknas fram i en egen tråd, så att appen aldrig hänger sig på en tung modell
+let kW=null,kJob=0,kTO=0;
+function kWorker(){if(kW)return kW;const src=`const K3=(${K3F.toString()})();onmessage=e=>{const d=e.data;try{const r=K3.run(d.code,d.vals);const t=new Float32Array(r.tri);postMessage({id:d.id,tri:t,params:r.params,info:K3.info(r.tri)},[t.buffer])}catch(er){postMessage({id:d.id,err:String(er&&er.message||er)})}}`;
+  kW=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+  kW.onmessage=e=>{const d=e.data;if(d.id!==kJob)return;clearTimeout(kTO);const prev=kMesh;kMesh=d.err?{err:d.err,params:prev&&prev.params||[]}:{tri:d.tri,params:d.params,info:d.info};if(curTool===T.kod)render(false)};
+  kW.onerror=e=>{e.preventDefault&&e.preventDefault();clearTimeout(kTO);kW.terminate();kW=null;kMesh={err:"Koden kraschade: "+(e.message||"okänt fel"),params:[]};if(curTool===T.kod)render(false)};return kW}
 function kRun(){const m=kNow(),key=m.code+"\u0001"+JSON.stringify(m.vals||{});if(key===kKey&&kMesh)return kMesh;kKey=key;
-  try{const r=K3.run(m.code,m.vals);kMesh={tri:r.tri,params:r.params,info:K3.info(r.tri)}}catch(e){kMesh={err:String(e&&e.message||e),params:kMesh&&kMesh.params||[]}}return kMesh}
+  let w=null;try{w=kWorker()}catch(e){w=null}
+  if(!w){try{const r=K3.run(m.code,m.vals);kMesh={tri:r.tri,params:r.params,info:K3.info(r.tri)}}catch(e){kMesh={err:String(e&&e.message||e),params:kMesh&&kMesh.params||[]}}return kMesh}
+  const id=++kJob,prev=kMesh;kMesh={busy:true,params:prev&&prev.params||[],old:prev&&prev.tri?prev:null};w.postMessage({id,code:m.code,vals:m.vals||{}});clearTimeout(kTO);
+  kTO=setTimeout(()=>{if(id!==kJob)return;kW.terminate();kW=null;kMesh={err:"Modellen är för tung, den tog över 20 sekunder att räkna fram. Be Claude göra en enklare version, till exempel med färre hål eller lägre detalj (fn).",params:prev&&prev.params||[]};if(curTool===T.kod)render(false)},20000);
+  return kMesh}
 function kDraw(cv,M){const dpr=Math.min(2,window.devicePixelRatio||1),st=$("#t-stage"),Wc=Math.max(240,Math.min(560,(st?st.clientWidth:340)-34)),Hc=Math.round(Wc*.8);
   if(cv.width!==Math.round(Wc*dpr)){cv.width=Math.round(Wc*dpr);cv.height=Math.round(Hc*dpr)}const g=cv.getContext("2d"),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
-  if(!M||M.err||!M.tri){g.fillStyle="#64748b";g.font=`${14*dpr}px Inter,Arial,sans-serif`;g.textAlign="center";g.fillText(M&&M.err?"Koden gick inte att köra":"Ingen modell",W/2,H/2);return}
+  if(M&&M.busy&&M.old){M=M.old;g.globalAlpha=.45}else g.globalAlpha=1;
+  if(!M||M.err||!M.tri||M.busy){g.fillStyle="#64748b";g.font=`${14*dpr}px Inter,Arial,sans-serif`;g.textAlign="center";g.fillText(M&&M.busy?"Räknar fram modellen …":M&&M.err?"Koden gick inte att köra":"Ingen modell",W/2,H/2);return}
   const{tri,info}=M,cx=(info.min[0]+info.max[0])/2,cy=(info.min[1]+info.max[1])/2,cz=(info.min[2]+info.max[2])/2,R=Math.max(1,Math.hypot(...info.size)/2);
   const ya=KV.yaw*Math.PI/180,pa=KV.pitch*Math.PI/180,cY=Math.cos(ya),sY=Math.sin(ya),cP=Math.cos(pa),sP=Math.sin(pa),k=Math.min(W,H)*.46/R*KV.zoom;
   // vy: x åt höger, y uppåt på skärmen, z mot betraktaren
@@ -1846,10 +1857,11 @@ tool("kod",{group:"3d",kind:"3d",icon:"cube",title:"Egen modell från Claude",su
     if(!form._k3){form._k3=1;form.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.kp;if(k==null||curTool!==T.kod)return;const m=kNow();(m.vals=m.vals||{})[k]=e.target.value;saveKM();schedule()})}},
   preview(){const M=kRun(),cv=kCanvas();kParams(M.params||[]);const er=$("#k3-err");if(er){er.hidden=!M.err;er.textContent=M.err?"Fel i koden: "+M.err:""}
     requestAnimationFrame(()=>kDraw(cv,M));kDraw(cv,M);$("#t-print").disabled=!!M.err;
+    if(M.busy){$("#t-print").disabled=true;return{canvas:cv,meta:"Räknar fram modellen …"}}
     if(M.err)return{canvas:cv,meta:"Rätta koden, eller be Claude om en ny version."};
     const i=M.info,g=i.vol/1000*PLA;
     return{canvas:cv,meta:`${mm(i.size[0])} × ${mm(i.size[1])} × ${mm(i.size[2])} mm · högst ${qtyF(Math.round(g*10)/10)} g (${money(g/1000*P3.price)}) helt massiv`+(fitsPrn(i.size)?"":` · ⚠ Får inte plats i ${PRN.name} (${PRN.x} × ${PRN.y} × ${PRN.z} mm). Dela upp den eller gör den mindre.`)}},
-  full(){const M=kRun();if(M.err)throw new Error(M.err);return M.tri},
+  full(){const M=kRun();if(M.busy)throw new Error("Modellen räknas fortfarande fram");if(M.err)throw new Error(M.err);return Array.from(M.tri)},
   fname:()=>`${kName(kNow().code).toLowerCase().replace(/[^a-z0-9åäö]+/g,"-").replace(/^-|-$/g,"")||"modell"}.stl`});
 
 
@@ -3113,7 +3125,7 @@ const Smart=(function(){
   function send(o){return new Promise((ok,no)=>{if(!ws||ws.readyState!==1)return no(new Error("Inte ansluten till Home Assistant"));const id=wsId++;o.id=id;pend[id]={ok,no};ws.send(JSON.stringify(o))})}
   let gEd=null,gOpen="";const GR=()=>store.get("ha-groups",[]),saveGR=g=>store.set("ha-groups",g);
   const dragging=()=>{const a=document.activeElement;return a&&(a.type==="range"||(gEd&&a.closest&&a.closest(".sh-ged")))};
-  function soon(){clearTimeout(rTimer);rTimer=setTimeout(()=>{if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody();if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
+  function soon(){if(rTimer)return;rTimer=setTimeout(()=>{rTimer=0;if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody();if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
   function haConnect(){if(!live())return;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}
     if(location.protocol==="https:"&&/^http:/i.test(base())){wsState="err";wsMsg="Adressen måste börja med https:// när Hemma öppnas från webben. Använd Tailscale-adressen som slutar på .ts.net.";render();return}
     if(retry<3){wsState="busy";wsMsg=""}
@@ -3264,15 +3276,15 @@ actions:
       n.onerror=()=>{if(first)msg.textContent="Kameran svarar inte. Testa att öppna den i Home Assistant-appen, och kolla att den är online i Calex-appen.";camT=setTimeout(()=>poll(first),5000)};
       n.src=base()+p+(p.includes("?")?"&":"?")+"t="+Date.now()};
     const tryHls=()=>Promise.race([send({type:"camera/stream",entity_id:id,format:"hls"}),new Promise((_,no)=>setTimeout(()=>no(0),8000))]).then(r=>{if(o.hidden)return;const u=r&&r.url;if(!u)throw 0;
-      const can=vid.canPlayType("application/vnd.apple.mpegurl");if(!can)throw 0;
+      const can=vid.canPlayType("application/vnd.apple.mpegurl");if(!can)throw new Error("den här webbläsaren kan inte spela upp HLS-video");
       vid.src=base()+u;vid.hidden=false;let ok=false;vid.onplaying=()=>{ok=true;done("Livebild via Home Assistant")};
-      vid.onerror=()=>{vid.hidden=true;poll(true)};vid.play().catch(()=>{});setTimeout(()=>{if(!ok&&!o.hidden){vid.hidden=true;vid.removeAttribute("src");vid.load();poll(true)}},12000)});
+      vid.onerror=()=>{vid.hidden=true;msg.hidden=false;msg.textContent="Videon kunde inte spelas upp (fel "+((vid.error&&vid.error.code)||"?")+"). Visar stillbild.";poll(false)};vid.play().catch(()=>{});setTimeout(()=>{if(!ok&&!o.hidden){vid.hidden=true;vid.removeAttribute("src");vid.load();poll(true)}},12000)});
     const r=entReg[id]||{},eufy=r.platform==="eufy_security";
     if(!eufy){tryHls().catch(()=>poll(true));return}
     // Eufy: kameran måste först börja strömma (turn_on), sedan kan HA spela upp den. Stängs av igen när rutan stängs, för batteriets skull.
     eufyOn=id;msg.textContent="Väcker kameran …";call("camera","turn_on",id);let n=0;
     const wait=()=>{if(o.hidden)return;const e=haMap[id],f=e&&e.attributes.supported_features||0;
-      if((f&2)||(e&&e.state==="streaming")){msg.textContent="Startar livebild …";tryHls().catch(()=>{msg.textContent="Kameran strömmar men Home Assistant kan inte spela upp den. Eufy behöver tillägget go2rtc i Home Assistant.";poll(false)});return}
+      if((f&2)||(e&&e.state==="streaming")){msg.textContent="Startar livebild …";tryHls().catch(er=>{msg.textContent="Kameran strömmar men Home Assistant kan inte spela upp den."+(er&&er.message?" Felet från Home Assistant: "+er.message:" Ingen video kom fram inom 12 sekunder.");poll(false)});return}
       if(++n>25){msg.textContent="Kameran startade ingen livebild. Visar senaste bilden i stället.";poll(false);return}camT=setTimeout(wait,1000)};
     camT=setTimeout(wait,1500)}
   function camClose(){clearTimeout(camT);if(eufyOn){call("camera","turn_off",eufyOn);eufyOn=""}const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
@@ -3432,7 +3444,7 @@ actions:
       return tile(cls("heat"+(st!=="off"?" on":"")),top()+nmh+`<small>${cur!=null?"Nu "+f1(cur)+"°":""}${cur!=null?" · ":""}${HV[st]||esc(st)}</small>`+(t!=null&&!edit?`<div class="tstep"><button data-hct="${id}" data-d="-0.5" aria-label="Sänk">−</button><span>${f1(t)}°</span><button data-hct="${id}" data-d="0.5" aria-label="Höj">+</button></div>`:""))}
     if(dm==="lock"){const lk=st==="locked";return tile(cls("lock"+(lk?" on":"")),top()+nmh+`<small>${LCK[st]||esc(st)}</small>`+(edit?"":`<div class="acts"><button class="btn sm${lk?"":" pri"}" data-hlock="${id}" data-st="${st}">${lk?"Lås upp":"Lås"}</button></div>`))}
     if(dm==="vacuum"||dm==="lawn_mower"){const run=st==="cleaning"||st==="mowing";return tile(cls("robot"+(run?" on":"")),top(a.battery_level!=null?`<span class="pill">${a.battery_level} %</span>`:"")+nmh+`<small>${VAC[st]||esc(st)}</small>`+(edit?"":`<div class="acts"><button class="btn sm" data-hx="${dm}:${run?(dm==="vacuum"?"return_to_base":"dock"):(dm==="vacuum"?"start":"start_mowing")}:${id}">${run?"Åk hem":"Starta"}</button></div>`))}
-    if(dm==="camera"){return tile(cls("cam wide"),top(edit?"":`<button class="btn sm" data-hcam="${id}">Live</button>`)+nmh+(a.entity_picture?`<img class="sh-cam" data-hcam="${id}" role="button" tabindex="0" loading="lazy" alt="Bild från ${esc(nm(x))}" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/10000))}">`:`<small>${esc(st)}</small>`))}
+    if(dm==="camera"){return tile(cls("cam wide"),top(edit?"":`<button class="btn sm" data-hcam="${id}">Live</button>`)+nmh+(a.entity_picture?`<img class="sh-cam" data-hcam="${id}" role="button" tabindex="0" loading="lazy" alt="Bild från ${esc(nm(x))}" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/30000))}">`:`<small>${esc(st)}</small>`))}
     if(dm==="alarm_control_panel"){const off=st==="disarmed",tr=st==="triggered";return tile(cls("alarm wide"+(off?"":" on")),top(`<span class="st ${off?"ok":tr?"late":"soon"}">${ALM[st]||esc(st)}</span>`)+nmh+(edit?"":alarmCtl(x,false)))}
     return tile(cls(""),top()+nmh+`<small>${esc(st)}</small>`)}
   // egna lampgrupper, skapas i Hemma
@@ -3470,7 +3482,11 @@ actions:
       (sc.length?`<div class="sh-scenes">${sc.map(x=>`<button class="scene${hidden.has(x.entity_id)?" dim":""}" ${edit?`data-hhide="${x.entity_id}"`:`data-hx="${x.entity_id.split(".")[0]}:turn_on:${x.entity_id}"`}>${ico(x.entity_id.startsWith("scene")?"spark":"moon")}<span>${esc(nm(x))}</span></button>`).join("")}</div>`
         :note("Tips: skapa scener i Home Assistant, till exempel Godnatt och Lämnar hemmet, under Inställningar → Automationer och scener → Scener. De dyker upp här automatiskt."))+
       (edit?"":mvHTML()+fHTML())+keys.map(k=>`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${esc(k?(areas[k]||"Rum"):"Utan rum")}</h2><span class="muted">${g[k].length+(gg[k]||[]).length}</span></div><div class="sh-grid">${(gg[k]||[]).map(gTile).join("")}${g[k].map(haTile).join("")}</div></section>`).join("")}
-  function paintBody(){const b=$("#sh-body");if(b)b.innerHTML=live()?haBody():demoHTML()}
+  // Ritar om Styr. Kamerabilder som inte ändrats återanvänds, så att de inte laddas ner på nytt vid varje uppdatering,
+  // och om man håller på att skriva i ett fält väntar vi tills man är klar.
+  function keepImgs(el,html){const old=new Map();el.querySelectorAll("img[src]").forEach(i=>old.set(i.getAttribute("src"),i));el.innerHTML=html;
+    if(old.size)el.querySelectorAll("img[src]").forEach(n=>{const o=old.get(n.getAttribute("src"));if(o&&o.complete){old.delete(n.getAttribute("src"));n.replaceWith(o)}})}
+  function paintBody(){const b=$("#sh-body");if(!b)return;const f=document.activeElement;if(f&&b.contains(f)&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){soon();return}keepImgs(b,live()?haBody():demoHTML())}
   function liveDash(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id)),by=dm=>all.filter(x=>x.entity_id.startsWith(dm+"."));
     return{scenes:by("scene").concat(by("script")).slice(0,4).map(x=>({id:x.entity_id,name:nm(x)})),lock:by("lock")[0]||null,climate:by("climate").find(x=>x.attributes.current_temperature!=null)||null,
       vac:by("vacuum")[0]||null,lunch:lunchOf(),cams:by("camera").length,lightsOn:by("light").filter(x=>x.state==="on").length,lights:by("light").length}}
