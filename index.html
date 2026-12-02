@@ -3253,7 +3253,7 @@ actions:
       <div class="ft-r${late.some(q=>q.key==="sm|filter")?" due":""}"><span>Filtret bytt <b>${ago(f.filter)}</b></span><button class="btn sm" data-ftdo="filter">Bytte nyss</button></div>
       <p class="muted" style="margin:0;font-size:.85rem">Påminn om vatten var <input class="ft-n" type="number" min="1" max="30" data-ftn="fd" value="${f.fd}"> dag och om filtret var <input class="ft-n" type="number" min="7" max="120" data-ftn="ff" value="${f.ff}"> dag. Påminnelserna syns under Att göra på startsidan.</p></div></div></section>`}
   // --- kameror live ---
-  let camT=0;
+  let camT=0,eufyOn="";
   function camOpen(id){let o=$("#camlive");if(!o){o=document.createElement("div");o.id="camlive";o.className="camlive";o.setAttribute("role","dialog");document.body.appendChild(o);
       o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-camx]"))camClose()})}
     const x=haMap[id];if(!x)return;o.innerHTML=`<div class="camlive-in"><div class="camlive-h"><b>${esc(nm(x))}</b><button class="btn sm" data-camx>Stäng</button></div><div class="camlive-v"><video playsinline muted autoplay controls hidden></video><img alt="Bild från ${esc(nm(x))}" hidden><p class="camlive-m">Startar livebild …</p></div><small id="camlive-s"></small></div>`;o.hidden=false;
@@ -3267,8 +3267,15 @@ actions:
       const can=vid.canPlayType("application/vnd.apple.mpegurl");if(!can)throw 0;
       vid.src=base()+u;vid.hidden=false;let ok=false;vid.onplaying=()=>{ok=true;done("Livebild via Home Assistant")};
       vid.onerror=()=>{vid.hidden=true;poll(true)};vid.play().catch(()=>{});setTimeout(()=>{if(!ok&&!o.hidden){vid.hidden=true;vid.removeAttribute("src");vid.load();poll(true)}},12000)});
-    tryHls().catch(()=>poll(true))}
-  function camClose(){clearTimeout(camT);const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
+    const r=entReg[id]||{},eufy=r.platform==="eufy_security";
+    if(!eufy){tryHls().catch(()=>poll(true));return}
+    // Eufy: kameran måste först börja strömma (turn_on), sedan kan HA spela upp den. Stängs av igen när rutan stängs, för batteriets skull.
+    eufyOn=id;msg.textContent="Väcker kameran …";call("camera","turn_on",id);let n=0;
+    const wait=()=>{if(o.hidden)return;const e=haMap[id],f=e&&e.attributes.supported_features||0;
+      if((f&2)||(e&&e.state==="streaming")){msg.textContent="Startar livebild …";tryHls().catch(()=>{msg.textContent="Kameran strömmar men Home Assistant kan inte spela upp den. Eufy behöver tillägget go2rtc i Home Assistant.";poll(false)});return}
+      if(++n>25){msg.textContent="Kameran startade ingen livebild. Visar senaste bilden i stället.";poll(false);return}camT=setTimeout(wait,1000)};
+    camT=setTimeout(wait,1500)}
+  function camClose(){clearTimeout(camT);if(eufyOn){call("camera","turn_off",eufyOn);eufyOn=""}const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
   document.addEventListener("keydown",e=>{if(e.key==="Escape")camClose()});
   // --- larmet ---
   const PIN=()=>store.get("alarm-pin","");let pinFor="",pinNew=false;
