@@ -707,6 +707,23 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .cam-t img{width:100%;height:100%;object-fit:cover;display:block}.cam-t span{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;font:600 .8rem var(--f-ui);background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;max-width:calc(100% - 16px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cam-t .ico{width:14px;height:14px}
 .sh-tile .pw{color:var(--fg);font-weight:700}.sh-en{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-top:2px}.sh-en span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.sh-en .kr{font-weight:700;color:var(--fg)}.sh-en .ico{width:14px;height:14px;color:#e0a21b}.sh-kind{align-self:flex-start;margin-top:4px}
 .sh-tile.plug.on{background:color-mix(in srgb,#e0a21b 10%,var(--surface));border-color:color-mix(in srgb,#e0a21b 35%,var(--line))}.sh-tile.plug.on .sh-ic{background:color-mix(in srgb,#e0a21b 18%,var(--surface));color:#b07600}
+.sh-tile.tap{cursor:pointer}.sh-more{font-size:.78rem;font-weight:700;color:var(--accent);margin-top:2px}
+.stsheet{position:fixed;inset:0;z-index:70;background:rgba(10,14,24,.45);display:flex;align-items:flex-end;justify-content:center;animation:stf .18s ease}
+@keyframes stf{from{opacity:0}}@keyframes stu{from{transform:translateY(40px);opacity:.4}}
+.st-in{width:min(100%,640px);max-height:92vh;overflow:auto;background:var(--surface);color:var(--fg);border-radius:26px 26px 0 0;padding:10px max(18px,env(safe-area-inset-right,0px)) max(22px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:stu .22s ease}
+@media (min-width:700px){.stsheet{align-items:center}.st-in{border-radius:26px;padding-bottom:22px}}
+.st-grab{width:40px;height:5px;border-radius:9px;background:var(--line-2);align-self:center}
+.st-h{display:flex;align-items:center;gap:12px}.st-h>div{flex:1;min-width:0;display:flex;flex-direction:column}.st-h b{font:800 1.2rem var(--f-display)}.st-h small{color:var(--muted)}
+.st-x0{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg);cursor:pointer;font-size:1rem;flex:none}
+.st-chips{display:flex;gap:6px;flex-wrap:wrap}.st-chips button{border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:7px 14px;font:600 .88rem var(--f-ui);cursor:pointer}.st-chips button[aria-pressed=true]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.st-seg{display:flex;align-self:stretch}.st-seg button{flex:1}
+.st-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st-sum div{background:var(--surface-2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}.st-sum small{color:var(--muted);font-size:.75rem}.st-sum b{font:800 clamp(1rem,4.4vw,1.3rem) var(--f-display);white-space:nowrap}
+.st-svg{width:100%;height:190px;display:block}.st-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.st-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.st-x{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:-4px}
+.st-bars{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:6px}.st-bars.many{gap:3px}.st-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.st-bar i{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--accent) 55%,var(--surface-2));display:block}.st-bar.now i{background:var(--accent)}.st-bar span{font-size:.72rem;color:var(--muted);height:1em}
+.st-note{margin:0;font-size:.8rem;color:var(--muted)}.st-load{height:190px;display:grid;place-items:center;color:var(--muted)}
+.air-v span[data-stat]{cursor:pointer}
 .sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
 .sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
@@ -1110,6 +1127,7 @@ function route(){
   else if(m==="hemmet"){showView("#v-house");Home.route()}
   else if(m==="budget"){showView("#v-budget");Budget.route()}
   else if(m==="smart"){showView("#v-smart");Smart.route()}
+  else if(m.startsWith("rum-")){showView("#v-smart");Smart.route(decodeURIComponent(m.slice(4)))}
   else if(m==="synk"){showView("#v-sync");Sync.route()}
   else if(m==="installningar"){showView("#v-set");Smart.settings()}
   else if(m==="vagg"){showView("#v-wall");document.body.classList.add("walling");Dash.show($("#v-wall"));return}
@@ -3550,7 +3568,7 @@ actions:
     if(dm==="switch"||dm==="fan"){const on=st==="on",lk=dm==="switch"&&isLightE(x),m=meter(x),o=oreNow();
       const ic=dm==="fan"?"wind":lk?"bulb":"plug",tp=`<div class="sh-top"><span class="sh-ic">${ico(ic)}</span>${hb||tog(on,`data-hx="${dm}:toggle:${id}"`)}</div>`;
       const kindB=edit&&dm==="switch"?`<button class="btn sm sh-kind" data-hkind="${id}" data-k="${lk?"plug":"light"}">${lk?"Är ett uttag":"Räkna som lampa"}</button>`:"";
-      return tile(cls((lk?"light":"plug")+(on?" on":"")),tp+nmh+`<small>${on?"På":"Av"}${m&&m.W!=null&&(on||m.W>0)?` · <b class="pw">${fW(m.W)}</b>`:""}</small>`+(m&&m.today!=null?`<div class="sh-en"><span>${ico("spark")}${fK(m.today)} idag</span>${o!=null?`<span class="kr">ca ${money(m.today*o/100)}</span>`:""}</div>`:"")+kindB)}
+      return tile(cls((lk?"light":"plug")+(on?" on":"")+(m&&!edit?" tap":"")),tp+nmh+`<small>${on?"På":"Av"}${m&&m.W!=null&&(on||m.W>0)?` · <b class="pw">${fW(m.W)}</b>`:""}</small>`+(m&&m.today!=null?`<div class="sh-en"><span>${ico("spark")}${fK(m.today)} idag</span>${o!=null?`<span class="kr">ca ${money(m.today*o/100)}</span>`:""}</div>`:"")+(m&&!edit?`<span class="sh-more">Statistik ›</span>`:"")+kindB,m&&!edit?`data-stat="${id}" role="button" tabindex="0"`:"")}
     if(dm==="cover"){const op=st==="open"||st==="opening";return tile(cls(op?"on":""),top()+nmh+`<small>${op?"Öppen":"Stängd"}</small>`+(edit?"":`<div class="acts"><button class="btn sm" data-hx="cover:${op?"close_cover":"open_cover"}:${id}">${op?"Stäng":"Öppna"}</button></div>`))}
     if(dm==="climate"||dm==="water_heater"){const t=a.temperature,cur=a.current_temperature;
       return tile(cls("heat"+(st!=="off"?" on":"")),top()+nmh+`<small>${cur!=null?"Nu "+f1(cur)+"°":""}${cur!=null?" · ":""}${HV[st]||esc(st)}</small>`+(t!=null&&!edit?`<div class="tstep"><button data-hct="${id}" data-d="-0.5" aria-label="Sänk">−</button><span>${f1(t)}°</span><button data-hct="${id}" data-d="0.5" aria-label="Höj">+</button></div>`:""))}
@@ -3585,7 +3603,7 @@ actions:
       <div class="acts" style="margin-top:12px"><button class="btn pri" id="g-save">Spara gruppen</button><button class="btn" id="g-cancel">Avbryt</button>${gEd.id?`<button class="btn" id="g-del">Ta bort gruppen</button>`:""}</div></div>`}
 
   // ===================== Nya Styr: rum som kort, scener överst =====================
-  let room=null,sEd=null,robOpen="",mvOpen="";
+  let room=null,sEd=null,robOpen="",mvOpen="",fromOv=false;
   const RCOL=8,rcol=k=>{let h=0;for(const c of String(k||"x"))h=(h*31+c.charCodeAt(0))>>>0;return h%RCOL};
   const ricon=n=>{n=String(n||"").toLowerCase();return /kök|kok/.test(n)?"kitchen":/vardag|tv|soffa|allrum/.test(n)?"sofa":/bad|wc|toa|dusch/.test(n)?"bath":/hall|entré|entre|farstu|trapp/.test(n)?"door":/ute|trädgård|altan|uteplats|balkong|uterum/.test(n)?"tree":/garage|carport/.test(n)?"car":/kontor|arbets/.test(n)?"desk":/tvätt/.test(n)?"spark":/sov|rum|barn/.test(n)?"bed":"house"};
   const KIND=()=>store.get("ha-kind",{})||{};
@@ -3614,8 +3632,8 @@ actions:
   const AIRL=["Bra luft","Okej luft","Vädra gärna"];
   const valGrade=(dc,v)=>dc==="pm25"?(v>25?2:v>10?1:0):dc==="carbon_dioxide"?(v>1200?2:v>900?1:0):dc==="voc_index"?(v>250?2:v>150?1:0):dc==="humidity"?(v<25||v>65?1:0):-1;
   function airCard(a){const g=airGrade(a.L),f=v=>{const n=parseFloat(v);return isFinite(n)?String(Math.round(n*10)/10).replace(".",","):esc(v)};
-    return `<div class="sh-tile air wide g${g}"><div class="sh-top"><span class="sh-ic">${ico("wind")}</span><span class="air-g">${AIRL[g]}</span></div><b>${esc(dName(a.d)||"Luftmätare")}</b><small>${esc(areas[a.area]||"")}</small>
-      <div class="air-v">${a.L.map(q=>{const[k,u]=AIRK[q.dc],vg=valGrade(q.dc,parseFloat(q.x.state));return `<span class="${vg>=0?"v"+vg:""}"><small>${k}</small><b>${f(q.x.state)}<i>${u==="°"?"°":u?" "+u:""}</i></b></span>`}).join("")}</div></div>`}
+    return `<div class="sh-tile air wide tap g${g}" data-stat="air:${a.id}" role="button" tabindex="0"><div class="sh-top"><span class="sh-ic">${ico("wind")}</span><span class="air-g">${AIRL[g]}</span></div><b>${esc(dName(a.d)||"Luftmätare")}</b><small>${esc(areas[a.area]||"")}</small>
+      <div class="air-v">${a.L.map(q=>{const[k,u]=AIRK[q.dc],vg=valGrade(q.dc,parseFloat(q.x.state));return `<span class="${vg>=0?"v"+vg:""}" data-stat="air:${a.id}" data-m="${q.x.entity_id}"><small>${k}</small><b>${f(q.x.state)}<i>${u==="°"?"°":u?" "+u:""}</i></b></span>`}).join("")}</div></div>`}
   // rumsklimat till rumskortet
   function roomClim(k){const L=Object.values(haMap).filter(x=>areaOf(x.entity_id)===k);let t=null,h=null;
     const c=L.find(x=>x.entity_id.startsWith("climate.")&&x.attributes.current_temperature!=null);if(c)t=c.attributes.current_temperature;
@@ -3685,6 +3703,60 @@ actions:
       ${L.length?`<div class="rmd-a"><button class="btn pri" data-rmall="${esc(k)}" data-on="1">${ico("bulb")}Tänd allt</button><button class="btn" data-rmall="${esc(k)}" data-on="0">Släck allt</button></div>`:""}</div>`+(bar||"")+
       (air.length?`<div class="sh-grid">${air.map(airCard).join("")}</div>`:"")+
       `<div class="sh-grid">${R.groups.map(gTile).join("")}${vis.map(haTile).join("")}</div>`+(!vis.length&&!R.groups.length&&!air.length?note("Inga prylar i det här rummet."):"")}
+
+  // ===================== Statistik: uttag och luftmätare, från Home Assistants historik =====================
+  let ST=null;
+  const DAYS=["sön","mån","tis","ons","tor","fre","lör"];
+  const tms=v=>typeof v==="number"?(v<1e11?v*1000:v):Date.parse(v);
+  function stats(ids,period,from,types){return send({type:"recorder/statistics_during_period",start_time:new Date(from).toISOString(),statistic_ids:ids,period,types})}
+  function statOpen(key,metric){let o;
+    if(key.startsWith("air:")){const a=airDevs().find(z=>z.id===key.slice(4));if(!a)return;const q=a.L.find(z=>z.x.entity_id===metric)||a.L.find(z=>AIRQ.includes(z.dc))||a.L[0];
+      o={kind:"air",key,title:dName(a.d)||"Luftmätare",sub:areas[a.area]||"",metric:q.x.entity_id,range:"day"}}
+    else{const x=haMap[key];if(!x)return;const m=meter(x);if(!m)return;const r=entReg[key]||{},d=devs[r.device_id],pw=d&&devEnts(d,"sensor").find(e=>(e.attributes||{}).device_class==="power");
+      o={kind:"plug",key,title:nm(x),sub:areas[areaOf(key)]||"",pw:pw&&pw.entity_id,en:m.en&&m.en.entity_id,range:pw?"day":"week"}}
+    ST=Object.assign(o,{data:null,err:"",busy:false});statLoad();statPaint()}
+  function statClose(){ST=null;const o=$("#stsheet");if(o)o.hidden=true}
+  function statLoad(){if(!ST)return;const o=ST,now=Date.now();let id,period,from,types;
+    if(o.kind==="plug"){if(o.range==="day"&&o.pw){id=o.pw;period="5minute";from=now-864e5;types=["mean"]}else{id=o.en;period="day";const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(o.range==="month"?29:6));from=+d;types=["change"]}}
+    else{id=o.metric;period=o.range==="day"?"5minute":"hour";from=now-(o.range==="day"?864e5:7*864e5);types=["mean","min","max"]}
+    if(!id){o.err="Ingen data för det här.";statPaint();return}
+    o.busy=true;o.data=null;o.err="";o.req=id+period+from;const req=o.req;
+    stats([id],period,from,types).then(r=>{if(ST!==o||o.req!==req)return;const L=(r&&r[id])||[];o.busy=false;
+      o.data=L.map(p=>({t:tms(p.start),v:p.change!=null?p.change:p.mean,min:p.min,max:p.max})).filter(p=>p.v!=null&&isFinite(p.v));
+      if(!o.data.length)o.err=o.kind==="air"||o.range==="day"?"Home Assistant har ingen historik för det här än. Den byggs upp med tiden.":"Ingen förbrukning sparad för perioden än.";statPaint()})
+      .catch(er=>{if(ST!==o)return;o.busy=false;o.err="Kunde inte hämta historiken: "+er.message;statPaint()})}
+  const fN=(v,dec)=>String(Math.round(v*Math.pow(10,dec))/Math.pow(10,dec)).replace(".",",");
+  function lineSVG(P,unit,dayMode){const W=640,H=210,l=8,r=8,t=14,b=26,x0=P[0].t,x1=P[P.length-1].t||x0+1;let lo=Math.min(...P.map(p=>p.v)),hi=Math.max(...P.map(p=>p.v));
+    if(unit==="W"||unit==="ppm"||unit==="µg/m³")lo=Math.min(lo,0);if(hi-lo<1e-9){hi+=1;lo-=1}const pad=(hi-lo)*.12;hi+=pad;if(lo!==0)lo-=pad;
+    const X=v=>l+(v-x0)/(x1-x0||1)*(W-l-r),Y=v=>t+(1-(v-lo)/(hi-lo))*(H-t-b);
+    const d=P.map((p,i)=>(i?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.v).toFixed(1)).join(" "),area=d+` L${X(P[P.length-1].t).toFixed(1)} ${H-b} L${X(x0).toFixed(1)} ${H-b} Z`;
+    const ticks=[0,.25,.5,.75,1].map(f=>x0+(x1-x0)*f),lab=v=>{const dt=new Date(v);return dayMode?pad2(dt.getHours())+":"+pad2(dt.getMinutes()):DAYS[dt.getDay()]+" "+pad2(dt.getHours())};
+    const grid=[.25,.5,.75].map(f=>`<line x1="${l}" x2="${W-r}" y1="${(t+(H-t-b)*f).toFixed(1)}" y2="${(t+(H-t-b)*f).toFixed(1)}" class="st-grid"/>`).join("");
+    return `<svg class="st-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Diagram"><defs><linearGradient id="stg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#stg)"/><path d="${d}" class="st-line" vector-effect="non-scaling-stroke"/></svg>
+      <div class="st-x">${ticks.map(v=>`<span>${lab(v)}</span>`).join("")}</div>`}
+  function barSVG(P,o){const mx=Math.max(...P.map(p=>p.v),.001),today=new Date();today.setHours(0,0,0,0);
+    return `<div class="st-bars${P.length>10?" many":""}">${P.map(p=>{const dt=new Date(p.t),isT=+dt===+today,h=Math.max(2,p.v/mx*100);
+      return `<div class="st-bar${isT?" now":""}" title="${dt.toLocaleDateString("sv-SE")}: ${fN(p.v,2)} kWh"><i style="height:${h}%"></i><span>${P.length>10?(dt.getDate()%5===0||isT?dt.getDate():""):DAYS[dt.getDay()]}</span></div>`}).join("")}</div>`}
+  function statBody(){const o=ST;if(o.busy)return `<div class="st-load">Hämtar historik …</div>`;if(o.err)return `<p class="note">${esc(o.err)}</p>`;if(!o.data)return "";const P=o.data,ore=oreNow();
+    if(o.kind==="plug"&&!(o.range==="day"&&o.pw)){const tot=P.reduce((a,p)=>a+p.v,0),avg=tot/P.length;
+      return `<div class="st-sum"><div><small>Totalt</small><b>${fK(tot)}</b></div><div><small>Snitt per dag</small><b>${fK(avg)}</b></div>${ore!=null?`<div><small>Kostnad, ca</small><b>${money(tot*ore/100)}</b></div>`:""}</div>${barSVG(P,o)}${ore!=null?`<p class="st-note">Kostnaden är räknad på dagens snittpris med skatt och avgifter, ${Math.round(ore)} öre/kWh.</p>`:""}`}
+    if(o.kind==="plug"){const avg=P.reduce((a,p)=>a+p.v,0)/P.length,mx=Math.max(...P.map(p=>p.v)),kwh=avg*24/1000;
+      return `<div class="st-sum"><div><small>Just nu</small><b>${fW((()=>{const x=haMap[o.key],m=x&&meter(x);return m&&m.W!=null?m.W:P[P.length-1].v})())}</b></div><div><small>Snitt</small><b>${fW(avg)}</b></div><div><small>Högst</small><b>${fW(mx)}</b></div></div>${lineSVG(P,"W",true)}<p class="st-note">Senaste dygnet. Det motsvarar ungefär ${fK(kwh)}${ore!=null?`, cirka ${money(kwh*ore/100)}`:""}.</p>`}
+    const x=haMap[o.metric],dc=x?sensDc(x):"",[k,u]=AIRK[dc]||[x?nm(x):"",(x&&x.attributes.unit_of_measurement)||""],dec=dc==="temperature"?1:0,f=v=>fN(v,dec)+(u==="°"?"°":u?" "+u:"");
+    const avg=P.reduce((a,p)=>a+p.v,0)/P.length,lo=Math.min(...P.map(p=>p.min!=null?p.min:p.v)),hi=Math.max(...P.map(p=>p.max!=null?p.max:p.v));
+    return `<div class="st-sum"><div><small>Snitt</small><b>${f(avg)}</b></div><div><small>Lägst</small><b>${f(lo)}</b></div><div><small>Högst</small><b>${f(hi)}</b></div></div>${lineSVG(P,u,o.range==="day")}`}
+  function statPaint(){let o=$("#stsheet");if(!ST){if(o)o.hidden=true;return}
+    if(!o){o=document.createElement("div");o.id="stsheet";o.className="stsheet";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o);
+      o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-stx]")){statClose();return}const b=e.target.closest("button");if(!b||!ST)return;
+        if(b.dataset.str){ST.range=b.dataset.str;statLoad();statPaint()}else if(b.dataset.stm){ST.metric=b.dataset.stm;statLoad();statPaint()}else if(b.dataset.hx){const[dm,sv,id]=b.dataset.hx.split(":");call(dm,sv,id)}})}
+    const S=ST,x=haMap[S.key],m=S.kind==="plug"&&x?meter(x):null;
+    const ranges=S.kind==="plug"?[...(S.pw?[["day","Dygn"]]:[]),...(S.en?[["week","Vecka"],["month","Månad"]]:[])]:[["day","Dygn"],["week","Vecka"]];
+    const a=S.kind==="air"?airDevs().find(z=>z.id===S.key.slice(4)):null;
+    o.innerHTML=`<div class="st-in"><div class="st-grab" aria-hidden="true"></div><div class="st-h"><span class="sh-ic">${ico(S.kind==="air"?"wind":"plug")}</span><div><b>${esc(S.title)}</b><small>${esc(S.sub)}${m&&m.W!=null?` · ${x.state==="on"?"drar "+fW(m.W)+" nu":"av"}`:""}${a?` · ${AIRL[airGrade(a.L)]}`:""}</small></div>${S.kind==="plug"&&x?tog(x.state==="on",`data-hx="${S.key.split(".")[0]}:toggle:${S.key}"`):""}<button class="st-x0" data-stx aria-label="Stäng">✕</button></div>
+      ${a?`<div class="st-chips">${a.L.map(q=>`<button data-stm="${q.x.entity_id}" aria-pressed="${q.x.entity_id===S.metric}">${AIRK[q.dc][0]}</button>`).join("")}</div>`:""}
+      <div class="seg st-seg">${ranges.map(([k,l])=>`<button type="button" data-str="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}</div>
+      <div class="st-body">${statBody()}</div></div>`;o.hidden=false}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ST)statClose()});
   function haBody(){
     if(wsState!=="ok")return `<div class="card pad">${wsState==="err"?`<p class="note warn">${esc(wsMsg)}</p>${diag||probe?`<p class="note" style="font-family:ui-monospace,Menlo,monospace;font-size:.8rem">Felsökning: ${esc([probe,diag,navigator.standalone?"hemskärmsapp":"webbläsare"].filter(Boolean).join(" · "))}</p>`:""}<div class="acts" style="margin-top:10px"><button class="btn" id="ha-retry">Försök igen</button><button class="btn" id="ha-open">Ändra adress eller nyckel</button></div>`:note("Ansluter till Home Assistant …")}</div>`;
     const bar=(edit||room?`<div class="sh-bar"><span class="muted">${edit?(room?"Tryck på Visas eller Dold för att välja vad som syns.":"Tryck på en scen för att ändra eller dölja den."):""}</span><span class="acts" style="margin:0">${room?`<button class="btn sm" id="ha-gnew">+ Lampgrupp</button>`:""}<button class="btn sm${edit?" pri":""}" id="ha-edit">${edit?"Klar":ico("pen")+"Välj vad som visas"}</button></span></div>`:"");
@@ -3750,13 +3822,14 @@ actions:
   const V=$("#v-smart");
   const roomById=k=>rooms().find(r=>(r.id||"_")===k);
   const pulse=b=>{b.classList.add("pulse");setTimeout(()=>b.classList.remove("pulse"),600)};
-  V.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-room]")){e.preventDefault();e.target.click()}});
+  V.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-room],[data-stat]")){e.preventDefault();e.target.click()}});
   V.addEventListener("click",e=>{const b=e.target.closest("button");
-    if(!b){const rc=e.target.closest("[data-room]");if(rc){room=rc.dataset.room;edit=false;paintBody();window.scrollTo({top:0,behavior:"instant"})}return}
+    if(!b){const pl=e.target.closest("[data-stat]");if(pl){statOpen(pl.dataset.stat,pl.dataset.m||"");return}
+      const rc=e.target.closest("[data-room]");if(rc){fromOv=true;location.hash="rum-"+encodeURIComponent(rc.dataset.room);window.scrollTo({top:0,behavior:"instant"})}return}
     const d=b.dataset;let ch=true;
     if(d.rml||d.rmp){const r=roomById(d.rml||d.rmp);if(r){const ids=d.rml?roomLights(r):roomPlugs(r),on=ids.some(id=>haMap[id].state==="on");call("homeassistant",on?"turn_off":"turn_on",ids);b.classList.toggle("on",!on);pulse(b)}return}
     if(d.rmall){const r=roomById(d.rmall);if(r)call("homeassistant",d.on==="1"?"turn_on":"turn_off",roomLights(r));pulse(b);return}
-    if(d.roomx){room=null;gEd=null;paintBody();return}
+    if(d.roomx){if(fromOv){fromOv=false;history.back()}else location.hash="smart";return}
     if(d.alloff){const ids=Object.keys(haMap).filter(id=>id.startsWith("light.")&&haMap[id].state==="on");if(ids.length)call("light","turn_off",ids);snackMsg("Alla lampor släcks");pulse(b);return}
     if(d.scgo){const x=SC().find(q=>q.id===d.scgo);if(x){sceneGo(x);pulse(b)}return}
     if(d.rob){robOpen=robOpen===d.rob?"":d.rob;paintBody();return}
@@ -3820,7 +3893,8 @@ actions:
     if(sEd&&e.target.dataset.scpct){const sp=e.target.parentElement.querySelector("span");if(sp)sp.textContent=e.target.value+" %";const v=sEd.items[e.target.dataset.scpct];if(v)v.pct=+e.target.value}});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{home(){room=null;sEd=null},settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Styr","smart"]]);room=null;sEd=null;if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
+  return{home(){room=null;sEd=null},settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(rm){const nr=rm||null;if(nr!==room){sEd=null;gEd=null;edit=false}room=nr;
+    crumbs(room?[["Hem",""],["Styr","smart"],[(rooms().find(r=>(r.id||"_")===room)||{}).name||"Rum","rum-"+room]]:[["Hem",""],["Styr","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
 /* ---------- iPad-vy på väggen ---------- */
@@ -4115,7 +4189,7 @@ const Dash=(function(){
 /* meny: sidomeny på iPad och dator, flikrad på telefonen */
 const NAV=[["","house","Hem"],["smart","bulb","Styr"],["verkstan","hobby","Hobby"],["ekonomi","wallet","Ekonomi"]];
 const SUB={verkstan:[["garage","Garage"],["3d","3D"],["utskrifter","Utskrifter"],["forrad","Förrådet"]],ekonomi:[["budget","Budget"],["hemmet","Hemmet"]]};
-function sectionOf(m){if(!m)return "";if(m==="smart")return "smart";if(m==="garage"||m.startsWith("g-")||m==="3d"||m==="forrad")return "verkstan";
+function sectionOf(m){if(!m)return "";if(m==="smart"||m.startsWith("rum-"))return "smart";if(m==="garage"||m.startsWith("g-")||m==="3d"||m==="forrad")return "verkstan";
   if(m.startsWith("t-")&&T[m.slice(2)])return "verkstan";if(m==="utskrifter"||m==="a4"||m==="adresslappar")return "verkstan";if(m==="budget"||m==="hemmet")return "ekonomi";if(m==="installningar"||m==="synk")return "installningar";return null}
 (function(){const r=document.createElement("nav");r.className="rail";r.id="rail";r.setAttribute("aria-label","Meny");
   r.innerHTML=NAV.map(([go,ic,n])=>`<button data-go="${go}" data-sec="${go}">${ico(ic)}<span>${n}</span></button>`).join("")+`<span class="rail-sp"></span><button data-go="vagg" data-sec="vagg" class="rail-vila">${ico("tablet")}<span>Vila</span></button>`;
