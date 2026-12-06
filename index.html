@@ -705,6 +705,8 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .sh-head{padding-top:4px}#sh-setbox:empty{display:none}.mv-open{align-self:flex-start}
 .cam-th{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.cam-t{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--surface-2);cursor:pointer;color:#fff}
 .cam-t img{width:100%;height:100%;object-fit:cover;display:block}.cam-t span{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;font:600 .8rem var(--f-ui);background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;max-width:calc(100% - 16px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cam-t .ico{width:14px;height:14px}
+.sh-tile .pw{color:var(--fg);font-weight:700}.sh-en{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-top:2px}.sh-en span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.sh-en .kr{font-weight:700;color:var(--fg)}.sh-en .ico{width:14px;height:14px;color:#e0a21b}.sh-kind{align-self:flex-start;margin-top:4px}
+.sh-tile.plug.on{background:color-mix(in srgb,#e0a21b 10%,var(--surface));border-color:color-mix(in srgb,#e0a21b 35%,var(--line))}.sh-tile.plug.on .sh-ic{background:color-mix(in srgb,#e0a21b 18%,var(--surface));color:#b07600}
 .sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
 .sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
@@ -3545,7 +3547,10 @@ actions:
     if(un)return tile(cls("off"),top()+nmh+`<small>Otillgänglig</small>`);
     if(dm==="light"){const on=st==="on",pct=a.brightness!=null?Math.max(1,Math.round(a.brightness/2.55)):null;
       return tile(cls("light"+(on?" on":"")),top(tog(on,`data-hx="light:toggle:${id}"`))+nmh+`<small>${on?(pct!=null?pct+" %":"På"):"Av"}</small>`+(on&&pct!=null&&!edit?`<input type="range" min="1" max="100" value="${pct}" data-hbri="${id}" aria-label="Ljusstyrka ${esc(nm(x))}">`:""))}
-    if(dm==="switch"||dm==="fan"){const on=st==="on";return tile(cls(on?"on":""),top(tog(on,`data-hx="${dm}:toggle:${id}"`))+nmh+`<small>${on?"På":"Av"}</small>`)}
+    if(dm==="switch"||dm==="fan"){const on=st==="on",lk=dm==="switch"&&isLightE(x),m=meter(x),o=oreNow();
+      const ic=dm==="fan"?"wind":lk?"bulb":"plug",tp=`<div class="sh-top"><span class="sh-ic">${ico(ic)}</span>${hb||tog(on,`data-hx="${dm}:toggle:${id}"`)}</div>`;
+      const kindB=edit&&dm==="switch"?`<button class="btn sm sh-kind" data-hkind="${id}" data-k="${lk?"plug":"light"}">${lk?"Är ett uttag":"Räkna som lampa"}</button>`:"";
+      return tile(cls((lk?"light":"plug")+(on?" on":"")),tp+nmh+`<small>${on?"På":"Av"}${m&&m.W!=null&&(on||m.W>0)?` · <b class="pw">${fW(m.W)}</b>`:""}</small>`+(m&&m.today!=null?`<div class="sh-en"><span>${ico("spark")}${fK(m.today)} idag</span>${o!=null?`<span class="kr">ca ${money(m.today*o/100)}</span>`:""}</div>`:"")+kindB)}
     if(dm==="cover"){const op=st==="open"||st==="opening";return tile(cls(op?"on":""),top()+nmh+`<small>${op?"Öppen":"Stängd"}</small>`+(edit?"":`<div class="acts"><button class="btn sm" data-hx="cover:${op?"close_cover":"open_cover"}:${id}">${op?"Stäng":"Öppna"}</button></div>`))}
     if(dm==="climate"||dm==="water_heater"){const t=a.temperature,cur=a.current_temperature;
       return tile(cls("heat"+(st!=="off"?" on":"")),top()+nmh+`<small>${cur!=null?"Nu "+f1(cur)+"°":""}${cur!=null?" · ":""}${HV[st]||esc(st)}</small>`+(t!=null&&!edit?`<div class="tstep"><button data-hct="${id}" data-d="-0.5" aria-label="Sänk">−</button><span>${f1(t)}°</span><button data-hct="${id}" data-d="0.5" aria-label="Höj">+</button></div>`:""))}
@@ -3583,7 +3588,19 @@ actions:
   let room=null,sEd=null,robOpen="",mvOpen="";
   const RCOL=8,rcol=k=>{let h=0;for(const c of String(k||"x"))h=(h*31+c.charCodeAt(0))>>>0;return h%RCOL};
   const ricon=n=>{n=String(n||"").toLowerCase();return /kök|kok/.test(n)?"kitchen":/vardag|tv|soffa|allrum/.test(n)?"sofa":/bad|wc|toa|dusch/.test(n)?"bath":/hall|entré|entre|farstu|trapp/.test(n)?"door":/ute|trädgård|altan|uteplats|balkong|uterum/.test(n)?"tree":/garage|carport/.test(n)?"car":/kontor|arbets/.test(n)?"desk":/tvätt/.test(n)?"spark":/sov|rum|barn/.test(n)?"bed":"house"};
-  const isLightE=x=>x.entity_id.startsWith("light.")||(x.entity_id.startsWith("switch.")&&/lamp|ljus|belysning|slinga|spot/i.test(nm(x)));
+  const KIND=()=>store.get("ha-kind",{})||{};
+  const isLightE=x=>{const k=KIND()[x.entity_id];if(k)return k==="light"&&/^(light|switch)\./.test(x.entity_id);return x.entity_id.startsWith("light.")||(x.entity_id.startsWith("switch.")&&/lamp|ljus|belysning|slinga|spot/i.test(nm(x)))};
+  // energimätning: effekt och dagens förbrukning från uttag med mätare
+  const ENT={};let entAt={};
+  function meter(x){const r=entReg[x.entity_id];if(!r||!r.device_id)return null;const d=devs[r.device_id];if(!d)return null;
+    const ss=devEnts(d,"sensor"),pw=ss.find(e=>(e.attributes||{}).device_class==="power"),en=ss.find(e=>(e.attributes||{}).device_class==="energy");if(!pw&&!en)return null;
+    const W=pw&&isFinite(parseFloat(pw.state))?parseFloat(pw.state)*((pw.attributes.unit_of_measurement||"W")==="kW"?1000:1):null;
+    if(en)todayKwh(en);const t=en?ENT[en.entity_id]:null;return{W,today:t!=null?t:null,en}}
+  function todayKwh(en){const id=en.entity_id;if(entAt[id]&&Date.now()-entAt[id]<10*6e4)return;entAt[id]=Date.now();if(!ws||ws.readyState!==1)return;
+    send({type:"recorder/statistic_during_period",statistic_id:id,fixed_period:{calendar:{period:"day"}},types:["change"]}).then(r=>{const u=en.attributes.unit_of_measurement||"kWh";let v=r&&r.change;if(v==null)return;if(u==="Wh")v/=1000;if(u==="MWh")v*=1000;const ch=ENT[id]!==v;ENT[id]=v;if(ch)soon()}).catch(()=>{})}
+  function oreNow(){try{const e=elView();if(!e.data)return null;const L=e.data.filter(v=>v!=null);return L.length?L.reduce((a,b)=>a+b,0)/L.length:null}catch(_){return null}}
+  const fW=w=>w==null?"":w>=1000?String(Math.round(w/100)/10).replace(".",",")+" kW":Math.round(w)+" W";
+  const fK=k=>String(k<10?Math.round(k*100)/100:Math.round(k*10)/10).replace(".",",")+" kWh";
   const isPlugE=x=>x.entity_id.startsWith("switch.")&&!isLightE(x);
   const robotDevSet=()=>new Set(Object.keys(haMap).filter(id=>/^(vacuum|lawn_mower)\./.test(id)).map(id=>entReg[id]&&entReg[id].device_id).filter(Boolean));
   // luftkvalitet: sensorer per enhet
@@ -3615,7 +3632,8 @@ actions:
   const roomPlugs=r=>r.ents.filter(x=>isPlugE(x)&&!hidden.has(x.entity_id)&&x.state!=="unavailable").map(x=>x.entity_id);
   const RORD=[3,0,1,4,6,7,2,5],rIdx=k=>{const i=rooms().findIndex(r=>(r.id||"_")===(k||"_"));return RORD[(i<0?0:i)%RCOL]};
   function roomCard(r,i){const L=roomLights(r),P=roomPlugs(r),lo=L.filter(id=>haMap[id].state==="on").length,po=P.filter(id=>haMap[id].state==="on").length,c=roomClim(r.id);
-    const st=[c.t!=null?String(Math.round(c.t*10)/10).replace(".",",")+"°":"",c.h!=null?Math.round(c.h)+" %":""].filter(Boolean).join(" · ");
+    const W=r.ents.reduce((a,x)=>{if(!/^(switch|light)\./.test(x.entity_id)||x.state!=="on")return a;const m=meter(x);return a+(m&&m.W||0)},0);
+    const st=[c.t!=null?String(Math.round(c.t*10)/10).replace(".",",")+"°":"",c.h!=null?Math.round(c.h)+" %":"",W>=1?fW(W):""].filter(Boolean).join(" · ");
     const sub=L.length?(lo?`${lo} av ${L.length} tända`:"Släckt"):r.ents.length?`${r.ents.length} prylar`:"";
     const q=(icon,on,attr,label)=>`<button class="rm-b${on?" on":""}" ${attr} aria-pressed="${on}" aria-label="${label}">${ico(icon)}</button>`;
     return `<div class="rm c${RORD[i%RCOL]}${lo?" lit":""}" data-room="${esc(r.id||"_")}" role="button" tabindex="0" aria-label="Öppna ${esc(r.name)}">
@@ -3675,7 +3693,7 @@ actions:
   // och om man håller på att skriva i ett fält väntar vi tills man är klar.
   function keepImgs(el,html){const old=new Map();el.querySelectorAll("img[src]").forEach(i=>old.set(i.getAttribute("src"),i));el.innerHTML=html;
     if(old.size)el.querySelectorAll("img[src]").forEach(n=>{const o=old.get(n.getAttribute("src"));if(o&&o.complete){old.delete(n.getAttribute("src"));n.replaceWith(o)}})}
-  function paintBody(auto){const b=$("#sh-body");if(!b)return;const f=document.activeElement;if(auto&&f&&b.contains(f)&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)&&f.type!=="checkbox"){soon();return}keepImgs(b,live()?haBody():demoHTML())}
+  function paintBody(auto){const b=$("#sh-body");if(!b)return;const el=$("#sh-el");if(el)el.hidden=!!room;const f=document.activeElement;if(auto&&f&&b.contains(f)&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)&&f.type!=="checkbox"){soon();return}keepImgs(b,live()?haBody():demoHTML())}
   function liveDash(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id)),by=dm=>all.filter(x=>x.entity_id.startsWith(dm+"."));
     return{scenes:by("scene").concat(by("script")).slice(0,4).map(x=>({id:x.entity_id,name:nm(x)})),lock:by("lock")[0]||null,climate:by("climate").find(x=>x.attributes.current_temperature!=null)||null,
       vac:by("vacuum")[0]||null,lunch:lunchOf(),cams:by("camera").length,lightsOn:by("light").filter(x=>x.state==="on").length,lights:by("light").length}}
@@ -3743,6 +3761,7 @@ actions:
     if(d.scgo){const x=SC().find(q=>q.id===d.scgo);if(x){sceneGo(x);pulse(b)}return}
     if(d.rob){robOpen=robOpen===d.rob?"":d.rob;paintBody();return}
     if(d.mvopen!=null){mvOpen=d.mvopen;paintBody();return}
+    if(d.hkind){const k=KIND();k[d.hkind]=d.k;store.set("ha-kind",k);paintBody();snackMsg(d.k==="light"?"Räknas som lampa nu":"Räknas som uttag nu");return}
     if(b.id==="sc-new"||d.sced){const x=d.sced?SC().find(q=>q.id===d.sced):null;sEd=x?JSON.parse(JSON.stringify(x)):{id:"",name:"",icon:"spark",items:{}};edit=false;paintBody();const n=$("#sc-name");if(n){n.scrollIntoView({block:"center"});if(!x)n.focus()}return}
     if(sEd){const keepName=()=>{const n=$("#sc-name");if(n)sEd.name=n.value};
       if(d.scicon){keepName();sEd.icon=d.scicon;paintBody();return}
