@@ -669,6 +669,45 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .k3est span{color:var(--accent);display:flex}.k3est .ico{width:20px;height:20px}.k3est b{font:800 clamp(1rem,4.2vw,1.25rem)/1.1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}.k3est small{color:var(--muted);font-size:.78rem}
 .k3note{margin:-4px 0 0;font-size:.78rem;color:var(--muted)}
 .k3tips{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+/* nya Styr */
+:root{--rm0:#f3c9c9;--rm1:#e6d6cd;--rm2:#cfc4bd;--rm3:#e1e2da;--rm4:#bccbb4;--rm5:#d6cfc7;--rm6:#cbd8e4;--rm7:#ecdfc2;--rm-fg:#1d1a17;--rm-b:rgba(255,255,255,.55)}
+[data-theme="dark"]{--rm0:#563b3e;--rm1:#4a403c;--rm2:#433d39;--rm3:#3a3d37;--rm4:#384634;--rm5:#423e3a;--rm6:#34404c;--rm7:#4b4433;--rm-fg:#f3eee9;--rm-b:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rm0:#563b3e;--rm1:#4a403c;--rm2:#433d39;--rm3:#3a3d37;--rm4:#384634;--rm5:#423e3a;--rm6:#34404c;--rm7:#4b4433;--rm-fg:#f3eee9;--rm-b:rgba(255,255,255,.12)}}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.sh-head h1{margin:2px 0 0;font:800 clamp(1.8rem,5vw,2.4rem)/1.05 var(--f-display);letter-spacing:-.02em}.sh-head .eyebrow{margin:0}
+.sh-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:36px}.sh-bar .ico{width:16px;height:16px}
+.scx-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}.scx-row::-webkit-scrollbar{display:none}
+.scx{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:22px;border:0;background:var(--surface-2);color:var(--fg);cursor:pointer;font:inherit;text-align:left;transition:transform .12s ease}
+.scx:active{transform:scale(.97)}.scx-i{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}.scx-i .ico{width:22px;height:22px}
+.scx-t{display:flex;flex-direction:column;line-height:1.2}.scx-t b{font:700 1rem var(--f-display);white-space:nowrap}.scx-t small{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.scx.add{background:transparent;border:1.5px dashed var(--line-2)}.scx.ed{outline:2px solid var(--accent)}.scx.dim{opacity:.5}.scx.pulse .scx-i{background:var(--accent);color:var(--accent-ink)}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%/2 - 6px,230px),1fr));gap:12px}
+.rm{--bg:var(--rm3);background:var(--bg);color:var(--rm-fg);border-radius:24px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:2px;cursor:pointer;position:relative;transition:transform .12s ease,filter .2s;min-width:0}
+.rm:active{transform:scale(.98)}.rm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c0{--bg:var(--rm0)}.c1{--bg:var(--rm1)}.c2{--bg:var(--rm2)}.c3{--bg:var(--rm3)}.c4{--bg:var(--rm4)}.c5{--bg:var(--rm5)}.c6{--bg:var(--rm6)}.c7{--bg:var(--rm7)}
+.rm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:28px}.rm-ic .ico{width:28px;height:28px}
+.rm-cl{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;opacity:.8;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#2fbf71}.dot.g1{background:#e0a21b}.dot.g2{background:#d9483b}
+.rm-n{font:800 1.12rem/1.2 var(--f-display);margin-top:6px;overflow-wrap:anywhere}.rm-s{font-size:.82rem;opacity:.72;min-height:1.1em}
+.rm-q{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.rm-b{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--rm-b);color:var(--rm-fg);opacity:.75;cursor:pointer;transition:transform .12s,background .2s}.rm-b .ico{width:22px;height:22px}
+.rm-b.on{background:#fff;color:#1d1a17;opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.12)}.rm-b:active{transform:scale(.92)}.rm-b.on .ico{color:#d98a12}
+.rmd{background:var(--bg);color:var(--rm-fg);border-radius:26px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.rmd-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.92rem;opacity:.8;align-self:flex-start;padding:4px 0}.rmd-back .ico{width:18px;height:18px}
+.rmd-h{display:flex;gap:14px;align-items:center}.rmd-h .rm-ic{width:56px;height:56px;border-radius:18px;background:var(--rm-b);display:grid;place-items:center;flex:none}.rmd-h .ico{width:30px;height:30px}
+.rmd-h h2{margin:0;font:800 1.6rem/1.1 var(--f-display)}.rmd-h p{margin:3px 0 0;font-size:.9rem;opacity:.75}
+.rmd-a{display:flex;gap:8px;flex-wrap:wrap}.rmd-a .btn:not(.pri){background:var(--rm-b);border-color:transparent;color:var(--rm-fg)}
+.robot2 .rob-h{display:flex;gap:12px;align-items:center}.robot2 .rob-h div{display:flex;flex-direction:column}.robot2 .rob-h small{color:var(--muted)}
+.rob-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.rob-more{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.rob-sw{display:flex;justify-content:space-between;align-items:center;gap:10px}.rob-map{width:100%;border-radius:14px;background:var(--surface-2)}
+.air .air-g{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#dff5e8;color:#16794a}.air.g1 .air-g{background:#fbefd3;color:#8a5a00}.air.g2 .air-g{background:#fde2df;color:#b42318}
+.air-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}.air-v span{display:flex;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:8px 10px;border-left:4px solid transparent}
+.air-v span.v0{border-left-color:#2fbf71}.air-v span.v1{border-left-color:#e0a21b}.air-v span.v2{border-left-color:#d9483b}.air-v small{color:var(--muted);font-size:.74rem}.air-v b{font:800 1.15rem var(--f-display)}.air-v i{font-style:normal;font-size:.72rem;font-weight:600;color:var(--muted)}
+.scx{background:var(--surface)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(20,30,50,.06);border:1px solid var(--line)!important}.scx .scx-i{background:var(--surface-2)}.scx.add{background:transparent!important;box-shadow:none;border:1.5px dashed var(--line-2)!important}
+.sh-head{padding-top:4px}#sh-setbox:empty{display:none}.mv-open{align-self:flex-start}
+.cam-th{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.cam-t{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--surface-2);cursor:pointer;color:#fff}
+.cam-t img{width:100%;height:100%;object-fit:cover;display:block}.cam-t span{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;font:600 .8rem var(--f-ui);background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;max-width:calc(100% - 16px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cam-t .ico{width:14px;height:14px}
+.sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
+.sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
 /* väggvyn */
 .mv .mv-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:6px}.mv .mv-row .fld{flex:0 0 auto}.mv .mv-row input[type=time]{min-width:7.5em}
 .mv-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.mv-days button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:700 .85rem var(--f-ui);cursor:pointer}
@@ -985,6 +1024,19 @@ const I={
  coupon:'<path d="M3 7.5A2.5 2.5 0 0 0 5.5 5h13A2.5 2.5 0 0 0 21 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M12 9l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/>',
  image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-4.5-8.5 8"/>',
  arrow:'<path d="M9 5l7 7-7 7"/>',
+ bed:'<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+ sofa:'<path d="M5 11V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3z"/><path d="M6 17v2M18 17v2"/>',
+ bath:'<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/>',
+ door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M4 21h16"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>',
+ kitchen:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6v1.5M9 13v3"/>',
+ plug:'<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>',
+ tree:'<path d="M12 3l6 9h-3l4 6H5l4-6H6z"/><path d="M12 18v3"/>',
+ desk:'<path d="M3 8h18M5 8v12M19 8v12M5 13h6"/>',
+ wind:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/>',
+ film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  cube:'<path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/>',
  lamp:'<path d="M8 3h8l3 8H5z"/><path d="M12 11v7M8 21h8"/>',
@@ -3180,7 +3232,7 @@ const Smart=(function(){
   function send(o){return new Promise((ok,no)=>{if(!ws||ws.readyState!==1)return no(new Error("Inte ansluten till Home Assistant"));const id=wsId++;o.id=id;pend[id]={ok,no};ws.send(JSON.stringify(o))})}
   let gEd=null,gOpen="";const GR=()=>store.get("ha-groups",[]),saveGR=g=>store.set("ha-groups",g);
   const dragging=()=>{const a=document.activeElement;return a&&(a.type==="range"||(gEd&&a.closest&&a.closest(".sh-ged")))};
-  function soon(){if(rTimer)return;rTimer=setTimeout(()=>{rTimer=0;if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody();if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
+  function soon(){if(rTimer)return;rTimer=setTimeout(()=>{rTimer=0;if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody(1);if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
   function haConnect(){if(!live())return;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}
     if(location.protocol==="https:"&&/^http:/i.test(base())){wsState="err";wsMsg="Adressen måste börja med https:// när Hemma öppnas från webben. Använd Tailscale-adressen som slutar på .ts.net.";render();return}
     if(retry<3){wsState="busy";wsMsg=""}
@@ -3297,10 +3349,10 @@ actions:
         else{const n=mvNext(cf);stx=!n?"Välj minst en dag.":n.f===0?`Ute ${String(Math.round(n.t)).replace("-","−")}°. Värmaren behövs inte, den står kvar av.`:`Slås på <b>${hm(n.start)}</b> ${n.day}, ${n.f>=60?n.f/60+" tim":n.f+" min"} innan avresa${n.t!=null?` (${String(Math.round(n.t)).replace("-","−")}° ute)`:""}. Stängs av ${hm(n.dep+30)}.`}
       return `<div class="sh-tile mv wide${on?" on":""}"><div class="sh-top"><span class="sh-ic">${ico(isU?"bulb":"car")}</span>${tog(on,`data-hx="${dm}:toggle:${e}"`)}</div>
         <b>${esc(dName(x.d)||nm(x.sw))}</b><small>${on?(isU?"Tänd":"Värmer nu"):"Av"}</small>
+        <p class="mv-st">${stx}</p>${mvOpen!==e?`<button class="btn sm mv-open" data-mvopen="${e}">${ico("clock")}Ställ in tider</button>`:`
         <div class="mv-row"><label class="fld"><span>${isU?"Släcks kl":"Avresa"}</span><input type="time" data-mvt="${e}" data-u="${isU?1:0}" value="${esc(cf.t||(isU?"23:00":"07:00"))}"></label>
           <label class="chk"><input type="checkbox" data-mvon="${e}" data-u="${isU?1:0}"${sch?" checked":""}><span>Schema på</span></label></div>
-        ${isU?"":`<div class="mv-days" role="group" aria-label="Dagar">${"MTOTFLS".split("").map((l,i)=>`<button type="button" data-mvday="${e}" data-d="${i+1}" aria-pressed="${(cf.d||"12345").includes(String(i+1))}" aria-label="${DAYN[i]}">${l}</button>`).join("")}</div>`}
-        <p class="mv-st">${stx}</p></div>`};
+        ${isU?"":`<div class="mv-days" role="group" aria-label="Dagar">${"MTOTFLS".split("").map((l,i)=>`<button type="button" data-mvday="${e}" data-d="${i+1}" aria-pressed="${(cf.d||"12345").includes(String(i+1))}" aria-label="${DAYN[i]}">${l}</button>`).join("")}</div>`}<button class="btn sm" data-mvopen="">Klar</button>`}</div>`};
     return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Bilar och ute</h2><span class="muted">${t!=null?`${String(Math.round(t)).replace("-","−")}° ute just nu`:""}</span></div>${haMap[SCH_E]&&autoEnt()&&autoEnt().state!=="off"?"":`<div class="loan"><span>Schemat är inte inkopplat än. Det görs en gång under Inställningar.</span><button class="btn sm pri" data-go="installningar">Koppla in</button></div>`}
       <div class="sh-grid">${H.map(x=>card(x,false)).join("")}${U.map(x=>card(x,true)).join("")}</div>
       ${H.length?`<p class="muted mv-rule">Tumregel: över +10° behövs ingen motorvärmare, 0 till +10° en halvtimme, 0 till −10° en timme, kallare än −10° två timmar. Värmaren stängs av en halvtimme efter avresetiden om du inte redan dragit ur sladden.</p>`:""}</section>`}
@@ -3526,22 +3578,104 @@ actions:
       <label class="chk" style="margin-top:14px"><input type="checkbox" id="g-hide"${gEd.hide?" checked":""}><span>Dölj de enskilda lamporna så att bara gruppen syns</span></label>
       <p class="note warn" id="g-err" hidden></p>
       <div class="acts" style="margin-top:12px"><button class="btn pri" id="g-save">Spara gruppen</button><button class="btn" id="g-cancel">Avbryt</button>${gEd.id?`<button class="btn" id="g-del">Ta bort gruppen</button>`:""}</div></div>`}
+
+  // ===================== Nya Styr: rum som kort, scener överst =====================
+  let room=null,sEd=null,robOpen="",mvOpen="";
+  const RCOL=8,rcol=k=>{let h=0;for(const c of String(k||"x"))h=(h*31+c.charCodeAt(0))>>>0;return h%RCOL};
+  const ricon=n=>{n=String(n||"").toLowerCase();return /kök|kok/.test(n)?"kitchen":/vardag|tv|soffa|allrum/.test(n)?"sofa":/bad|wc|toa|dusch/.test(n)?"bath":/hall|entré|entre|farstu|trapp/.test(n)?"door":/ute|trädgård|altan|uteplats|balkong|uterum/.test(n)?"tree":/garage|carport/.test(n)?"car":/kontor|arbets/.test(n)?"desk":/tvätt/.test(n)?"spark":/sov|rum|barn/.test(n)?"bed":"house"};
+  const isLightE=x=>x.entity_id.startsWith("light.")||(x.entity_id.startsWith("switch.")&&/lamp|ljus|belysning|slinga|spot/i.test(nm(x)));
+  const isPlugE=x=>x.entity_id.startsWith("switch.")&&!isLightE(x);
+  const robotDevSet=()=>new Set(Object.keys(haMap).filter(id=>/^(vacuum|lawn_mower)\./.test(id)).map(id=>entReg[id]&&entReg[id].device_id).filter(Boolean));
+  // luftkvalitet: sensorer per enhet
+  const AIRK={pm25:["PM2.5","µg/m³"],pm10:["PM10","µg/m³"],pm1:["PM1","µg/m³"],carbon_dioxide:["CO₂","ppm"],volatile_organic_compounds:["VOC","µg/m³"],volatile_organic_compounds_parts:["VOC","ppb"],voc_index:["VOC-index",""],aqi:["AQI",""],temperature:["Temp","°"],humidity:["Fukt","%"]};
+  const AIRQ=["pm25","pm10","pm1","carbon_dioxide","volatile_organic_compounds","volatile_organic_compounds_parts","voc_index","aqi"];
+  function sensDc(x){const a=x.attributes||{},dc=a.device_class||"";if(dc)return dc;const t=(nm(x)+" "+x.entity_id).toLowerCase();return /voc/.test(t)?"voc_index":/pm2[._]?5/.test(t)?"pm25":/co2|koldioxid/.test(t)?"carbon_dioxide":""}
+  function airDevs(){const by={};Object.values(haMap).forEach(x=>{if(!x.entity_id.startsWith("sensor."))return;const r=entReg[x.entity_id];if(!r||!r.device_id||r.entity_category||r.disabled_by)return;const dc=sensDc(x);if(!AIRK[dc])return;if(x.state==="unavailable"||x.state==="unknown")return;(by[r.device_id]=by[r.device_id]||[]).push({x,dc})});
+    return Object.entries(by).filter(([d,L])=>L.some(q=>AIRQ.includes(q.dc))).map(([d,L])=>({id:d,d:devs[d],L:L.sort((a,b)=>Object.keys(AIRK).indexOf(a.dc)-Object.keys(AIRK).indexOf(b.dc)),area:(entReg[L[0].x.entity_id].area_id)||devArea[d]||""}))}
+  const aval=(L,dc)=>{const q=L.find(z=>z.dc===dc);return q?parseFloat(q.x.state):NaN};
+  function airGrade(L){const pm=aval(L,"pm25"),co=aval(L,"carbon_dioxide"),voc=aval(L,"voc_index");if(pm>25||co>1200||voc>250)return 2;if(pm>10||co>900||voc>150)return 1;return 0}
+  const AIRL=["Bra luft","Okej luft","Vädra gärna"];
+  const valGrade=(dc,v)=>dc==="pm25"?(v>25?2:v>10?1:0):dc==="carbon_dioxide"?(v>1200?2:v>900?1:0):dc==="voc_index"?(v>250?2:v>150?1:0):dc==="humidity"?(v<25||v>65?1:0):-1;
+  function airCard(a){const g=airGrade(a.L),f=v=>{const n=parseFloat(v);return isFinite(n)?String(Math.round(n*10)/10).replace(".",","):esc(v)};
+    return `<div class="sh-tile air wide g${g}"><div class="sh-top"><span class="sh-ic">${ico("wind")}</span><span class="air-g">${AIRL[g]}</span></div><b>${esc(dName(a.d)||"Luftmätare")}</b><small>${esc(areas[a.area]||"")}</small>
+      <div class="air-v">${a.L.map(q=>{const[k,u]=AIRK[q.dc],vg=valGrade(q.dc,parseFloat(q.x.state));return `<span class="${vg>=0?"v"+vg:""}"><small>${k}</small><b>${f(q.x.state)}<i>${u==="°"?"°":u?" "+u:""}</i></b></span>`}).join("")}</div></div>`}
+  // rumsklimat till rumskortet
+  function roomClim(k){const L=Object.values(haMap).filter(x=>areaOf(x.entity_id)===k);let t=null,h=null;
+    const c=L.find(x=>x.entity_id.startsWith("climate.")&&x.attributes.current_temperature!=null);if(c)t=c.attributes.current_temperature;
+    L.forEach(x=>{if(!x.entity_id.startsWith("sensor."))return;const r=entReg[x.entity_id];if(r&&r.entity_category)return;const dc=sensDc(x),v=parseFloat(x.state);if(!isFinite(v))return;if(dc==="temperature"&&t==null)t=v;if(dc==="humidity"&&h==null)h=v});
+    const air=airDevs().filter(a=>a.area===k);return{t,h,g:air.length?Math.max(...air.map(a=>airGrade(a.L))):null}}
+  // samla allt per rum
+  function rooms(){const all=ents().filter(x=>!/^(scene|script)\./.test(x.entity_id)),rd=robotDevSet(),R={};
+    const get=k=>R[k]=R[k]||{id:k,name:k?(areas[k]||"Rum"):"Övrigt",ents:[],groups:[]};
+    all.forEach(x=>{const r=entReg[x.entity_id];if(r&&rd.has(r.device_id))return;if(/^(vacuum|lawn_mower)\./.test(x.entity_id))return;get(areaOf(x.entity_id)).ents.push(x)});
+    GR().forEach(g=>get(g.area&&areas[g.area]?g.area:"").groups.push(g));
+    airDevs().forEach(a=>get(a.area));
+    return Object.values(R).sort((p,q)=>!p.id?1:!q.id?-1:p.name.localeCompare(q.name,"sv"))}
+  const roomLights=r=>{const ids=new Set(r.ents.filter(x=>isLightE(x)&&!hidden.has(x.entity_id)).map(x=>x.entity_id));r.groups.forEach(g=>g.ents.forEach(id=>{if(haMap[id]&&isLightE(haMap[id]))ids.add(id)}));return[...ids].filter(id=>haMap[id]&&haMap[id].state!=="unavailable")};
+  const roomPlugs=r=>r.ents.filter(x=>isPlugE(x)&&!hidden.has(x.entity_id)&&x.state!=="unavailable").map(x=>x.entity_id);
+  const RORD=[3,0,1,4,6,7,2,5],rIdx=k=>{const i=rooms().findIndex(r=>(r.id||"_")===(k||"_"));return RORD[(i<0?0:i)%RCOL]};
+  function roomCard(r,i){const L=roomLights(r),P=roomPlugs(r),lo=L.filter(id=>haMap[id].state==="on").length,po=P.filter(id=>haMap[id].state==="on").length,c=roomClim(r.id);
+    const st=[c.t!=null?String(Math.round(c.t*10)/10).replace(".",",")+"°":"",c.h!=null?Math.round(c.h)+" %":""].filter(Boolean).join(" · ");
+    const sub=L.length?(lo?`${lo} av ${L.length} tända`:"Släckt"):r.ents.length?`${r.ents.length} prylar`:"";
+    const q=(icon,on,attr,label)=>`<button class="rm-b${on?" on":""}" ${attr} aria-pressed="${on}" aria-label="${label}">${ico(icon)}</button>`;
+    return `<div class="rm c${RORD[i%RCOL]}${lo?" lit":""}" data-room="${esc(r.id||"_")}" role="button" tabindex="0" aria-label="Öppna ${esc(r.name)}">
+      <div class="rm-top"><span class="rm-ic">${ico(ricon(r.name))}</span>${st||c.g!=null?`<span class="rm-cl">${c.g!=null?`<i class="dot g${c.g}" title="${AIRL[c.g]}"></i>`:""}${st}</span>`:""}</div>
+      <b class="rm-n">${esc(r.name)}</b><small class="rm-s">${sub}</small>
+      <div class="rm-q">${L.length?q("bulb",lo>0,`data-rml="${esc(r.id||"_")}"`,`Lampor i ${esc(r.name)}`):""}${P.length?q("plug",po>0,`data-rmp="${esc(r.id||"_")}"`,`Uttag i ${esc(r.name)}`):""}</div></div>`}
+  // robotar: ett kort med det viktiga, resten under Mer
+  function robotCard(x){const id=x.entity_id,dm=id.split(".")[0],a=x.attributes||{},st=x.state,run=st==="cleaning"||st==="mowing",op=robOpen===id,r=entReg[id]||{},d=devs[r.device_id];
+    const extra=d?devEnts(d).filter(e=>e.entity_id!==id&&!entReg[e.entity_id].entity_category):[],map=extra.find(e=>/^(camera|image)\./.test(e.entity_id)),sw=extra.filter(e=>/^(switch|select)\./.test(e.entity_id)),bat=a.battery_level!=null?a.battery_level:(extra.find(e=>e.entity_id.startsWith("sensor.")&&(e.attributes||{}).device_class==="battery")||{}).state;
+    const svc=k=>dm==="vacuum"?{go:"start",pause:"pause",home:"return_to_base"}[k]:{go:"start_mowing",pause:"pause",home:"dock"}[k];
+    const fan=dm==="vacuum"&&a.fan_speed_list&&a.fan_speed_list.length?`<label class="fld"><span>Sugkraft</span><select data-rfan="${id}">${a.fan_speed_list.map(f=>`<option${f===a.fan_speed?" selected":""}>${esc(f)}</option>`).join("")}</select></label>`:"";
+    const pic=map&&map.attributes.entity_picture?`<img class="rob-map" alt="Karta" src="${esc(base()+map.attributes.entity_picture+(map.attributes.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/60000))}">`:"";
+    return `<div class="sh-tile robot2 wide${run?" on":""}"><div class="rob-h"><span class="sh-ic">${ico(dm==="vacuum"?"robot":"leaf")}</span><div><b>${esc(nm(x))}</b><small>${VAC[st]||esc(st)}${bat!=null&&bat!==""?` · ${esc(String(bat))} % batteri`:""}</small></div></div>
+      <div class="rob-a"><button class="btn sm${run?"":" pri"}" data-hx="${dm}:${run?svc("pause"):svc("go")}:${id}">${run?"Pausa":"Starta"}</button><button class="btn sm" data-hx="${dm}:${svc("home")}:${id}">Åk hem</button>${fan||pic||sw.length?`<button class="btn sm" data-rob="${id}" aria-expanded="${op}">${op?"Mindre":"Mer"}</button>`:""}</div>
+      ${op?`<div class="rob-more">${fan}${sw.map(e=>e.entity_id.startsWith("switch.")?`<div class="rob-sw"><span>${esc(nm(e).replace(nm(x),"").trim()||nm(e))}</span>${tog(e.state==="on",`data-hx="switch:toggle:${e.entity_id}"`)}</div>`:`<label class="fld"><span>${esc(nm(e).replace(nm(x),"").trim()||nm(e))}</span><select data-rsel="${e.entity_id}">${(e.attributes.options||[]).map(o=>`<option${o===e.state?" selected":""}>${esc(o)}</option>`).join("")}</select></label>`).join("")}${pic}</div>`:""}</div>`}
+  // egna scener, skapas i Hemma
+  const SC=()=>store.get("ha-scenes",[])||[],saveSC=l=>store.set("ha-scenes",l);
+  const SICONS=["moon","sun","spark","sofa","film","bed","house","kitchen","heart","leaf"];
+  function sceneGo(x){const by={};Object.entries(x.items||{}).forEach(([id,v])=>{if(!haMap[id])return;const k=!v.on?"off":id.startsWith("light.")&&v.pct?"p"+v.pct:"on";(by[k]=by[k]||[]).push(id)});
+    Object.entries(by).forEach(([k,ids])=>k==="off"?call("homeassistant","turn_off",ids):k==="on"?call("homeassistant","turn_on",ids):call("light","turn_on",ids,{brightness_pct:+k.slice(1)}));snackMsg(x.name+" ✓")}
+  function sceneStrip(){const hs=ents().filter(x=>/^(scene|script)\./.test(x.entity_id)&&(edit||!hidden.has(x.entity_id))),my=SC();
+    const chip=(icon,name,sub,attr,cls)=>`<button class="scx${cls?" "+cls:""}" ${attr}><span class="scx-i">${ico(icon)}</span><span class="scx-t"><b>${esc(name)}</b>${sub?`<small>${sub}</small>`:""}</span></button>`;
+    return `<div class="scx-row" role="list">`+my.map(x=>chip(x.icon||"spark",x.name,edit?"Tryck för att ändra":Object.keys(x.items||{}).length+" prylar",edit?`data-sced="${x.id}"`:`data-scgo="${x.id}"`,edit?"ed":"")).join("")+
+      hs.map(x=>chip(x.entity_id.startsWith("scene")?"spark":"moon",nm(x),edit?(hidden.has(x.entity_id)?"Dold":"Visas"):x.entity_id.startsWith("scene")?"Scen i HA":"Rutin i HA",edit?`data-hhide="${x.entity_id}"`:`data-hx="${x.entity_id.split(".")[0]}:turn_on:${x.entity_id}"`,hidden.has(x.entity_id)?"dim":"")).join("")+
+      chip("bulb","Släck allt","Alla lampor",`data-alloff="1"`,"")+chip("plus","Ny scen","Gör din egen",`id="sc-new"`,"add")+`</div>`}
+  function sEditor(){const L=Object.values(haMap).filter(x=>/^(light|switch|fan)\./.test(x.entity_id)&&!(entReg[x.entity_id]&&(entReg[x.entity_id].entity_category||entReg[x.entity_id].disabled_by))&&!robotDevSet().has((entReg[x.entity_id]||{}).device_id)),by={};
+    L.forEach(x=>{const k=areaOf(x.entity_id);(by[k]=by[k]||[]).push(x)});const ks=Object.keys(by).sort((p,q)=>!p?1:!q?-1:(areas[p]||"").localeCompare(areas[q]||"","sv"));const n=Object.keys(sEd.items).length;
+    return `<div class="card pad sc-ed" id="sc-ed"><div class="hmbar"><h2 class="hm-h">${sEd.id?"Ändra scen":"Ny scen"}</h2><span class="muted">${n} valda</span></div>
+      <label class="fld"><span>Namn</span><input id="sc-name" value="${esc(sEd.name)}" placeholder="Till exempel Lagom, Mysigt eller Film" autocomplete="off"></label>
+      <div class="sc-icons" role="group" aria-label="Ikon">${SICONS.map(i=>`<button type="button" data-scicon="${i}" aria-pressed="${sEd.icon===i}" aria-label="${i}">${ico(i)}</button>`).join("")}</div>
+      <p class="muted" style="margin:6px 0 0;font-size:.88rem">Kryssa i det som ska vara med och välj hur det ska vara. Lampor du inte kryssar i rörs inte.</p>
+      ${ks.map(k=>`<p class="eyebrow" style="margin:14px 0 4px">${esc(k?(areas[k]||"Rum"):"Utan rum")}</p><div class="sc-list">${by[k].sort((p,q)=>nm(p).localeCompare(nm(q),"sv")).map(x=>{const id=x.entity_id,v=sEd.items[id],li=id.startsWith("light.");
+        return `<div class="sc-it${v?" on":""}"><label class="chk"><input type="checkbox" data-scpick="${id}"${v?" checked":""}><span>${esc(nm(x))}</span></label>${v?`<div class="seg sc-seg"><button type="button" data-scon="${id}" data-v="0" aria-pressed="${!v.on}">Av</button><button type="button" data-scon="${id}" data-v="1" aria-pressed="${!!v.on}">På</button></div>${li&&v.on?`<div class="sc-pct"><input type="range" min="1" max="100" value="${v.pct||100}" data-scpct="${id}" aria-label="Ljusstyrka"><span>${v.pct||100} %</span></div>`:""}`:""}</div>`}).join("")}</div>`).join("")}
+      <p class="note warn" id="sc-err" hidden></p>
+      <div class="acts" style="margin-top:14px"><button class="btn pri" id="sc-save">Spara scenen</button><button class="btn" id="sc-now">Fyll i som det är just nu</button><button class="btn" id="sc-try">Testa</button><button class="btn" id="sc-cancel">Avbryt</button>${sEd.id?`<button class="btn" id="sc-del">Ta bort</button>`:""}</div></div>`}
+  function overviewHTML(){const R=rooms(),all=ents().filter(x=>edit||!hidden.has(x.entity_id)),rob=all.filter(x=>/^(vacuum|lawn_mower)\./.test(x.entity_id)),air=airDevs();
+    const sec=all.filter(x=>/^(alarm_control_panel|lock)\./.test(x.entity_id)),cams=all.filter(x=>x.entity_id.startsWith("camera.")&&!robotDevSet().has((entReg[x.entity_id]||{}).device_id));
+    return sceneStrip()+(sEd?sEditor():"")+(gEd?gEditor():"")+
+      `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Rum</h2>${edit?"":`<button class="btn sm" id="ha-edit">${ico("pen")}Ändra</button>`}</div><div class="rm-grid">${R.map(roomCard).join("")}</div></section>`+
+      (rob.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Robotar</h2></div><div class="sh-grid">${rob.map(robotCard).join("")}</div></section>`:"")+
+      (air.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Luften hemma</h2></div><div class="sh-grid">${air.map(airCard).join("")}</div></section>`:"")+
+      (sec.length||cams.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Säkerhet</h2></div><div class="sh-grid">${sec.map(haTile).join("")}</div>${cams.length?`<div class="cam-th">${cams.map(x=>{const a=x.attributes||{};return `<button class="cam-t" data-hcam="${x.entity_id}" aria-label="Visa ${esc(nm(x))} live">${a.entity_picture?`<img alt="" loading="lazy" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/30000))}">`:""}<span>${ico("cam")}${esc(nm(x))}</span></button>`}).join("")}</div>`:""}</section>`:"")+
+      mvHTML()+fHTML()}
+  function roomHTML(k,bar){const R=rooms().find(r=>(r.id||"_")===k);if(!R){room=null;return overviewHTML()}
+    const L=roomLights(R),lo=L.filter(id=>haMap[id].state==="on").length,c=roomClim(R.id),vis=R.ents.filter(x=>edit||!hidden.has(x.entity_id)).sort((p,q)=>(isLightE(q)-isLightE(p))||ORDER(p.entity_id.split(".")[0])-ORDER(q.entity_id.split(".")[0])||nm(p).localeCompare(nm(q),"sv"));
+    const air=airDevs().filter(a=>a.area===R.id);
+    return `<div class="rmd c${rIdx(R.id)}${lo?" lit":""}"><button class="rmd-back" data-roomx="1">${ico("back")}Alla rum</button>
+      <div class="rmd-h"><span class="rm-ic">${ico(ricon(R.name))}</span><div><h2>${esc(R.name)}</h2><p>${[L.length?(lo?`${lo} av ${L.length} lampor tända`:"Alla lampor släckta"):"",c.t!=null?String(Math.round(c.t*10)/10).replace(".",",")+"°":"",c.h!=null?Math.round(c.h)+" % fukt":""].filter(Boolean).join(" · ")}</p></div></div>
+      ${L.length?`<div class="rmd-a"><button class="btn pri" data-rmall="${esc(k)}" data-on="1">${ico("bulb")}Tänd allt</button><button class="btn" data-rmall="${esc(k)}" data-on="0">Släck allt</button></div>`:""}</div>`+(bar||"")+
+      (air.length?`<div class="sh-grid">${air.map(airCard).join("")}</div>`:"")+
+      `<div class="sh-grid">${R.groups.map(gTile).join("")}${vis.map(haTile).join("")}</div>`+(!vis.length&&!R.groups.length&&!air.length?note("Inga prylar i det här rummet."):"")}
   function haBody(){
     if(wsState!=="ok")return `<div class="card pad">${wsState==="err"?`<p class="note warn">${esc(wsMsg)}</p>${diag||probe?`<p class="note" style="font-family:ui-monospace,Menlo,monospace;font-size:.8rem">Felsökning: ${esc([probe,diag,navigator.standalone?"hemskärmsapp":"webbläsare"].filter(Boolean).join(" · "))}</p>`:""}<div class="acts" style="margin-top:10px"><button class="btn" id="ha-retry">Försök igen</button><button class="btn" id="ha-open">Ändra adress eller nyckel</button></div>`:note("Ansluter till Home Assistant …")}</div>`;
-    const all=ents(),vis=all.filter(x=>edit||!hidden.has(x.entity_id)).sort((p,q)=>ORDER(p.entity_id.split(".")[0])-ORDER(q.entity_id.split(".")[0])||nm(p).localeCompare(nm(q),"sv"));
-    const sc=vis.filter(x=>/^(scene|script)\./.test(x.entity_id)),rest=vis.filter(x=>!/^(scene|script)\./.test(x.entity_id)),g={};
-    rest.forEach(x=>{const k=areaOf(x.entity_id);(g[k]=g[k]||[]).push(x)});
-    const gg={};GR().forEach(x=>{const k=x.area&&areas[x.area]?x.area:"";(gg[k]=gg[k]||[]).push(x);g[k]=g[k]||[]});
-    const keys=Object.keys(g).sort((p,q)=>!p?1:!q?-1:(areas[p]||"").localeCompare(areas[q]||"","sv"));
-    return `<div class="hmbar"><span class="muted">${edit?"Tryck på en pryl för att dölja eller visa den.":`${rest.length} prylar i ${keys.filter(Boolean).length} rum · uppdateras direkt`}</span><span class="acts" style="margin:0"><button class="btn sm" id="ha-gnew">+ Lampgrupp</button><button class="btn sm${edit?" pri":""}" id="ha-edit">${edit?"Klar":"Välj vad som visas"}</button></span></div>`+(gEd?gEditor():"")+
-      (sc.length?`<div class="sh-scenes">${sc.map(x=>`<button class="scene${hidden.has(x.entity_id)?" dim":""}" ${edit?`data-hhide="${x.entity_id}"`:`data-hx="${x.entity_id.split(".")[0]}:turn_on:${x.entity_id}"`}>${ico(x.entity_id.startsWith("scene")?"spark":"moon")}<span>${esc(nm(x))}</span></button>`).join("")}</div>`
-        :note("Tips: skapa scener i Home Assistant, till exempel Godnatt och Lämnar hemmet, under Inställningar → Automationer och scener → Scener. De dyker upp här automatiskt."))+
-      (edit?"":mvHTML()+fHTML())+keys.map(k=>`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${esc(k?(areas[k]||"Rum"):"Utan rum")}</h2><span class="muted">${g[k].length+(gg[k]||[]).length}</span></div><div class="sh-grid">${(gg[k]||[]).map(gTile).join("")}${g[k].map(haTile).join("")}</div></section>`).join("")}
+    const bar=(edit||room?`<div class="sh-bar"><span class="muted">${edit?(room?"Tryck på Visas eller Dold för att välja vad som syns.":"Tryck på en scen för att ändra eller dölja den."):""}</span><span class="acts" style="margin:0">${room?`<button class="btn sm" id="ha-gnew">+ Lampgrupp</button>`:""}<button class="btn sm${edit?" pri":""}" id="ha-edit">${edit?"Klar":ico("pen")+"Välj vad som visas"}</button></span></div>`:"");
+    return room?roomHTML(room,bar+(gEd?gEditor():"")):bar+overviewHTML()}
   // Ritar om Styr. Kamerabilder som inte ändrats återanvänds, så att de inte laddas ner på nytt vid varje uppdatering,
   // och om man håller på att skriva i ett fält väntar vi tills man är klar.
   function keepImgs(el,html){const old=new Map();el.querySelectorAll("img[src]").forEach(i=>old.set(i.getAttribute("src"),i));el.innerHTML=html;
     if(old.size)el.querySelectorAll("img[src]").forEach(n=>{const o=old.get(n.getAttribute("src"));if(o&&o.complete){old.delete(n.getAttribute("src"));n.replaceWith(o)}})}
-  function paintBody(){const b=$("#sh-body");if(!b)return;const f=document.activeElement;if(f&&b.contains(f)&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){soon();return}keepImgs(b,live()?haBody():demoHTML())}
+  function paintBody(auto){const b=$("#sh-body");if(!b)return;const f=document.activeElement;if(auto&&f&&b.contains(f)&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)&&f.type!=="checkbox"){soon();return}keepImgs(b,live()?haBody():demoHTML())}
   function liveDash(){if(!live()||wsState!=="ok")return null;const all=ents().filter(x=>!hidden.has(x.entity_id)),by=dm=>all.filter(x=>x.entity_id.startsWith(dm+"."));
     return{scenes:by("scene").concat(by("script")).slice(0,4).map(x=>({id:x.entity_id,name:nm(x)})),lock:by("lock")[0]||null,climate:by("climate").find(x=>x.attributes.current_temperature!=null)||null,
       vac:by("vacuum")[0]||null,lunch:lunchOf(),cams:by("camera").length,lightsOn:by("light").filter(x=>x.state==="on").length,lights:by("light").length}}
@@ -3581,8 +3715,8 @@ actions:
     return Object.keys(DOMAIN).map(dm=>{const L=haStates.filter(s=>s.entity_id.startsWith(dm+".")&&(dm!=="sensor"||/temperature|power|energy/.test(s.attributes.device_class||"")));if(!L.length)return"";
       return `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">${DOMAIN[dm][0]}</h2></div><div class="sh-grid">${L.slice(0,40).map(s=>{const on=["on","unlocked","cleaning","mowing","armed_away","armed_home"].includes(s.state);
         return tile(on?"on":"",`<div class="sh-top"><span class="sh-ic">${ico(DOMAIN[dm][1])}</span>${["light","switch"].includes(dm)?tog(s.state==="on",`data-ha="${dm}:${s.entity_id}"`):""}</div><b>${esc(s.attributes.friendly_name||s.entity_id)}</b><small>${esc(s.state)}${s.attributes.unit_of_measurement?" "+esc(s.attributes.unit_of_measurement):""}</small>`)}).join("")}</div></section>`}).join("")}
-  $("#v-smart").innerHTML=`<div class="hubhead"><div><p class="eyebrow" id="sh-mode"></p><h1>Smarta hemmet</h1><p>Alla dina appar på ett ställe</p></div><div class="acts"><button class="btn" data-go="vagg">${ico("tablet")}iPad-vy</button><button class="btn" data-go="installningar">${ico("gear")}Inställningar</button></div></div>
-    <div id="sh-setbox"></div><div class="card pad" id="sh-el"></div><div id="sh-body" class="page" style="gap:22px"></div>`;
+  $("#v-smart").innerHTML=`<div class="sh-head"><div><p class="eyebrow" id="sh-mode"></p><h1>Hemmet</h1></div><div class="acts" id="sh-hacts"><button class="btn sm" data-go="vagg">${ico("tablet")}iPad-vy</button></div></div>
+    <div id="sh-setbox"></div><div id="sh-body" class="page" style="gap:22px"></div><div class="card pad" id="sh-el"></div>`;
   function render(){if(!$("#v-set").hidden)setSig();$("#sh-mode").textContent=live()?(wsState==="ok"?"Home Assistant · ansluten":wsState==="err"?"Home Assistant · ingen kontakt":"Home Assistant · ansluter …"):"Visningsläge";
     $("#sh-setbox").innerHTML=(!live()?`<div class="loan"><span><b>Visningsläge.</b> Knapparna styr inget på riktigt än. Koppla in Home Assistant under Inställningar.</span></div>`:"")+
       (showSet?`<div class="card pad" style="margin-top:12px"><h3 class="eyebrow">Koppla in Home Assistant</h3>
@@ -3596,7 +3730,30 @@ actions:
     const sv=$("#ha-save");if(sv){sv.onclick=()=>{HA.url=$("#ha-url").value.trim();HA.token=$("#ha-token").value.trim();store.set("ha",HA);showSet=false;retry=0;haMap={};wsState="busy";render();haConnect()};
       const off=$("#ha-off");if(off)off.onclick=()=>{HA.url="";HA.token="";store.set("ha",HA);showSet=false;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}wsState="off";render();if(typeof Dash!=="undefined")Dash.repaint()}}}
   const V=$("#v-smart");
-  V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let ch=true;
+  const roomById=k=>rooms().find(r=>(r.id||"_")===k);
+  const pulse=b=>{b.classList.add("pulse");setTimeout(()=>b.classList.remove("pulse"),600)};
+  V.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-room]")){e.preventDefault();e.target.click()}});
+  V.addEventListener("click",e=>{const b=e.target.closest("button");
+    if(!b){const rc=e.target.closest("[data-room]");if(rc){room=rc.dataset.room;edit=false;paintBody();window.scrollTo({top:0,behavior:"instant"})}return}
+    const d=b.dataset;let ch=true;
+    if(d.rml||d.rmp){const r=roomById(d.rml||d.rmp);if(r){const ids=d.rml?roomLights(r):roomPlugs(r),on=ids.some(id=>haMap[id].state==="on");call("homeassistant",on?"turn_off":"turn_on",ids);b.classList.toggle("on",!on);pulse(b)}return}
+    if(d.rmall){const r=roomById(d.rmall);if(r)call("homeassistant",d.on==="1"?"turn_on":"turn_off",roomLights(r));pulse(b);return}
+    if(d.roomx){room=null;gEd=null;paintBody();return}
+    if(d.alloff){const ids=Object.keys(haMap).filter(id=>id.startsWith("light.")&&haMap[id].state==="on");if(ids.length)call("light","turn_off",ids);snackMsg("Alla lampor släcks");pulse(b);return}
+    if(d.scgo){const x=SC().find(q=>q.id===d.scgo);if(x){sceneGo(x);pulse(b)}return}
+    if(d.rob){robOpen=robOpen===d.rob?"":d.rob;paintBody();return}
+    if(d.mvopen!=null){mvOpen=d.mvopen;paintBody();return}
+    if(b.id==="sc-new"||d.sced){const x=d.sced?SC().find(q=>q.id===d.sced):null;sEd=x?JSON.parse(JSON.stringify(x)):{id:"",name:"",icon:"spark",items:{}};edit=false;paintBody();const n=$("#sc-name");if(n){n.scrollIntoView({block:"center"});if(!x)n.focus()}return}
+    if(sEd){const keepName=()=>{const n=$("#sc-name");if(n)sEd.name=n.value};
+      if(d.scicon){keepName();sEd.icon=d.scicon;paintBody();return}
+      if(d.scon){keepName();const v=sEd.items[d.scon];if(v){v.on=d.v==="1";if(v.on&&d.scon.startsWith("light.")&&!v.pct)v.pct=100}paintBody();return}
+      if(b.id==="sc-now"){keepName();Object.keys(sEd.items).forEach(id=>{const x=haMap[id];if(!x)return;const on=x.state==="on";sEd.items[id]={on,pct:on&&x.attributes.brightness!=null?Math.max(1,Math.round(x.attributes.brightness/2.55)):undefined}});
+        if(!Object.keys(sEd.items).length)Object.values(haMap).forEach(x=>{if(x.entity_id.startsWith("light.")&&x.state==="on")sEd.items[x.entity_id]={on:true,pct:x.attributes.brightness!=null?Math.max(1,Math.round(x.attributes.brightness/2.55)):100}});paintBody();snackMsg("Ifyllt efter hur det är just nu");return}
+      if(b.id==="sc-try"){keepName();sceneGo(Object.assign({},sEd,{name:sEd.name||"Scenen"}));return}
+      if(b.id==="sc-cancel"){sEd=null;paintBody();return}
+      if(b.id==="sc-save"){keepName();const err=$("#sc-err");if(!sEd.name.trim()||!Object.keys(sEd.items).length){err.hidden=false;err.textContent=!sEd.name.trim()?"Ge scenen ett namn.":"Välj minst en lampa eller pryl.";return}
+        const l=SC().filter(q=>q.id!==sEd.id),x=Object.assign({},sEd,{id:sEd.id||"s"+Date.now().toString(36),name:sEd.name.trim()});const old=SC().findIndex(q=>q.id===sEd.id);if(old>=0)l.splice(old,0,x);else l.push(x);saveSC(l);sEd=null;paintBody();snackMsg("Scenen "+x.name+" är sparad");return}
+      if(b.id==="sc-del"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}saveSC(SC().filter(q=>q.id!==sEd.id));sEd=null;paintBody();return}}
     if(d.scene){SCENES.find(s=>s[0]===d.scene)[3]();b.classList.add("pulse")}
     else if(d.light){const l=D.lights.find(x=>x.id===d.light);l.on=!l.on}
     else if(d.heat){const h=D.heat.find(x=>x.id===d.heat);h.t=Math.max(5,Math.min(30,Math.round((h.t+ +d.d)*2)/2))}
@@ -3628,17 +3785,23 @@ actions:
     else ch=false;
     if(ch){save();render()}});
   V.addEventListener("input",e=>{if(e.target.dataset.bri){const l=D.lights.find(x=>x.id===e.target.dataset.bri);l.bri=+e.target.value;save();const s=e.target.parentElement.querySelector("small");if(s)s.textContent=`${l.b} · ${l.bri} %`}});
-  V.addEventListener("change",e=>{if(e.target.id==="sh-follow"){D.camFollow=e.target.checked;save()}
+  V.addEventListener("change",e=>{const t=e.target,dd=t.dataset||{};
+    if(sEd&&dd.scpick){const n=$("#sc-name");if(n)sEd.name=n.value;if(t.checked){const x=haMap[dd.scpick],on=!x||x.state==="on"||x.state!=="off";sEd.items[dd.scpick]={on:x?x.state==="on":true,pct:x&&x.state==="on"&&x.attributes.brightness!=null?Math.max(1,Math.round(x.attributes.brightness/2.55)):(dd.scpick.startsWith("light.")?100:undefined)};if(!x||x.state!=="on")sEd.items[dd.scpick].on=true}else delete sEd.items[dd.scpick];paintBody();return}
+    if(sEd&&dd.scpct){const v=sEd.items[dd.scpct];if(v)v.pct=+t.value;return}
+    if(dd.rfan){call("vacuum","set_fan_speed",dd.rfan,{fan_speed:t.value});return}
+    if(dd.rsel){call("select","select_option",dd.rsel,{option:t.value});return}
+    if(e.target.id==="sh-follow"){D.camFollow=e.target.checked;save()}
     if(e.target.dataset.hbri){call("light","turn_on",e.target.dataset.hbri,{brightness_pct:+e.target.value});e.target.blur()}
     if(e.target.dataset.hgbri){const x=GR().find(q=>q.id===e.target.dataset.hgbri);if(x){const ls=x.ents.filter(id=>id.startsWith("light.")&&haMap[id]&&haMap[id].state==="on");if(ls.length)call("light","turn_on",ls,{brightness_pct:+e.target.value})}e.target.blur()}
     if(gEd&&e.target.dataset.gent){const id=e.target.dataset.gent;gEd.ents=gEd.ents.filter(q=>q!==id);if(e.target.checked)gEd.ents.push(id);const c=$(".sh-ged .hmbar .muted");if(c)c.textContent=gEd.ents.length+" valda"}
     if(gEd&&e.target.id==="g-area"){gEd.area=e.target.value;gEd.name=$("#g-name").value;if(!gEd.name.trim()&&gEd.area)gEd.name=areas[gEd.area]||"";
       if(!gEd.ents.length&&gEd.area)gEd.ents=Object.keys(haMap).filter(id=>/^light\./.test(id)&&areaOf(id)===gEd.area);paintBody()}
     if(gEd&&e.target.id==="g-hide")gEd.hide=e.target.checked});
-  V.addEventListener("input",e=>{if(gEd&&e.target.id==="g-name")gEd.name=e.target.value});
+  V.addEventListener("input",e=>{if(gEd&&e.target.id==="g-name")gEd.name=e.target.value;if(sEd&&e.target.id==="sc-name")sEd.name=e.target.value;
+    if(sEd&&e.target.dataset.scpct){const sp=e.target.parentElement.querySelector("span");if(sp)sp.textContent=e.target.value+" %";const v=sEd.items[e.target.dataset.scpct];if(v)v.pct=+e.target.value}});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Smarta hemmet","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
+  return{home(){room=null;sEd=null},settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(){crumbs([["Hem",""],["Styr","smart"]]);room=null;sEd=null;if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
 /* ---------- iPad-vy på väggen ---------- */
