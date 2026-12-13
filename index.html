@@ -725,6 +725,13 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .st-note{margin:0;font-size:.8rem;color:var(--muted)}.st-load{height:190px;display:grid;place-items:center;color:var(--muted)}
 .air-v span[data-stat]{cursor:pointer}
 .el-mon{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.el-mon div{background:var(--surface-2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.el-mon small{color:var(--muted);font-size:.78rem}.el-mon b{font:800 1.2rem var(--f-display)}
+.prn{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}.prn.busy{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.prn-h{display:flex;align-items:center;gap:12px}.prn-h>div{flex:1;display:flex;flex-direction:column}.prn-h b{font:700 1.1rem var(--f-display)}.prn-h small{color:var(--muted)}
+.prn-b{display:flex;gap:16px;flex-wrap:wrap}.prn-l{flex:1 1 260px;display:flex;flex-direction:column;gap:10px;min-width:0}.prn-f{margin:0;font:700 1.05rem var(--f-display);overflow-wrap:anywhere}
+.pbar.big{height:12px;border-radius:999px}.prn-n{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.prn-n b{color:var(--fg)}
+.prn-t{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}.prn-t span{display:flex;align-items:center;gap:5px}.prn-t .ico{width:16px;height:16px}.prn-t b{color:var(--fg)}
+.prn-cam{flex:0 1 280px;min-width:200px;aspect-ratio:16/10;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;background:var(--surface-2);cursor:pointer;object-fit:cover}.prn-cam img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:600px){.prn-cam{flex:1 1 100%}}.prn-cam span{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.5);color:#fff;font:600 .75rem var(--f-ui);padding:3px 9px;border-radius:999px}.prn-cam .ico{width:14px;height:14px}
 .sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
 .sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
@@ -2056,7 +2063,7 @@ function renderHub(sec){
   $("#v-print .hubhead .eyebrow").textContent=is3?"Inför 3D-skrivaren":"Etikettskrivare";$("#v-print .hubhead h1").textContent=is3?"3D":"Utskrifter";
   $("#hub-sub").textContent=is3?"Gör egna saker att skriva ut, och räkna på vad de kostar.":`${Object.values(T).filter(t=>t.group!=="3d").length} verktyg för etiketter och kvittorulle`;
   const lblT=!is3&&(!q||"etiketter a4 ark biltema vanlig skrivare däck adresslappar".includes(q));if(lblT)shown++;
-  $("#hub-groups").innerHTML=(lblT?`<div class="group"><div class="ghead"><h2>Vanlig skrivare</h2><span>A4-ark i hemmets vanliga skrivare</span></div><div class="tiles"><button class="tile tint-teal" data-go="a4"><span class="ib">${ico("tag3")}</span><span><b>Etiketter på A4</b><small>Biltemas etikettark, 24 per ark. Valfri text</small></span></button></div></div>`:"")+grps.map(([g,label,desc])=>{
+  $("#hub-groups").innerHTML=(is3&&!q?`<div id="prn-live">${typeof Smart!=="undefined"?Smart.printerHTML():""}</div>`:"")+(lblT?`<div class="group"><div class="ghead"><h2>Vanlig skrivare</h2><span>A4-ark i hemmets vanliga skrivare</span></div><div class="tiles"><button class="tile tint-teal" data-go="a4"><span class="ib">${ico("tag3")}</span><span><b>Etiketter på A4</b><small>Biltemas etikettark, 24 per ark. Valfri text</small></span></button></div></div>`:"")+grps.map(([g,label,desc])=>{
     const ts=Object.values(T).filter(t=>t.group===g&&(!q||(t.title+" "+t.sub).toLowerCase().includes(q))).sort((a,b)=>(b.first?1:0)-(a.first?1:0));shown+=ts.length;if(!ts.length)return"";
     return `<div class="group"><div class="ghead"><h2>${label}</h2><span>${desc}</span></div><div class="tiles">${ts.map(t=>
       `<button class="tile tint-${GTINT[t.group]||"teal"}" data-go="t-${t.id}"><span class="ib">${ico(t.icon)}</span><span><b>${esc(t.title)}${t.tag?`<span class="tag">${t.tag}</span>`:""}</b><small>${esc(t.sub)}</small></span></button>`).join("")}</div></div>`}).join("");
@@ -3259,7 +3266,7 @@ const Smart=(function(){
   function send(o){return new Promise((ok,no)=>{if(!ws||ws.readyState!==1)return no(new Error("Inte ansluten till Home Assistant"));const id=wsId++;o.id=id;pend[id]={ok,no};ws.send(JSON.stringify(o))})}
   let gEd=null,gOpen="";const GR=()=>store.get("ha-groups",[]),saveGR=g=>store.set("ha-groups",g);
   const dragging=()=>{const a=document.activeElement;return a&&(a.type==="range"||(gEd&&a.closest&&a.closest(".sh-ged")))};
-  function soon(){if(rTimer)return;rTimer=setTimeout(()=>{rTimer=0;if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody(1);if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
+  function soon(){if(rTimer)return;rTimer=setTimeout(()=>{rTimer=0;if(dragging()){soon();return}if(!$("#v-smart").hidden)paintBody(1);const pl=$("#prn-live");if(pl&&!$("#v-print").hidden)keepImgs(pl,printerHTML());if(typeof Dash!=="undefined")Dash.repaint();setSig()},250)}
   function haConnect(){if(!live())return;if(ws){const o=ws;ws=null;try{o.close()}catch(e){}}
     if(location.protocol==="https:"&&/^http:/i.test(base())){wsState="err";wsMsg="Adressen måste börja med https:// när Hemma öppnas från webben. Använd Tailscale-adressen som slutar på .ts.net.";render();return}
     if(retry<3){wsState="busy";wsMsg=""}
@@ -3423,6 +3430,8 @@ actions:
     camT=setTimeout(wait,1500)}
   function camClose(){clearTimeout(camT);if(eufyOn){call("camera","turn_off",eufyOn);eufyOn=""}const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
   document.addEventListener("keydown",e=>{if(e.key==="Escape")camClose()});
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-pstop]");if(b){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Stoppa"}},4000);return}call("button","press",b.dataset.pstop);snackMsg("Utskriften stoppas");return}
+    const hx=e.target.closest("#prn-live [data-hx]");if(hx){const[dm,sv,id]=hx.dataset.hx.split(":");call(dm,sv,id)}});
   // --- larmet ---
   const PIN=()=>store.get("alarm-pin","");let pinFor="",pinNew=false;
   const hashPin=async v=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("hemma-pin:"+v)))).map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -3454,8 +3463,8 @@ actions:
     if(d.ftn){const f=FT();f[d.ftn]=Math.max(1,parseInt(t.value)||f[d.ftn]);store.set("fontan",f);soon()}});
 
   // ====== Inställningar: allt som ställs in en gång samlat på ett ställe ======
-  const NT=()=>Object.assign({phones:null,ev:{upplast:true,olast:true,fast:true,robotfel:true,robotklar:false,batteri:true,borta:true,larm:true,varmare:true}},store.get("ha-notify",{}));
-  const EVL=[["upplast","Ytterdörren låses upp","Med namn eller sätt om låset berättar det"],["olast","Dörren står olåst i 10 minuter",""],["fast","Låset har fastnat",""],
+  const NT=()=>Object.assign({phones:null,ev:{upplast:true,olast:true,fast:true,robotfel:true,robotklar:false,batteri:true,borta:true,larm:true,varmare:true,skrivare:true}},store.get("ha-notify",{}));
+  const EVL=[["skrivare","3D-skrivaren är klar, pausas eller får fel","Med namnet på utskriften"],["upplast","Ytterdörren låses upp","Med namn eller sätt om låset berättar det"],["olast","Dörren står olåst i 10 minuter",""],["fast","Låset har fastnat",""],
     ["robotfel","Dammsugaren har fastnat eller visar fel",""],["robotklar","Dammsugaren är klar",""],["batteri","Lågt batteri, under 20 %","Lås, sensorer och annat på batteri"],
     ["borta","En viktig pryl tappar kontakten i 15 minuter","Lås, larm, dammsugare, kameror och motorvärmare"],["larm","Larmet går, slås på eller stängs av","Syns när Yale-larmet är inkopplat"],["varmare","Motorvärmaren har varit på i 3 timmar","Glömt dra ur sladden?"]];
   const ids=dm=>Object.keys(haMap).filter(id=>id.startsWith(dm+".")&&!(entReg[id]&&(entReg[id].disabled_by)));
@@ -3471,6 +3480,8 @@ actions:
     tr(E.batteri,B,{t:"numeric_state",x:`    below: 20\n`},"batteri");tr(E.borta,imp,{x:`    to: unavailable\n    for: "00:15:00"\n`},"borta");
     tr(E.larm,A,{x:`    to: triggered\n`},"larmar");tr(E.larm,A,{x:`    to:\n      - armed_away\n      - armed_home\n      - disarmed\n    from:\n      - armed_away\n      - armed_home\n      - disarmed\n      - arming\n      - pending\n`},"larmlage");
     tr(E.varmare,Hs,{x:`    to: "on"\n    for: "03:00:00"\n`},"varmare");
+    const PS=Object.values(entReg).filter(r=>r.platform==="ha_creality_ws"&&(r.translation_key==="print_status"||String(r.unique_id||"").endsWith("-print_status"))).map(r=>r.entity_id);
+    tr(E.skrivare,PS,{x:`    to:\n      - completed\n      - error\n      - paused\n    from:\n      - printing\n      - processing\n`},"skrivare");
     if(!T.length||!P.length)return null;
     const body=`description: Skapad i Hemma-appen. Ändra under Inställningar → Notiser i Hemma och klistra in den nya koden här.
 mode: queued
@@ -3494,9 +3505,10 @@ actions:
         {% elif trigger.id == 'borta' %}📴 {{ namn }} har tappat kontakten
         {% elif trigger.id == 'larmar' %}🚨 LARMET GÅR: {{ namn }}
         {% elif trigger.id == 'larmlage' %}🛡️ {{ larmtext }}
+        {% elif trigger.id == 'skrivare' %}{{ {'completed': '✅ Utskriften är klar', 'error': '⚠️ 3D-skrivaren har fått fel', 'paused': '⏸️ Utskriften är pausad'}.get(trigger.to_state.state, '🖨️ 3D-skrivaren') }}{% if trigger.to_state.attributes.file %}: {{ trigger.to_state.attributes.file | regex_replace('\\.(stl|3mf).*$|\\.gcode$', '') }}{% endif %}
         {% elif trigger.id == 'varmare' %}🚗 {{ namn }} har varit på i 3 timmar. Glömt dra ur sladden?
         {% endif %}
-      bradskande: "{{ trigger.id in ['upplast', 'olast', 'fast', 'larmar'] }}"
+      bradskande: "{{ trigger.id in ['upplast', 'olast', 'fast', 'larmar'] or (trigger.id == 'skrivare' and trigger.to_state.state == 'error') }}"
   - repeat:
       for_each:${P.map(x=>"\n        - "+x).join("")}
       sequence:
@@ -3764,6 +3776,28 @@ actions:
       <div class="seg st-seg">${ranges.map(([k,l])=>`<button type="button" data-str="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}</div>
       <div class="st-body">${statBody()}</div></div>`;o.hidden=false}
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ST)statClose()});
+
+  // ===================== 3D-skrivaren (Creality via Home Assistant) =====================
+  function printer(){const R=Object.values(entReg).filter(r=>r.platform==="ha_creality_ws"&&!r.disabled_by);if(!R.length)return null;
+    const by=k=>{const r=R.find(r=>r.translation_key===k||String(r.unique_id||"").endsWith("-"+k));return r?haMap[r.entity_id]:null},dev=R[0].device_id&&devs[R[0].device_id];
+    const st=by("print_status"),cam=R.map(r=>haMap[r.entity_id]).find(x=>x&&x.entity_id.startsWith("camera.")),img=R.map(r=>haMap[r.entity_id]).find(x=>x&&x.entity_id.startsWith("image.")),light=R.map(r=>haMap[r.entity_id]).find(x=>x&&x.entity_id.startsWith("light."));
+    const n=x=>x&&isFinite(parseFloat(x.state))?parseFloat(x.state):null;
+    return{name:dName(dev)||"3D-skrivaren",model:dev&&dev.model||"",st,state:st?st.state:"unavailable",file:st&&st.attributes.file||"",prog:n(by("print_progress")),left:n(by("print_left_time")),job:n(by("print_job_time")),
+      noz:n(by("nozzle_temperature")),bed:n(by("bed_temperature")),layer:n(by("current_layer")),layers:n(by("total_layers")),pause:by("pause_print"),resume:by("resume_print"),stop:by("stop_print"),cam,img,light}}
+  const PST={printing:"Skriver ut",paused:"Pausad",completed:"Klar",idle:"Ledig",stopped:"Stoppad",error:"Fel",processing:"Förbereder",["self-testing"]:"Kalibrerar",off:"Avstängd",unavailable:"Ingen kontakt",unknown:"Okänt"};
+  const pDur=sec=>{if(sec==null)return "";const m=Math.round(sec/60);return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"};
+  const pFile=f=>String(f||"").replace(/\.(gcode|3mf)$/i,"").replace(/[._](stl|3mf)_.*$/i,"").replace(/[_-]+/g," ").trim();
+  let pStopArm=0;
+  function printerHTML(){if(!live()||wsState!=="ok")return "";const P=printer();if(!P)return "";const busy=["printing","paused","processing"].includes(P.state),pic=x=>x&&x.attributes.entity_picture?esc(base()+x.attributes.entity_picture+(x.attributes.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/30000)):"";
+    const end=P.left!=null&&busy?new Date(Date.now()+P.left*1000):null,lvl=P.state==="error"?"late":P.state==="completed"?"ok":busy?"soon":"";
+    return `<div class="prn card pad${busy?" busy":""}"><div class="prn-h"><span class="sh-ic">${ico("cube")}</span><div><b>${esc(P.name)}</b><small>${esc(P.model)}</small></div><span class="st ${lvl}">${PST[P.state]||esc(P.state)}</span></div>
+      <div class="prn-b"><div class="prn-l">
+        ${busy||P.state==="completed"?`<p class="prn-f">${esc(pFile(P.file)||"Utskrift")}</p><div class="pbar big"><i style="width:${Math.max(0,Math.min(100,P.prog||0))}%"></i></div>
+          <div class="prn-n"><span><b>${P.prog!=null?Math.round(P.prog):0} %</b> klart</span>${busy&&P.left!=null?`<span><b>${pDur(P.left)}</b> kvar · klar ca ${end.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"})}</span>`:""}${P.layers?`<span>lager ${P.layer||0} av ${P.layers}</span>`:""}</div>`
+          :`<p class="muted" style="margin:0">${P.state==="unavailable"?"Hemma får ingen kontakt med skrivaren. Är den på?":"Ingen utskrift just nu."}</p>`}
+        <div class="prn-t"><span>${ico("temp")}Munstycke <b>${P.noz!=null?Math.round(P.noz)+"°":"–"}</b></span><span>${ico("temp")}Bädd <b>${P.bed!=null?Math.round(P.bed)+"°":"–"}</b></span></div>
+        <div class="acts" style="margin:0">${P.state==="printing"&&P.pause?`<button class="btn sm" data-hx="button:press:${P.pause.entity_id}">Pausa</button>`:""}${P.state==="paused"&&P.resume?`<button class="btn sm pri" data-hx="button:press:${P.resume.entity_id}">Fortsätt</button>`:""}${busy&&P.stop?`<button class="btn sm" data-pstop="${P.stop.entity_id}">Stoppa</button>`:""}${P.light?`<button class="btn sm${P.light.state==="on"?" pri":""}" data-hx="light:toggle:${P.light.entity_id}">${ico("bulb")}Lampa</button>`:""}</div></div>
+      ${P.cam?`<button class="prn-cam" data-hcam="${P.cam.entity_id}" aria-label="Visa kameran live">${P.cam.attributes.entity_picture?`<img alt="" src="${pic(P.cam)}">`:""}<span>${ico("cam")}Live</span></button>`:P.img&&busy?`<img class="prn-cam" alt="" src="${pic(P.img)}">`:""}</div></div>`}
   function haBody(){
     if(wsState!=="ok")return `<div class="card pad">${wsState==="err"?`<p class="note warn">${esc(wsMsg)}</p>${diag||probe?`<p class="note" style="font-family:ui-monospace,Menlo,monospace;font-size:.8rem">Felsökning: ${esc([probe,diag,navigator.standalone?"hemskärmsapp":"webbläsare"].filter(Boolean).join(" · "))}</p>`:""}<div class="acts" style="margin-top:10px"><button class="btn" id="ha-retry">Försök igen</button><button class="btn" id="ha-open">Ändra adress eller nyckel</button></div>`:note("Ansluter till Home Assistant …")}</div>`;
     const bar=(edit||room?`<div class="sh-bar"><span class="muted">${edit?(room?"Tryck på Visas eller Dold för att välja vad som syns.":"Tryck på en scen för att ändra eller dölja den."):""}</span><span class="acts" style="margin:0">${room?`<button class="btn sm" id="ha-gnew">+ Lampgrupp</button>`:""}<button class="btn sm${edit?" pri":""}" id="ha-edit">${edit?"Klar":ico("pen")+"Välj vad som visas"}</button></span></div>`:"");
@@ -3900,7 +3934,7 @@ actions:
     if(sEd&&e.target.dataset.scpct){const sp=e.target.parentElement.querySelector("span");if(sp)sp.textContent=e.target.value+" %";const v=sEd.items[e.target.dataset.scpct];if(v)v.pct=+e.target.value}});
   function refresh(){if(!$("#v-smart").hidden)$("#sh-el").innerHTML=`<div class="hmbar"><h2 class="hm-h">Elpriset idag</h2><span class="muted">Tibber följer samma spotpris</span></div>`+elHTML(false);if(typeof Dash!=="undefined")Dash.repaint()}
   if(live())setTimeout(haConnect,50);
-  return{home(){room=null;sEd=null},settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(rm){const nr=rm||null;if(nr!==room){sEd=null;gEd=null;edit=false}room=nr;
+  return{printerHTML,home(){room=null;sEd=null},settings,homeBits,todos:fTodos,alarmCtl,camOpen,route(rm){const nr=rm||null;if(nr!==room){sEd=null;gEd=null;edit=false}room=nr;
     crumbs(room?[["Hem",""],["Styr","smart"],[(rooms().find(r=>(r.id||"_")===room)||{}).name||"Rum","rum-"+room]]:[["Hem",""],["Styr","smart"]]);if(live()&&!ws&&wsState!=="err")haConnect();render()},liveDash,call,isLive:()=>live(),refresh,elHTML,scenes:()=>SCENES,runScene(id){SCENES.find(s=>s[0]===id)[3]();D.scene=id;save()},dev:()=>D,persist:()=>save(),el:()=>elView(),cheap:(h,f,l)=>cheapest(h,f,l),summary:()=>({on:D.lights.filter(l=>l.on).length,alarm:D.alarm,live:live()&&wsState==="ok"})};
 })();
 
