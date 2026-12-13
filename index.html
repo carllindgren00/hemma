@@ -724,6 +724,7 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .st-bar i{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--accent) 55%,var(--surface-2));display:block}.st-bar.now i{background:var(--accent)}.st-bar span{font-size:.72rem;color:var(--muted);height:1em}
 .st-note{margin:0;font-size:.8rem;color:var(--muted)}.st-load{height:190px;display:grid;place-items:center;color:var(--muted)}
 .air-v span[data-stat]{cursor:pointer}
+.el-mon{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.el-mon div{background:var(--surface-2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.el-mon small{color:var(--muted);font-size:.78rem}.el-mon b{font:800 1.2rem var(--f-display)}
 .sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
 .sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
@@ -3213,14 +3214,18 @@ const Smart=(function(){
     fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const h=Array.from({length:24},()=>[]);a.forEach(x=>{const t=new Date(x.time_start);h[t.getHours()].push(x.SEK_per_kWh*100)});EP.data=h.map(v=>v.length?v.reduce((p,q)=>p+q,0)/v.length:null)})
       .catch(()=>{EP.err="Kunde inte hämta elpriset just nu."}).finally(()=>{EP.busy=false;refresh()});return EP}
   // Totalpris: spot + elhandelns påslag + elnätets överföring + energiskatt, sedan moms. Allt i öre/kWh exkl. moms.
-  const ELC=()=>Object.assign({on:true,pa:0,nat:0,skatt:36,moms:25},store.get("elcost",{}));
+  // Carls avtal (fakturor nov 2026): Tibber påslag 6 + rörligt 4 öre, E.ON överföring 25,84 öre, energiskatt 36 öre. Fast: E.ON 668 kr + Tibber 39,20 kr/mån, allt exkl. moms.
+  const ELDEF={on:true,pa:10,nat:25.84,skatt:36,moms:25,fast:707.2,kwh:1500,v:2};
+  const ELC=()=>{const c=store.get("elcost",{})||{};if(c.v!==2){const n=Object.assign({},ELDEF,{on:c.on!==false});store.set("elcost",n);return n}return Object.assign({},ELDEF,c)};
+  function elMonth(){const e=elpris(),c=ELC();if(!e.data)return null;const L=e.data.filter(v=>v!=null);if(!L.length)return null;const spot=L.reduce((a,b)=>a+b,0)/L.length,m=1+(+c.moms||0)/100;
+    const per=(spot+(+c.pa||0)+(+c.nat||0)+(+c.skatt||0))*m/100,fast=(+c.fast||0)*m;return{per,fast,kwh:+c.kwh||0,tot:fast+per*(+c.kwh||0)}}
   function elView(){const e=elpris(),c=ELC();if(!e.data||!c.on)return e;
     return Object.assign({},e,{data:e.data.map(v=>v==null?null:(v+(+c.pa||0)+(+c.nat||0)+(+c.skatt||0))*(1+(+c.moms||0)/100)),total:true})}
   function elSetHTML(){const c=ELC(),f=(k,l,h)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="decimal" step="0.1" data-elc="${k}" value="${esc(String(c[k]))}">${h?`<small class="muted">${h}</small>`:""}</label>`;
     return `<details class="elset"><summary>${c.on?"Visar totalpris med skatt, avgifter och moms":"Visar spotpris utan skatt och avgifter"} · <u>Ändra</u></summary>
       <label class="chk"><input type="checkbox" data-elc="on"${c.on?" checked":""}><span>Visa totalpris (det du faktiskt betalar per kWh)</span></label>
-      <div class="elset-g">${f("pa","Elhandelns påslag, öre/kWh","Står på elfakturan, exkl. moms")}${f("nat","Elnätets överföringsavgift, öre/kWh","Står på nätfakturan, exkl. moms")}${f("skatt","Energiskatt, öre/kWh","36,0 öre 2026, exkl. moms")}${f("moms","Moms, %","")}</div>
-      <p class="muted" style="margin:0;font-size:.85rem">Fasta avgifter per månad (abonnemang och nätets fasta avgift) ingår inte i timpriset.</p></details>`}
+      <div class="elset-g">${f("pa","Elhandelns påslag, öre/kWh","Står på elfakturan, exkl. moms")}${f("nat","Elnätets överföringsavgift, öre/kWh","Står på nätfakturan, exkl. moms")}${f("skatt","Energiskatt, öre/kWh","36,0 öre 2026, exkl. moms")}${f("moms","Moms, %","")}${f("fast","Fasta avgifter per månad, kr","Elnätsabonnemang + elhandelns månadsavgift, exkl. moms")}${f("kwh","Förbrukning per månad, kWh","För uppskattningen av månadskostnaden")}</div>
+      <p class="muted" style="margin:0;font-size:.85rem">De fasta avgifterna ingår inte i priset per kWh, eftersom de är desamma hur mycket ni än förbrukar. De räknas bara in i månadskostnaden.</p>${(()=>{const M=elMonth();return M?`<p class="note" style="margin:0">Med dagens priser: <b>${money(M.per)}/kWh</b> rörligt, fasta avgifter <b>${money(M.fast)}</b>/mån. ${M.kwh} kWh i månaden blir ca <b>${money(M.tot)}</b> inkl. moms.</p>`:""})()}</details>`}
   document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.elc==null)return;const c=ELC();
     c[t.dataset.elc]=t.type==="checkbox"?t.checked:(parseFloat(String(t.value).replace(",","."))||0);store.set("elcost",c);
     const d=t.closest("details");const op=d&&d.open;refresh();if(typeof Dash!=="undefined"&&Dash.repaint)Dash.repaint();if(op){const nd=document.querySelector("details.elset");if(nd)nd.open=true}});
@@ -3230,7 +3235,7 @@ const Smart=(function(){
     const cur=h[now],min=Math.min(...h.filter(x=>x!=null)),max=Math.max(...h.filter(x=>x!=null)),c3=cheapest(h,now,3),lvl=cur<=min+(max-min)*.33?"ok":cur>=min+(max-min)*.66?"late":"soon";
     return `<div class="elbox${big?" big":""}"><div class="elnow"><div><small>Elpris just nu · SE4${e.total?" · totalpris":" · spotpris"}</small><b>${Math.round(cur)} <span>öre/kWh</span></b></div><span class="st ${lvl}">${lvl==="ok"?"Billigt":lvl==="late"?"Dyrt":"Mellan"}</span></div>`+
       `<div class="elbars">${h.map((v,i)=>`<i class="${i===now?"now":""}${i<now?" past":""}" style="height:${v==null?0:Math.max(4,(v-Math.min(0,min))/(max-Math.min(0,min)||1)*100)}%" title="${String(i).padStart(2,"0")}:00 · ${v==null?"–":Math.round(v)} öre"></i>`).join("")}</div><div class="elaxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`+
-      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt).</p>`:"")+`<p class="muted" style="margin:0;font-size:.85rem">${ELC().on?"Totalpris med skatt, avgifter och moms":"Spotpris utan skatt och avgifter"} · <button class="linkb" data-go="installningar">Ändra</button></p></div>`}
+      (c3?`<p class="note">Billigast att köra disk och tvätt: <b>${String(c3.i).padStart(2,"0")}–${String(c3.i+3).padStart(2,"0")}</b> (${Math.round(c3.t/3)} öre i snitt).</p>`:"")+(()=>{const M=elMonth();return M?`<div class="el-mon"><div><small>En månad med ${M.kwh} kWh</small><b>ca ${money(Math.round(M.tot/10)*10)}</b></div><div><small>varav fasta avgifter</small><b>${money(M.fast)}</b></div></div>`:""})()+`<p class="muted" style="margin:0;font-size:.85rem">${ELC().on?"Totalpris med skatt, avgifter och moms":"Spotpris utan skatt och avgifter"} · <button class="linkb" data-go="installningar">Ändra</button></p></div>`}
 
   // Visningsläge: dina enheter, simulerade tills Home Assistant är på plats
   const DEMO=()=>({
