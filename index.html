@@ -665,7 +665,7 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .k3dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:0}.k3dl div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
 .k3dl dt{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.k3dl dd{margin:2px 0 0;font-size:.92rem}
 .k3seg button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;padding-block:7px}.k3seg button small{font-size:.72rem;opacity:.7;font-weight:500}
-.k3est{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.k3est div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface-2));min-width:0}
+.k3est{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media (min-width:700px){.k3est{grid-template-columns:repeat(4,1fr)}}.k3est .tot{background:var(--accent)!important;color:var(--accent-ink)}.k3est .tot span,.k3est .tot small{color:inherit!important;opacity:.85}.k3est div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface-2));min-width:0}
 .k3est span{color:var(--accent);display:flex}.k3est .ico{width:20px;height:20px}.k3est b{font:800 clamp(1rem,4.2vw,1.25rem)/1.1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}.k3est small{color:var(--muted);font-size:.78rem}
 .k3note{margin:-4px 0 0;font-size:.78rem;color:var(--muted)}
 .k3tips{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
@@ -1057,6 +1057,7 @@ const I={
  plus:'<path d="M12 5v14M5 12h14"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',
  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  cube:'<path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/>',
  lamp:'<path d="M8 3h8l3 8H5z"/><path d="M12 11v7M8 21h8"/>',
@@ -1653,7 +1654,8 @@ tool("foto",{group:"kul",icon:"image",title:"Foto",sub:"Svartvit bild i prickar,
   build(){const cap=v("cap").trim(),fp=fotoPNG(+v("bri"),+v("con")),fw=fotoW;return `<img src="${fp}" style="width:${fw}mm" alt="">`+(cap?`<div class="rc-big" style="font-size:4.2mm;margin:2mm 0 0">${esc(cap)}</div>`:"")+foot(today())}});
 
 /* ---------- 3D ---------- */
-const P3=Object.assign({price:250},store.get("3d",{})||{});
+const P3=Object.assign({price:250},store.get("3d",{})||{});const EL3=4.5; // kr/kWh för 3D-utskrifter, allt inräknat
+{const o=store.get("t-kostnad",null);if(o&&o.el!=="4,5"&&(o.el==="1,50"||!o.el)){o.el="4,5";store.set("t-kostnad",o)}}
 const PRN={name:"Creality K1C",x:220,y:220,z:250,w:130};
 const fitsPrn=sz=>{const a=[sz[0],sz[1]].sort((p,q)=>q-p),b=[PRN.x,PRN.y].sort((p,q)=>q-p);return a[0]<=b[0]+.01&&a[1]<=b[1]+.01&&sz[2]<=PRN.z+.01};
 const PLA=1.24;
@@ -1955,7 +1957,7 @@ function k3SetHTML(M,code){if(!M||M.err||M.busy||!M.info)return "";const mode=st
   const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`,g=P.g<10?Math.round(P.g*10)/10:Math.round(P.g),kr=P.g/1000*P3.price;
   return `<div class="k3set"><div class="k3set-h"><b>Inställningar för ${esc(PRN.name)}</b><small>${P.fromClaude?"Förslag från Claude, anpassat efter läget":"Uträknat från modellens form"}</small></div>
     <div class="seg k3seg" role="group" aria-label="Snabbhet eller kvalitet">${K3MODES.map(([k,l])=>`<button type="button" data-k3m="${k}" aria-pressed="${mode===k}"><span>${l}</span><small>${k3Time(k3Plan(M,code,k).secs)}</small></button>`).join("")}</div>
-    <div class="k3est"><div><span>${ico("clock")}</span><b>${k3Time(P.secs)}</b><small>utskriftstid</small></div><div><span>${ico("cube")}</span><b>${String(g).replace(".",",")} g</b><small>${esc(P.mat.m)}${P.sup?", med stöd":""}</small></div><div><span>${ico("wallet")}</span><b>${money(kr)}</b><small>i filament</small></div></div>
+    <div class="k3est"><div><span>${ico("clock")}</span><b>${k3Time(P.secs)}</b><small>utskriftstid</small></div><div><span>${ico("cube")}</span><b>${String(g).replace(".",",")} g</b><small>${esc(P.mat.m)}${P.sup?", med stöd":""}</small></div><div><span>${ico("bolt")}</span><b>${money(P.secs/3600*PRN.w/1000*EL3)}</b><small>el · ${String(EL3).replace(".",",")} kr/kWh</small></div><div class="tot"><span>${ico("wallet")}</span><b>${money(kr+P.secs/3600*PRN.w/1000*EL3)}</b><small>totalt · filament ${money(kr)}</small></div></div>
     <p class="k3note">Ungefärligt. Creality Print visar exakt tid och vikt när du slicar.</p>
     <dl class="k3dl">${row("Material",`${esc(P.mat.m)} · munstycke ${P.mat.noz}, bädd ${P.mat.bed}`)}${row("Profil i Creality Print",`<b>${P.prof}</b> (${P.lay} lager)`)}${row("Väggar",`${P.W} st`)}${row("Fyllnad",`${P.F} % · ${esc(P.pat)}`)}
       ${row("Stöd",P.sup?"<b>Ja</b>, träd från byggplattan":"Nej")}${row("Brim",P.brim?"<b>Ja</b>, 5 mm":"Nej")}${P.ligg?row("Så ska den ligga",esc(P.ligg)):""}</dl>
@@ -2785,7 +2787,7 @@ tool("filament",{group:"3d",kind:"lib",icon:"spool",title:"Filamentlagret",sub:"
       `<div class="pbar${pct<15?" low":""}"><i style="width:${pct}%"></i></div><div class="addrow" style="flex-wrap:wrap"><input id="spu-${s.id}" inputmode="decimal" placeholder="gram" aria-label="Gram" style="max-width:100px"><button class="btn sm" data-sp="use" data-id="${s.id}">Dra av</button><button class="btn sm" data-sp="set" data-id="${s.id}">Så mycket kvar</button><button class="btn sm" data-sp="label" data-id="${s.id}">Etikett</button><button class="x" data-sp="del" data-id="${s.id}" aria-label="Ta bort">×</button></div></div>`}).join("")||note("Inga rullar ännu."))}});
 tool("kostnad",{group:"3d",kind:"calc",icon:"coin",title:"Vad kostar utskriften?",sub:"Filament och el, och dra av från rullen",
   form:()=>sec("",fld("Rulle",sel("sp",[["","Eget pris"]].concat(SP.map(s=>[s.id,spName(s)])),""))+row(fld("Filament (gram)",inp("g","35",'inputmode="decimal"')),fld("Pris (kr/kg)",inp("kg",String(P3.price),'inputmode="decimal"')))+
-    row(fld("Tid (timmar)",inp("h","2,5",'inputmode="decimal"')),fld("Skrivarens effekt (watt)",inp("wt",String(PRN.w),'inputmode="decimal"')),fld("Elpris (kr/kWh)",inp("el","1,50",'inputmode="decimal"')))+
+    row(fld("Tid (timmar)",inp("h","2,5",'inputmode="decimal"')),fld("Skrivarens effekt (watt)",inp("wt",String(PRN.w),'inputmode="decimal"')),fld("Elpris (kr/kWh)",inp("el",String(EL3).replace(".",","),'inputmode="decimal"')))+
     note(`Gram och tid står i Creality Print när du har förberett utskriften. ${PRN.name} drar runt 100–150 W i snitt med PLA och PETG, lite mer med ABS och ASA eftersom bädden är varmare.`)+acts(act("draw","Dra av grammen från rullen"))+`<p class="note" id="ko-msg"></p>`),
   actions:{draw(){const s=SP.find(x=>x.id===v("sp")),m=$("#ko-msg");if(!s){m.textContent="Välj en rulle först.";return}const g=num(v("g"));s.left=Math.max(0,num(s.left)-g);saveSP();
     m.textContent=`Drog av ${qtyF(g)} g. ${Math.round(s.left)} g kvar på rullen.`;const o=form.querySelector(`[data-k="sp"] option[value="${s.id}"]`);if(o)o.textContent=spName(s)}},
