@@ -599,6 +599,7 @@ body.locked>*:not(#gate):not(#snack):not(script){display:none!important}
 .elbox.big .elbars{height:130px}
 /* väggvy */
 body.walling .top{display:none}
+body.walling::before{display:none}
 body.walling main{padding-block:20px}
 .wall{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .w-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;position:relative}
@@ -732,6 +733,17 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .prn-t{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}.prn-t span{display:flex;align-items:center;gap:5px}.prn-t .ico{width:16px;height:16px}.prn-t b{color:var(--fg)}
 .prn-cam{flex:0 1 280px;min-width:200px;aspect-ratio:16/10;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;background:var(--surface-2);cursor:pointer;object-fit:cover}.prn-cam img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:600px){.prn-cam{flex:1 1 100%}}.prn-cam span{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.5);color:#fff;font:600 .75rem var(--f-ui);padding:3px 9px;border-radius:999px}.prn-cam .ico{width:14px;height:14px}
+.camlive-in.wide{width:min(100%,1500px);max-height:100%;overflow:auto}.camg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.camg.one{grid-template-columns:1fr}
+.camg-t{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;cursor:pointer}.camlive .camg-t video,.camlive .camg-t img{position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;object-fit:cover;border-radius:0}.camlive:has(.camg),.camlive:has(.camg-pick){background:rgba(5,8,18,.95)}
+@media (max-width:699px){.camg:not(.one){grid-template-columns:1fr 1fr}.camg-t span{font-size:.7rem;left:5px;bottom:5px;padding:3px 7px}}@media (min-width:700px){.camg.two{grid-template-columns:1fr 1fr}.camlive-in.wide{width:min(100%,calc((100dvh - 120px)*16/9))}}
+.camg-t span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font:600 .8rem var(--f-ui);padding:4px 10px;border-radius:999px;z-index:1}.camg-t em{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:.7;font-style:normal;font-size:.85rem}
+.camlive-h .btn[data-camback]{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.camg-chips{display:flex;gap:8px;flex-wrap:wrap}.camg-chips button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 16px;font:600 .9rem var(--f-ui);cursor:pointer}.camg-chips button[aria-pressed=true]{background:#fff;color:#14213d;border-color:#fff}.camg-chips .add{border-style:dashed;opacity:.85}
+.camg-none{color:#fff;opacity:.7;grid-column:1/-1;text-align:center;padding:40px 0}
+.camg-pick{display:flex;flex-direction:column;gap:12px;color:#fff}.camg-pick p{margin:0;opacity:.8}.camg-pick .fld span{color:#fff;opacity:.8}.camg-pick input#cg-name{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.camg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.camg-c{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08);border:2px solid transparent;cursor:pointer}
+.camg-c.on{border-color:#fff}.camlive .camg-c img{min-height:0;max-height:none;border-radius:0;object-fit:cover}.camg-c img,.camg-c i{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}.camg-c span{padding:8px 10px;font:600 .85rem var(--f-ui)}.camg-c input{position:absolute;top:8px;right:8px;width:22px;height:22px;accent-color:#fff}
+.camg-pick .btn:not(.pri){background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
 .sc-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sc-icons button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer}.sc-icons button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sc-list{display:flex;flex-direction:column;gap:6px}.sc-it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}.sc-it .chk{flex:1 1 160px}.sc-seg{margin:0}.sc-seg button{padding:6px 14px}
 .sc-pct{display:flex;align-items:center;gap:8px;flex:1 1 180px}.sc-pct input{flex:1}.sc-pct span{font-size:.85rem;font-weight:700;min-width:3em;text-align:right}
@@ -746,6 +758,17 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .al-seg{margin-top:6px}.al-pin{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.al-pin input{flex:1 1 8em;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;letter-spacing:.3em}
 .linkb{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
 .sh-tile.alarm.on .sh-ic{background:#fde2e1;color:#b42318}.sh-cam[data-hcam]{cursor:zoom-in}
+.camlive-fb{display:flex;gap:8px;margin-left:auto}.camlive-fb:empty{display:none}.camlive-h .camlive-fb .btn{background:rgba(255,255,255,.15);color:#fff;border-color:transparent;min-width:0}
+.camlive.full{padding:0;background:#000}.camlive.full .camlive-in{width:100%;max-width:none;height:100dvh;max-height:none;position:relative;gap:0;overflow:hidden}
+.camlive.full .camlive-h{position:absolute;top:0;left:0;right:0;z-index:3;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 18px max(12px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(0,0,0,.6),transparent);opacity:.85}
+.camlive.full .camlive-h .btn[data-camx]{background:rgba(255,255,255,.9)}
+.camlive.full .camlive-in>small,.camlive.full .camg-chips{display:none}
+.camlive.full .camlive-v{height:100%;border-radius:0;min-height:0}.camlive.full .camlive-v video,.camlive.full .camlive-v img{width:100%;height:100%;max-height:none;object-fit:cover}
+.camlive.full .camg{height:100%;gap:2px;grid-auto-rows:minmax(0,1fr)}.camlive.full .camg-t{aspect-ratio:auto;border-radius:0;min-height:0}
+.camlive.full.fit .camlive-v video,.camlive.full.fit .camlive-v img,.camlive.full.fit .camg-t video,.camlive.full.fit .camg-t img{object-fit:contain}
+.camlive.full:fullscreen{background:#000}
+@media (max-aspect-ratio:3/4){.camlive.full .camg{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:599px){.camlive-h .lg{display:none}.camlive.full .camlive-h{gap:6px}.camlive.full .camlive-h b{display:none}.camlive-fb{gap:6px}}
 .camlive{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .camlive-in{width:min(100%,1100px);display:flex;flex-direction:column;gap:10px;color:#fff}.camlive-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.camlive-h b{font:700 1.2rem var(--f-display)}.camlive-h .btn{background:#fff;color:#14213d;border-color:#fff;min-width:5.5em}
 .camlive-v{position:relative;background:#000;border-radius:14px;min-height:220px;display:grid;place-items:center;overflow:hidden}.camlive video,.camlive img{width:100%;max-height:78vh;object-fit:contain;display:block}.camlive-m{color:#fff;opacity:.8;padding:24px;text-align:center;margin:0}.camlive small{opacity:.6}
@@ -1121,7 +1144,7 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!
 window.addEventListener("hashchange",route);
 const LEGACY={fritext:"t-text",kemtvatt:"t-text",test:"t-etiketter","t-kemtvatt":"t-text","t-test":"t-etiketter"};
 function route(){
-  document.body.classList.remove("walling");
+  document.body.classList.remove("walling");{const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content="#f5f7fb"}
   const m=decodeURIComponent(location.hash.slice(1));
   if(LEGACY[m]){location.replace("#"+LEGACY[m]);return}
   if(m.startsWith("k-")){location.replace("#t-"+m.slice(2));return}
@@ -3406,10 +3429,15 @@ actions:
       <div class="ft-r${late.some(q=>q.key==="sm|filter")?" due":""}"><span>Filtret bytt <b>${ago(f.filter)}</b></span><button class="btn sm" data-ftdo="filter">Bytte nyss</button></div>
       <p class="muted" style="margin:0;font-size:.85rem">Påminn om vatten var <input class="ft-n" type="number" min="1" max="30" data-ftn="fd" value="${f.fd}"> dag och om filtret var <input class="ft-n" type="number" min="7" max="120" data-ftn="ff" value="${f.ff}"> dag. Påminnelserna syns under Att göra på startsidan.</p></div></div></section>`}
   // --- kameror live ---
-  let camT=0,eufyOn="";
-  function camOpen(id){let o=$("#camlive");if(!o){o=document.createElement("div");o.id="camlive";o.className="camlive";o.setAttribute("role","dialog");document.body.appendChild(o);
-      o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-camx]"))camClose()})}
-    const x=haMap[id];if(!x)return;o.innerHTML=`<div class="camlive-in"><div class="camlive-h"><b>${esc(nm(x))}</b><button class="btn sm" data-camx>Stäng</button></div><div class="camlive-v"><video playsinline muted autoplay controls hidden></video><img alt="Bild från ${esc(nm(x))}" hidden><p class="camlive-m">Startar livebild …</p></div><small id="camlive-s"></small></div>`;o.hidden=false;
+  let camT=0,eufyOn="",camFull=false,camFit=false;
+  const fullBtns=()=>`<button class="btn sm" data-camfull>${camFull?"Avsluta<span class=\"lg\"> helskärm</span>":"Helskärm"}</button>${camFull?`<button class="btn sm" data-camfit>${camFit?"Fyll skärmen":"Hela bilden"}</button>`:""}`;
+  const fullApply=o=>{o.classList.toggle("full",camFull);o.classList.toggle("fit",camFull&&camFit);const h=o.querySelector(".camlive-fb");if(h)h.innerHTML=fullBtns()};
+  const nativeFs=on=>{try{const d=document,o=$("#camlive");if(on){if(!(d.fullscreenElement||d.webkitFullscreenElement)){const f=o.requestFullscreen||o.webkitRequestFullscreen;if(f){const r=f.call(o);if(r&&r.catch)r.catch(()=>{})}}}else if(d.fullscreenElement||d.webkitFullscreenElement){const x=d.exitFullscreen||d.webkitExitFullscreen;const r=x&&x.call(d);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+  ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{const o=$("#camlive");if(!(document.fullscreenElement||document.webkitFullscreenElement)&&camFull&&o&&!o.hidden){camFull=false;fullApply(o)}}));
+  const camShut=()=>{camPick=null;if(camFull){camFull=false;nativeFs(false)}const o=$("#camlive");if(o)o.classList.remove("full","fit");camClose()};
+  function camOpen(id){const g=$("#camlive .camg");fromGrid=!!(g&&!$("#camlive").hidden);if(g)gridStop();let o=$("#camlive");if(!o){o=document.createElement("div");o.id="camlive";o.className="camlive";o.setAttribute("role","dialog");document.body.appendChild(o);
+      o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-camx]"))camShut()})}
+    const x=haMap[id];if(!x)return;o.innerHTML=`<div class="camlive-in"><div class="camlive-h">${fromGrid?`<button class="btn sm" data-camback>‹ Alla<span class="lg"> kameror</span></button>`:""}<b>${esc(nm(x))}</b><span class="camlive-fb"></span><button class="btn sm" data-camx>Stäng</button></div><div class="camlive-v"><video playsinline muted autoplay controls hidden></video><img alt="Bild från ${esc(nm(x))}" hidden><p class="camlive-m">Startar livebild …</p></div><small id="camlive-s"></small></div>`;o.hidden=false;fullApply(o);
     const vid=o.querySelector("video"),img=o.querySelector("img"),msg=o.querySelector(".camlive-m"),info=o.querySelector("#camlive-s"),pic=()=>(haMap[id]&&haMap[id].attributes.entity_picture)||"";clearTimeout(camT);
     const done=t=>{msg.hidden=true;info.textContent=t};
     const poll=(first)=>{if(o.hidden)return;const p=pic();if(!p){msg.textContent="Kameran skickar ingen bild just nu. Är den påslagen och har den ström?";return}
@@ -3428,8 +3456,46 @@ actions:
       if((f&2)||(e&&e.state==="streaming")){msg.textContent="Startar livebild …";tryHls().catch(er=>{msg.textContent="Kameran strömmar men Home Assistant kan inte spela upp den."+(er&&er.message?" Felet från Home Assistant: "+er.message:" Ingen video kom fram inom 12 sekunder.");poll(false)});return}
       if(++n>25){msg.textContent="Kameran startade ingen livebild. Visar senaste bilden i stället.";poll(false);return}camT=setTimeout(wait,1000)};
     camT=setTimeout(wait,1500)}
-  function camClose(){clearTimeout(camT);if(eufyOn){call("camera","turn_off",eufyOn);eufyOn=""}const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")camClose()});
+  // --- alla kameror samtidigt ---
+  let gridT=[],fromGrid=false;
+  const gridStop=()=>{gridT.forEach(clearTimeout);gridT=[];const o=$("#camlive");if(o)o.querySelectorAll(".camg video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()})};
+  // kameragrupper: Alla, egna grupper (t.ex. Ute och Barnen) och Välj själv
+  let camSel=null,camPick=null;
+  const camAll=()=>Object.keys(haMap).filter(id=>id.startsWith("camera.")&&!hidden.has(id)&&haMap[id].state!=="unavailable"&&!robotDevSet().has((entReg[id]||{}).device_id)).sort((a,b)=>nm(haMap[a]).localeCompare(nm(haMap[b]),"sv"));
+  function camGroups(){const g=store.get("cam-groups",null);if(g)return g;const A=camAll(),an=id=>((areas[areaOf(id)]||"")+" "+nm(haMap[id])).toLowerCase();
+    const ute=A.filter(id=>/ute|uppfart|garage|fram|bak|altan|entré|dörr|ringklocka|doorbell/.test(an(id))||(entReg[id]||{}).platform==="eufy_security"),barn=A.filter(id=>/milla|walter|barn|baby|övervak/.test(an(id)));
+    return [ute.length?{id:"ute",name:"Ute",ids:ute}:null,barn.length?{id:"barn",name:"Barnen",ids:barn}:null].filter(Boolean)}
+  const saveGroups=g=>store.set("cam-groups",g);
+  function camGrid(sel){const A=camAll();if(!A.length)return;camClose();let o=$("#camlive");if(!o){camOpen(A[0]);camClose();o=$("#camlive")}
+    const G=camGroups();camSel=sel||camSel||store.get("cam-last","all");if(camSel!=="all"&&!G.find(g=>g.id===camSel))camSel="all";store.set("cam-last",camSel);
+    const grp=G.find(g=>g.id===camSel),ids=camSel==="all"?A:grp.ids.filter(id=>A.includes(id));
+    const chips=`<div class="camg-chips" role="group" aria-label="Kameragrupper"><button data-cgsel="all" aria-pressed="${camSel==="all"}">Alla</button>${G.map(g=>`<button data-cgsel="${g.id}" aria-pressed="${camSel===g.id}">${esc(g.name)}</button>`).join("")}<button data-cgpick="new" class="add">+ Ny grupp</button>${grp?`<button data-cgpick="${grp.id}" class="add">Ändra ${esc(grp.name)}</button>`:""}</div>`;
+    if(camPick){const P=camPick,g=G.find(x=>x.id===P.id);
+      o.classList.remove("full","fit");o.innerHTML=`<div class="camlive-in wide"><div class="camlive-h"><b>${P.id==="new"?"Ny kameragrupp":"Ändra "+esc(g?g.name:"")}</b><button class="btn sm" data-camx>Stäng</button></div>
+        <div class="camg-pick"><label class="fld"><span>Namn</span><input id="cg-name" value="${esc(P.name)}" placeholder="Till exempel Ute, Barnen eller Natt" autocomplete="off"></label>
+        <p>Kryssa i kamerorna som ska vara med:</p><div class="camg-list">${A.map(id=>{const x=haMap[id],pic=x.attributes.entity_picture;return `<label class="camg-c${P.ids.includes(id)?" on":""}"><input type="checkbox" data-cgid="${id}"${P.ids.includes(id)?" checked":""}>${pic?`<img alt="" src="${esc(base()+pic)}">`:"<i></i>"}<span>${esc(nm(x))}</span></label>`}).join("")}</div>
+        <div class="acts"><button class="btn pri" data-cgsave>Spara</button><button class="btn" data-cgcancel>Avbryt</button>${P.id!=="new"?`<button class="btn" data-cgdel>Ta bort gruppen</button>`:""}</div></div></div>`;o.hidden=false;return}
+    o.innerHTML=`<div class="camlive-in wide"><div class="camlive-h"><b>Kameror${grp?" · "+esc(grp.name):""}</b><span class="camlive-fb"></span><button class="btn sm" data-camx>Stäng</button></div>${chips}<div class="camg${ids.length===1?" one":ids.length===2||ids.length===4?" two":""}">${ids.map(id=>{const eu=(entReg[id]||{}).platform==="eufy_security";return `<div class="camg-t" data-cg="${id}" data-hcam="${id}" role="button" tabindex="0" aria-label="Visa ${esc(nm(haMap[id]))} ensam"><video playsinline muted autoplay hidden></video><img alt="" hidden><em>${eu?"Hämtar senaste bilden …":"Startar …"}</em><span>${esc(nm(haMap[id]))}${eu?" · tryck för live":""}</span></div>`}).join("")||`<p class="camg-none">Inga kameror i gruppen. Tryck Ändra för att lägga till.</p>`}</div><small>Tryck på en kamera för att se den ensam</small></div>`;o.hidden=false;fullApply(o);
+    ids.forEach(id=>{const t=o.querySelector(`[data-cg="${CSS.escape(id)}"]`),vid=t.querySelector("video"),img=t.querySelector("img"),em=t.querySelector("em"),eu=(entReg[id]||{}).platform==="eufy_security",pic=()=>(haMap[id]&&haMap[id].attributes.entity_picture)||"";
+      const poll=()=>{if(o.hidden||!t.isConnected)return;const p=pic();if(!p){em.textContent="Ingen bild just nu";return}const n=new Image();
+        n.onload=()=>{if(!t.isConnected)return;img.src=n.src;img.hidden=false;em.hidden=true;gridT.push(setTimeout(poll,eu?30000:3000))};n.onerror=()=>{em.hidden=false;em.textContent="Kameran svarar inte";gridT.push(setTimeout(poll,10000))};n.src=base()+p+(p.includes("?")?"&":"?")+"t="+Date.now()};
+      if(eu||!vid.canPlayType("application/vnd.apple.mpegurl")){poll();return}
+      Promise.race([send({type:"camera/stream",entity_id:id,format:"hls"}),new Promise((_,no)=>setTimeout(()=>no(0),8000))]).then(r=>{if(!t.isConnected||!r||!r.url)throw 0;vid.src=base()+r.url;vid.hidden=false;vid.onplaying=()=>{em.hidden=true;img.hidden=true};vid.onerror=()=>{vid.hidden=true;poll()};vid.play().catch(()=>{});
+        gridT.push(setTimeout(()=>{if(t.isConnected&&vid.readyState<2){vid.hidden=true;vid.removeAttribute("src");vid.load();poll()}},12000))}).catch(poll)})}
+  document.addEventListener("click",e=>{if(e.target.closest("[data-camgrid]")){camPick=null;camGrid();return}if(e.target.closest("[data-camback]")){fromGrid=false;camGrid();return}
+    const b=e.target.closest("#camlive button");if(!b)return;const d=b.dataset;
+    if(d.camfull!=null){camFull=!camFull;if(!camFull)camFit=false;nativeFs(camFull);fullApply($("#camlive"));return}
+    if(d.camfit!=null){camFit=!camFit;fullApply($("#camlive"));return}
+    if(d.cgsel){camPick=null;gridStop();camGrid(d.cgsel);return}
+    if(d.cgpick){gridStop();const g=camGroups().find(x=>x.id===d.cgpick);camPick=g?{id:g.id,name:g.name,ids:g.ids.slice()}:{id:"new",name:"",ids:[]};camGrid();return}
+    if(d.cgcancel!=null){camPick=null;camGrid();return}
+    if(d.cgsave!=null){const n=($("#cg-name").value||"").trim();if(!n){$("#cg-name").focus();snackMsg("Ge gruppen ett namn");return}if(!camPick.ids.length){snackMsg("Kryssa i minst en kamera");return}
+      const G=camGroups().slice(),id=camPick.id==="new"?"g"+Date.now().toString(36):camPick.id,x={id,name:n,ids:camPick.ids},ix=G.findIndex(g=>g.id===id);if(ix>=0)G[ix]=x;else G.push(x);saveGroups(G);camPick=null;camGrid(id);return}
+    if(d.cgdel!=null){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}saveGroups(camGroups().filter(g=>g.id!==camPick.id));camPick=null;camGrid("all")}});
+  document.addEventListener("change",e=>{const t=e.target;if(!camPick||!t.dataset||!t.dataset.cgid)return;const id=t.dataset.cgid;camPick.ids=t.checked?[...new Set(camPick.ids.concat(id))]:camPick.ids.filter(x=>x!==id);t.closest(".camg-c").classList.toggle("on",t.checked)});
+  document.addEventListener("input",e=>{if(camPick&&e.target.id==="cg-name")camPick.name=e.target.value});
+  function camClose(){clearTimeout(camT);gridStop();if(eufyOn){call("camera","turn_off",eufyOn);eufyOn=""}const o=$("#camlive");if(o){o.hidden=true;const v=o.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}o.innerHTML=""}}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#camlive")&&!$("#camlive").hidden)camShut()});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-pstop]");if(b){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Stoppa"}},4000);return}call("button","press",b.dataset.pstop);snackMsg("Utskriften stoppas");return}
     const hx=e.target.closest("#prn-live [data-hx]");if(hx){const[dm,sv,id]=hx.dataset.hx.split(":");call(dm,sv,id)}});
   // --- larmet ---
@@ -3712,7 +3778,7 @@ actions:
       `<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Rum</h2>${edit?"":`<button class="btn sm" id="ha-edit">${ico("pen")}Ändra</button>`}</div><div class="rm-grid">${R.map(roomCard).join("")}</div></section>`+
       (rob.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Robotar</h2></div><div class="sh-grid">${rob.map(robotCard).join("")}</div></section>`:"")+
       (air.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Luften hemma</h2></div><div class="sh-grid">${air.map(airCard).join("")}</div></section>`:"")+
-      (sec.length||cams.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Säkerhet</h2></div><div class="sh-grid">${sec.map(haTile).join("")}</div>${cams.length?`<div class="cam-th">${cams.map(x=>{const a=x.attributes||{};return `<button class="cam-t" data-hcam="${x.entity_id}" aria-label="Visa ${esc(nm(x))} live">${a.entity_picture?`<img alt="" loading="lazy" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/30000))}">`:""}<span>${ico("cam")}${esc(nm(x))}</span></button>`}).join("")}</div>`:""}</section>`:"")+
+      (sec.length||cams.length?`<section class="sh-sec"><div class="hmbar"><h2 class="hm-h">Säkerhet</h2>${cams.length>1?`<button class="btn sm" data-camgrid>${ico("cam")}Alla kameror live</button>`:""}</div><div class="sh-grid">${sec.map(haTile).join("")}</div>${cams.length?`<div class="cam-th">${cams.map(x=>{const a=x.attributes||{};return `<button class="cam-t" data-hcam="${x.entity_id}" aria-label="Visa ${esc(nm(x))} live">${a.entity_picture?`<img alt="" loading="lazy" src="${esc(base()+a.entity_picture+(a.entity_picture.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/30000))}">`:""}<span>${ico("cam")}${esc(nm(x))}</span></button>`}).join("")}</div>`:""}</section>`:"")+
       mvHTML()+fHTML()}
   function roomHTML(k,bar){const R=rooms().find(r=>(r.id||"_")===k);if(!R){room=null;return overviewHTML()}
     const L=roomLights(R),lo=L.filter(id=>haMap[id].state==="on").length,c=roomClim(R.id),vis=R.ents.filter(x=>edit||!hidden.has(x.entity_id)).sort((p,q)=>(isLightE(q)-isLightE(p))||ORDER(p.entity_id.split(".")[0])-ORDER(q.entity_id.split(".")[0])||nm(p).localeCompare(nm(q),"sv"));
@@ -4116,6 +4182,8 @@ const Dash=(function(){
       (L.cams?`<button class="d-tile" data-go="smart"><span class="d-lbl">Kameror</span>${circ(false,"cam",'tabindex="-1" aria-hidden="true"')}<span class="d-cap">${L.cams} st · visa</span></button>`:"")+
       (L.vac?`<div class="d-tile"><span class="d-lbl">${esc(L.vac.attributes.friendly_name||"Dammsugare")}</span>${circ(run,"robot",`data-dhx="vacuum:${run?"return_to_base":"start"}:${L.vac.entity_id}" aria-label="Starta eller skicka hem dammsugaren"`)}<span class="d-cap${run?" on":""}">${run?"Städar":L.vac.state==="docked"?"Dockad":esc(L.vac.state)}</span></div>`:"")}
   /* ---- väggvyn för iPaden i hallen ---- */
+  const WLC={dawn:"#f3a37c",day:"#3f8fdb",dusk:"#2b2a63",night:"#060b1c"};
+  const wlTheme=ph=>{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=WLC[ph]||"#f5f7fb"};
   const phase=h=>h>=22||h<5?"night":h<9?"dawn":h<15?"day":"dusk";
   const greet=h=>h>=5&&h<10?"God morgon":h>=10&&h<12?"God förmiddag":h>=12&&h<18?"God eftermiddag":h>=18&&h<22?"God kväll":"God natt";
   function wxArt(c,night){
@@ -4164,10 +4232,10 @@ const Dash=(function(){
         (al?chip("shield","Larmet",ALS[al.state]||esc(al.state),`data-walarm aria-expanded="${alOpen}"`,alOn,"al"+(al.state==="triggered"?" alarm":"")):"")+
         B.cars.map(c=>chip("car",c.name.replace(/s? ?värmare$/i,"").trim()||c.name,c.sw.state==="on"?"Värmer nu":c.next?(c.next.f?`På ${hm2(c.next.start)} ${c.next.day}`:"Behövs inte"):"Av",`data-dhx="${c.sw.entity_id.split(".")[0]}:toggle:${c.sw.entity_id}" aria-pressed="${c.sw.state==="on"}" aria-label="Motorvärmare ${esc(c.name)}"`,c.sw.state==="on")).join("")+
         B.ute.map(u=>chip("bulb",u.name,u.sw.state==="on"?"Tänd":"Släckt",`data-dhx="${u.sw.entity_id.split(".")[0]}:toggle:${u.sw.entity_id}" aria-pressed="${u.sw.state==="on"}"`,u.sw.state==="on")).join("")+
-        B.cams.slice(0,3).map(c=>chip("cam",c.name.replace(/s? ?övervakare$/i,"").trim()||c.name,"Visa live",`data-hcam="${c.id}"`,false)).join("")+
+        (B.cams.length>1?chip("cam","Kameror",`Alla ${B.cams.length} live`,`data-camgrid="1"`,false):B.cams.map(c=>chip("cam",c.name.replace(/s? ?övervakare$/i,"").trim()||c.name,"Visa live",`data-hcam="${c.id}"`,false)).join(""))+
         `</div>${al&&alOpen?`<div class="wl-card wl-alc">${Smart.alarmCtl(al,true)}</div>`:""}</div>`}
     const panel=(t,body)=>`<div class="wl-card wl-panel"><span class="wl-lbl">${t}</span>${body}</div>`;
-    return `<div class="wl ${ph}">
+    wlTheme(ph);return `<div class="wl ${ph}">
       <div class="wl-hero">
         <div class="wl-top"><span class="wl-greet">${greet(h)}</span><button class="wl-pill wl-exit" data-go="">Stäng</button></div>
         <span class="wl-time" data-dclock>${pad(h)}:${pad(d.getMinutes())}</span>
