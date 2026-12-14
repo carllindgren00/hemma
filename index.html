@@ -835,7 +835,17 @@ button.wl-card{cursor:pointer}button.wl-card:active{transform:scale(.98)}
 .wl-demo{grid-column:1/-1;text-align:center;font-size:.75rem;opacity:.6;margin:0}
 @media (max-aspect-ratio:1/1),(max-width:760px){.wl{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "side" "strip";grid-template-rows:auto auto auto}.wl-time{font-size:clamp(5.5rem,24vw,10rem)}}
 @media (max-width:760px){.wl-strip{grid-template-columns:minmax(0,1fr)}}
-@media (max-aspect-ratio:1/1) and (min-width:761px){.wl-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-aspect-ratio:1/1) and (min-width:761px){.wl-strip{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}}
+.wl.noside{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "strip"}
+.wa{display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;align-items:stretch;min-width:0}.wl-hero .wa{margin-top:clamp(10px,2.5vh,22px)}.wl-side.wa{flex-direction:row}.wl-strip.wa{display:flex;align-self:end}
+.wb{min-width:0;display:flex;flex-direction:column}.wb>*{flex:1 1 auto;min-width:0;margin:0}.wb>.wl-home{max-width:none}.wb-l{flex:1 1 100%}.wb-m{flex:1 1 calc(50% - 7px)}.wb-s{flex:1 1 calc(33.333% - 10px)}
+@media (max-width:760px){.wb-l,.wb-m{flex-basis:100%}.wb-s{flex-basis:calc(50% - 7px)}}
+.wlset{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:12px;align-items:start}.wlset-a{display:flex;flex-direction:column;gap:8px;min-width:0}.wlset-a .eyebrow{margin:0 0 2px}.wlset-e{margin:0;font-size:.9rem}
+.wlset-r{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:8px 10px;display:flex;flex-direction:column;gap:8px}.wlset-r.off{background:transparent;opacity:.65}
+.wlset-top{display:flex;align-items:center;gap:8px}.wlset-n{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;font-weight:600}.wlset-n input,.wlset-sub input{width:20px;height:20px;accent-color:var(--accent);margin:0;flex:none}
+.wlset-mv{display:flex;gap:4px}.wlset-mv .btn{min-width:36px;padding-inline:0;justify-content:center}.wlset-mv .btn:disabled{opacity:.3}
+.wlset-ctl{display:flex;gap:8px;flex-wrap:wrap}.wlset-ctl .seg{flex:1 1 180px;padding:3px}.wlset-ctl .seg button{padding:6px 4px;font-size:.82rem}.wlset-ctl select{flex:1 1 110px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;font-size:.88rem;padding:6px 8px}
+.wlset-sub{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}.wlset-sub label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .dash.wall{min-height:calc(100vh - 40px)}
 .dash.wall .d-clock{min-height:180px}.dash.wall .d-tile{min-height:132px;gap:8px}.dash.wall .d-panel{min-height:120px}.dash.wall .d-time{font-size:clamp(4rem,10vw,7.5rem)}
 @media (max-width:760px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.d-tile{min-height:150px}.d-clock .d-exit{position:static;order:3;margin-top:4px}}
@@ -3237,6 +3247,22 @@ const Budget=(function(){
 
 
 /* ---------- smarta hemmet ---------- */
+/* vad som visas i vilovyn, ställs in under Inställningar */
+const WLN={vader:"Väder",knappar:"Snabbknappar",dorr:"Ytterdörren",lamna:"Lämnar hemmet",scener:"Scener",lampor:"Lampor",inne:"Temperatur inne",elpris:"Elpris",dagis:"Kläder till dagis",lunch:"Lunch på förskolan",snart:"Snart",gora:"Att göra",handla:"Att handla"};
+const WLK=[["larm","Larmet"],["bilar","Motorvärmare"],["ute","Utebelysning"],["kameror","Kameror"]];
+const WLA=[["left","Vänster, under klockan"],["right","Höger sida"],["bottom","Nederst"]];
+const WLD=()=>({a:{left:["vader","knappar"],right:["dorr","lamna","scener","lampor","inne","elpris","dagis","lunch"],bottom:["snart","gora","handla"]},sz:{lampor:"s",inne:"s",elpris:"s",dagis:"m",lunch:"m",snart:"s",gora:"s",handla:"s"},hide:{}});
+function wlLay(){const d=WLD(),c=store.get("wl-lay",null);if(!c||!c.a)return d;const o={a:{left:[],right:[],bottom:[]},sz:Object.assign({},d.sz,c.sz||{}),hide:Object.assign({},c.hide||{})},seen=new Set();
+  WLA.forEach(([k])=>(c.a[k]||[]).forEach(x=>{if(WLN[x]&&!seen.has(x)){seen.add(x);o.a[k].push(x)}}));
+  Object.keys(WLN).forEach(x=>{if(!seen.has(x))o.a[WLA.map(y=>y[0]).find(k=>d.a[k].includes(x))].push(x)});return o}
+function wlSetHTML(){const L=wlLay(),SZ=[["s","Liten"],["m","Mellan"],["l","Stor"]];
+  return `<div class="wlset">${WLA.map(([ak,an])=>`<div class="wlset-a"><h3 class="eyebrow">${an}</h3>${L.a[ak].map((x,i,arr)=>{const on=!L.hide[x],sz=L.sz[x]||"l";
+    return `<div class="wlset-r${on?"":" off"}"><div class="wlset-top"><label class="wlset-n"><input type="checkbox" data-wlshow="${x}"${on?" checked":""}><span>${WLN[x]}</span></label>
+      <span class="wlset-mv"><button class="btn sm" data-wlmv="${x}:-1" aria-label="Flytta ${WLN[x]} upp"${i?"":" disabled"}>↑</button><button class="btn sm" data-wlmv="${x}:1" aria-label="Flytta ${WLN[x]} ner"${i<arr.length-1?"":" disabled"}>↓</button></span></div>
+      ${on?`<div class="wlset-ctl"><div class="seg" role="group" aria-label="Storlek på ${WLN[x]}">${SZ.map(([k,n])=>`<button data-wlsz="${x}:${k}" aria-pressed="${sz===k}">${n}</button>`).join("")}</div>
+      <select data-wlarea="${x}" aria-label="Var ${WLN[x]} ska ligga">${WLA.map(([k,n])=>`<option value="${k}"${k===ak?" selected":""}>${n.split(",")[0]}</option>`).join("")}</select></div>`:""}
+      ${x==="knappar"&&on?`<div class="wlset-sub">${WLK.map(([k,n])=>`<label><input type="checkbox" data-wlshow="${k}"${L.hide[k]?"":" checked"}>${n}</label>`).join("")}</div>`:""}</div>`}).join("")||`<p class="muted wlset-e">Inget här</p>`}</div>`).join("")}</div>
+  <div class="acts"><button class="btn sm" data-go="vagg">${ico("tablet")}Visa vilovyn</button><button class="btn sm" data-wlreset>Återställ</button></div>`}
 const Smart=(function(){
   // Elpris: spotpris SE4 från elprisetjustnu.se (öppet API, ingen inloggning)
   const EP={key:"",data:null,err:"",busy:false};
@@ -3315,7 +3341,7 @@ const Smart=(function(){
   function call(domain,service,entity,data){return send({type:"call_service",domain,service,service_data:data||{},target:{entity_id:entity}}).catch(e=>snackMsg("Det gick inte: "+e.message))}
   const DOMS=["scene","script","light","switch","fan","cover","climate","water_heater","lock","vacuum","lawn_mower","camera","alarm_control_panel"];
   const ORDER=d=>DOMS.indexOf(d);
-  const ents=()=>Object.values(haMap).filter(x=>{const dm=x.entity_id.split(".")[0];if(!DOMS.includes(dm))return false;const r=entReg[x.entity_id];return !(r&&(r.entity_category||r.hidden_by||r.disabled_by))});
+  const ents=()=>Object.values(haMap).filter(x=>{const dm=x.entity_id.split(".")[0];if(!DOMS.includes(dm))return false;const r=entReg[x.entity_id];if(dm==="camera"&&r&&r.platform==="ha_creality_ws")return false;return !(r&&(r.entity_category||r.hidden_by||r.disabled_by))});
   const areaOf=id=>{const r=entReg[id];return (r&&(r.area_id||devArea[r.device_id]))||""};
   const nm=x=>(x.attributes&&x.attributes.friendly_name)||x.entity_id;
   const f1=v=>String(Math.round(v*10)/10).replace(".",",");
@@ -3462,7 +3488,7 @@ actions:
   const gridStop=()=>{gridT.forEach(clearTimeout);gridT=[];const o=$("#camlive");if(o)o.querySelectorAll(".camg video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()})};
   // kameragrupper: Alla, egna grupper (t.ex. Ute och Barnen) och Välj själv
   let camSel=null,camPick=null;
-  const camAll=()=>Object.keys(haMap).filter(id=>id.startsWith("camera.")&&!hidden.has(id)&&haMap[id].state!=="unavailable"&&!robotDevSet().has((entReg[id]||{}).device_id)).sort((a,b)=>nm(haMap[a]).localeCompare(nm(haMap[b]),"sv"));
+  const camAll=()=>Object.keys(haMap).filter(id=>id.startsWith("camera.")&&(entReg[id]||{}).platform!=="ha_creality_ws"&&!hidden.has(id)&&haMap[id].state!=="unavailable"&&!robotDevSet().has((entReg[id]||{}).device_id)).sort((a,b)=>nm(haMap[a]).localeCompare(nm(haMap[b]),"sv"));
   function camGroups(){const g=store.get("cam-groups",null);if(g)return g;const A=camAll(),an=id=>((areas[areaOf(id)]||"")+" "+nm(haMap[id])).toLowerCase();
     const ute=A.filter(id=>/ute|uppfart|garage|fram|bak|altan|entré|dörr|ringklocka|doorbell/.test(an(id))||(entReg[id]||{}).platform==="eufy_security"),barn=A.filter(id=>/milla|walter|barn|baby|övervak/.test(an(id)));
     return [ute.length?{id:"ute",name:"Ute",ids:ute}:null,barn.length?{id:"barn",name:"Barnen",ids:barn}:null].filter(Boolean)}
@@ -3624,9 +3650,17 @@ actions:
   let pinSet=false;
   function paintSet(){const v=$("#v-set");v.innerHTML=`<div class="hubhead"><div><p class="eyebrow">Hemma</p><h1>Inställningar</h1><p>Allt som kopplas in och ställs in en gång, samlat på ett ställe.</p></div></div>
     <div class="st-grid">${setHAHTML()}${setNotHTML()}${setSchHTML()}${setAlHTML()}
+    ${card("tablet","Vilovyn på iPaden","Välj vad som ska synas, i vilken ordning och hur stort. Liten är en tredjedel av bredden, Mellan hälften och Stor hela. Delar som ligger i samma område hamnar bredvid varandra. Gäller alla era enheter.",wlSetHTML(),"st-wl")}
     ${card("spark","Elpris","Hur elpriset visas i Styr och på startsidan.",elSetHTML().replace('<details class="elset">','<details class="elset" open>'))}
     ${card("wallet","Synk mellan era enheter","Allt sparas krypterat i ert Supabase-konto.",`<div class="acts"><button class="btn sm" data-go="synk">Öppna synk</button></div>`)}</div>`}
   const SV=$("#v-set");
+  const wlSave=L=>{store.set("wl-lay",L);const c=$("#st-wl"),y=scrollY;paintSet();scrollTo(0,y)};
+  SV.addEventListener("change",e=>{const d=e.target.dataset||{};if(d.wlshow){const L=wlLay();if(e.target.checked)delete L.hide[d.wlshow];else L.hide[d.wlshow]=true;wlSave(L)}
+    else if(d.wlarea){const L=wlLay(),x=d.wlarea;WLA.forEach(([k])=>{L.a[k]=L.a[k].filter(y=>y!==x)});L.a[e.target.value].push(x);wlSave(L)}});
+  SV.addEventListener("click",e=>{const b=e.target.closest("[data-wlsz],[data-wlmv],[data-wlreset]");if(!b)return;const d=b.dataset,L=wlLay();
+    if(d.wlsz){const[x,k]=d.wlsz.split(":");L.sz[x]=k;wlSave(L)}
+    else if(d.wlmv){const[x,dir]=d.wlmv.split(":");const k=WLA.map(y=>y[0]).find(k=>L.a[k].includes(x)),A=L.a[k],i=A.indexOf(x),j=i+ +dir;if(j<0||j>=A.length)return;[A[i],A[j]]=[A[j],A[i]];wlSave(L)}
+    else if(d.wlreset!=null){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}store.set("wl-lay",null);paintSet();snackMsg("Vilovyn är återställd")}});
   SV.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
     if(b.id==="ha-save"){HA.url=$("#ha-url").value.trim();HA.token=$("#ha-token").value.trim();store.set("ha",HA);retry=0;haMap={};wsState="busy";paintSet();haConnect();snackMsg("Sparat, kopplar …")}
     else if(b.id==="ha-off"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Säker? Tryck igen";return}HA.url="";HA.token="";store.set("ha",HA);if(ws){const o=ws;ws=null;try{o.close()}catch(_){}}wsState="off";paintSet();if(typeof Dash!=="undefined")Dash.repaint()}
@@ -4225,7 +4259,7 @@ const Dash=(function(){
     const weather=!o?`<form class="wl-ort" data-ortform><input name="ort" placeholder="Skriv in er ort för väder" aria-label="Din ort" autocomplete="address-level2"><button class="wl-pill">Spara</button></form>`
       :!w?`<p class="wl-sub">Hämtar vädret för ${esc(o)} …</p>`
       :`<div class="wl-wx">${wxArt(w.code,ph==="night")}<div><b class="wl-temp">${Math.round(w.now)}°</b><span class="wl-sub">${esc(WX_TXT(w.code))} · ${Math.round(w.min)}° till ${Math.round(w.max)}°${w.rain?` · ${w.rain} % nederbörd`:""}</span><span class="wl-sub dim">${esc(w.place||o)}${w.set?` · solen går ner ${esc(w.set)}`:""}</span></div></div>`;
-    const B=Smart.homeBits();let homeCard="";
+    const LY=wlLay(),hid=k=>!!LY.hide[k],B0=Smart.homeBits(),B=B0&&{alarm:hid("larm")?null:B0.alarm,cars:hid("bilar")?[]:B0.cars,ute:hid("ute")?[]:B0.ute,cams:hid("kameror")?[]:B0.cams};let homeCard="";
     if(B&&(B.alarm||B.cars.length||B.ute.length||B.cams.length)){const ALS={disarmed:"Avlarmat",armed_away:"Larmat",armed_home:"Skalskydd",armed_night:"Natt",triggered:"Larmar!",pending:"Väntar",arming:"Larmar på"};
       const chip=(icon,name,sub,attr,on,cls)=>`<button class="wl-chip${on?" on":""}${cls?" "+cls:""}" ${attr}>${ico(icon)}<span><b>${esc(name)}</b><small>${sub}</small></span></button>`;
       const al=B.alarm,alOn=al&&al.state!=="disarmed";
@@ -4236,20 +4270,18 @@ const Dash=(function(){
         (B.cams.length>1?chip("cam","Kameror",`Alla ${B.cams.length} live`,`data-camgrid="1"`,false):B.cams.map(c=>chip("cam",c.name.replace(/s? ?övervakare$/i,"").trim()||c.name,"Visa live",`data-hcam="${c.id}"`,false)).join(""))+
         `</div>${al&&alOpen?`<div class="wl-card wl-alc">${Smart.alarmCtl(al,true)}</div>`:""}</div>`}
     const panel=(t,body)=>`<div class="wl-card wl-panel"><span class="wl-lbl">${t}</span>${body}</div>`;
-    wlTheme(ph);return `<div class="wl ${ph}">
+    const BL={vader:weather,knappar:homeCard,dorr:door,lamna:leaveBtn,scener:scenes,lampor:lights,inne,elpris:el,dagis:dagisRow?`<div class="wl-card wl-today">${dagisRow}</div>`:"",lunch:lunchRow?`<div class="wl-card wl-today">${lunchRow}</div>`:"",
+      snart:panel("Snart",cds.map(x=>`<div class="wl-cd"><b>${x.days}</b><span>${x.days===1?"dag":"dagar"} till ${esc(x.name.toLowerCase())}</span></div>`).join("")||`<p class="wl-sub dim">Inget inlagt</p>`),gora:panel("Att göra",td.map(x=>`<div class="wl-row"><span>${esc(x.what)} <small>${esc(x.sub)}</small></span><span class="d-rr"><span class="st ${x.state}">${esc(x.when)}</span><button class="delq" data-dtdrop="${x.key}" aria-label="Ta bort påminnelsen" title="Ta bort">${ico("trash")}</button></span></div>`).join("")||`<p class="wl-sub dim">Inget som brådskar</p>`),handla:panel("Att handla",(shop.length?`<p class="wl-shop">${shop.slice(0,8).map(esc).join(" · ")}${shop.length>8?` · +${shop.length-8}`:""}</p>`:`<p class="wl-sub dim">Listan är tom</p>`)+`<button class="wl-pill" data-go="t-inkop">Öppna listan</button>`)};
+    const area=k=>LY.a[k].filter(x=>!LY.hide[x]&&BL[x]).map(x=>`<div class="wb wb-${LY.sz[x]||"l"}">${BL[x]}</div>`).join(""),left=area("left"),side=area("right"),strip=area("bottom");
+    wlTheme(ph);return `<div class="wl ${ph}${side?"":" noside"}">
       <div class="wl-hero">
         <div class="wl-top"><span class="wl-greet">${greet(h)}</span><button class="wl-pill wl-exit" data-go="">Stäng</button></div>
         <span class="wl-time" data-dclock>${pad(h)}:${pad(d.getMinutes())}</span>
         <span class="wl-date">${esc(d.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"}))}</span>
-        ${weather}
-        ${homeCard}
+        ${left?`<div class="wa">${left}</div>`:""}
       </div>
-      <div class="wl-side">${door}${leaveBtn}${scenes}<div class="wl-minis">${lights}${inne}${el}</div>${dagisRow||lunchRow?`<div class="wl-card wl-today">${dagisRow}${lunchRow}</div>`:""}</div>
-      <div class="wl-strip">
-        ${panel("Snart",cds.map(x=>`<div class="wl-cd"><b>${x.days}</b><span>${x.days===1?"dag":"dagar"} till ${esc(x.name.toLowerCase())}</span></div>`).join("")||`<p class="wl-sub dim">Inget inlagt</p>`)}
-        ${panel("Att göra",td.map(x=>`<div class="wl-row"><span>${esc(x.what)} <small>${esc(x.sub)}</small></span><span class="d-rr"><span class="st ${x.state}">${esc(x.when)}</span><button class="delq" data-dtdrop="${x.key}" aria-label="Ta bort påminnelsen" title="Ta bort">${ico("trash")}</button></span></div>`).join("")||`<p class="wl-sub dim">Inget som brådskar</p>`)}
-        ${panel("Att handla",(shop.length?`<p class="wl-shop">${shop.slice(0,8).map(esc).join(" · ")}${shop.length>8?` · +${shop.length-8}`:""}</p>`:`<p class="wl-sub dim">Listan är tom</p>`)+`<button class="wl-pill" data-go="t-inkop">Öppna listan</button>`)}
-      </div>
+      ${side?`<div class="wl-side wa">${side}</div>`:""}
+      ${strip?`<div class="wl-strip wa">${strip}</div>`:""}
       ${s.live?"":`<p class="wl-demo">Visningsläge · styr på riktigt när Home Assistant är inkopplat</p>`}
     </div>`}
   function html(wall){const L=Smart.liveDash(),d=new Date(),S=Smart.dev(),s=Smart.summary(),o=ort(),w=o?wxFor(o):null,cds=countdowns().slice(0,wall?2:3),td=Smart.todos().concat(Garage.todos()).slice(0,4),
