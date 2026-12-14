@@ -766,7 +766,6 @@ button.d-tile{cursor:pointer}button.d-tile:hover{background:var(--surface-2)}
 .camlive.full .camlive-v{height:100%;border-radius:0;min-height:0}.camlive.full .camlive-v video,.camlive.full .camlive-v img{width:100%;height:100%;max-height:none;object-fit:cover}
 .camlive.full .camg{height:100%;gap:2px;grid-auto-rows:minmax(0,1fr)}.camlive.full .camg-t{aspect-ratio:auto;border-radius:0;min-height:0}
 .camlive.full.fit .camlive-v video,.camlive.full.fit .camlive-v img,.camlive.full.fit .camg-t video,.camlive.full.fit .camg-t img{object-fit:contain}
-.camlive.full:fullscreen{background:#000}
 @media (max-aspect-ratio:3/4){.camlive.full .camg{grid-template-columns:minmax(0,1fr)!important}}
 @media (max-width:599px){.camlive-h .lg{display:none}.camlive.full .camlive-h{gap:6px}.camlive.full .camlive-h b{display:none}.camlive-fb{gap:6px}}
 .camlive{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -3432,9 +3431,7 @@ actions:
   let camT=0,eufyOn="",camFull=false,camFit=false;
   const fullBtns=()=>`<button class="btn sm" data-camfull>${camFull?"Avsluta<span class=\"lg\"> helskärm</span>":"Helskärm"}</button>${camFull?`<button class="btn sm" data-camfit>${camFit?"Fyll skärmen":"Hela bilden"}</button>`:""}`;
   const fullApply=o=>{o.classList.toggle("full",camFull);o.classList.toggle("fit",camFull&&camFit);const h=o.querySelector(".camlive-fb");if(h)h.innerHTML=fullBtns()};
-  const nativeFs=on=>{try{const d=document,o=$("#camlive");if(on){if(!(d.fullscreenElement||d.webkitFullscreenElement)){const f=o.requestFullscreen||o.webkitRequestFullscreen;if(f){const r=f.call(o);if(r&&r.catch)r.catch(()=>{})}}}else if(d.fullscreenElement||d.webkitFullscreenElement){const x=d.exitFullscreen||d.webkitExitFullscreen;const r=x&&x.call(d);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
-  ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{const o=$("#camlive");if(!(document.fullscreenElement||document.webkitFullscreenElement)&&camFull&&o&&!o.hidden){camFull=false;fullApply(o)}}));
-  const camShut=()=>{camPick=null;if(camFull){camFull=false;nativeFs(false)}const o=$("#camlive");if(o)o.classList.remove("full","fit");camClose()};
+  const camShut=()=>{camPick=null;camFull=false;const o=$("#camlive");if(o)o.classList.remove("full","fit");camClose()};
   function camOpen(id){const g=$("#camlive .camg");fromGrid=!!(g&&!$("#camlive").hidden);if(g)gridStop();let o=$("#camlive");if(!o){o=document.createElement("div");o.id="camlive";o.className="camlive";o.setAttribute("role","dialog");document.body.appendChild(o);
       o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-camx]"))camShut()})}
     const x=haMap[id];if(!x)return;o.innerHTML=`<div class="camlive-in"><div class="camlive-h">${fromGrid?`<button class="btn sm" data-camback>‹ Alla<span class="lg"> kameror</span></button>`:""}<b>${esc(nm(x))}</b><span class="camlive-fb"></span><button class="btn sm" data-camx>Stäng</button></div><div class="camlive-v"><video playsinline muted autoplay controls hidden></video><img alt="Bild från ${esc(nm(x))}" hidden><p class="camlive-m">Startar livebild …</p></div><small id="camlive-s"></small></div>`;o.hidden=false;fullApply(o);
@@ -3484,7 +3481,7 @@ actions:
         gridT.push(setTimeout(()=>{if(t.isConnected&&vid.readyState<2){vid.hidden=true;vid.removeAttribute("src");vid.load();poll()}},12000))}).catch(poll)})}
   document.addEventListener("click",e=>{if(e.target.closest("[data-camgrid]")){camPick=null;camGrid();return}if(e.target.closest("[data-camback]")){fromGrid=false;camGrid();return}
     const b=e.target.closest("#camlive button");if(!b)return;const d=b.dataset;
-    if(d.camfull!=null){camFull=!camFull;if(!camFull)camFit=false;nativeFs(camFull);fullApply($("#camlive"));return}
+    if(d.camfull!=null){camFull=!camFull;if(!camFull)camFit=false;fullApply($("#camlive"));return}
     if(d.camfit!=null){camFit=!camFit;fullApply($("#camlive"));return}
     if(d.cgsel){camPick=null;gridStop();camGrid(d.cgsel);return}
     if(d.cgpick){gridStop();const g=camGroups().find(x=>x.id===d.cgpick);camPick=g?{id:g.id,name:g.name,ids:g.ids.slice()}:{id:"new",name:"",ids:[]};camGrid();return}
