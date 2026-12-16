@@ -1717,7 +1717,29 @@ function reliefCanvas(m,hex){
     for(let y=yt;y<=ye;y++){const yy=y;if(yy<0||yy>=H)continue;px[yy*W+X]=y<=yt+1?top:(y>ye-1?sideD:side)}}
   g.putImageData(im,0,0);cv.className="relief";return cv}
 // STL
-function stlBuf(T){const n=T.length/9,buf=new ArrayBuffer(84+n*50),dv=new DataView(buf);
+// Lagar T-skarvar så att STL-filen blir tät (inga trasiga kanter i slicern)
+function fixTri(t, eps=1e-5){
+const q=v=>Math.round(v/eps); const vid=new Map(), V=[];
+const id=(x,y,z)=>{const k=q(x)+','+q(y)+','+q(z);let i=vid.get(k);if(i===undefined){i=V.length;V.push([x,y,z]);vid.set(k,i)}return i};
+const T=[];for(let i=0;i<t.length;i+=9){const a=id(t[i],t[i+1],t[i+2]),b=id(t[i+3],t[i+4],t[i+5]),c=id(t[i+6],t[i+7],t[i+8]);if(a!==b&&b!==c&&a!==c)T.push([a,b,c])}
+// rutnät för hörn
+const cs=2, G=new Map(); const gk=(x,y,z)=>Math.floor(x/cs)+','+Math.floor(y/cs)+','+Math.floor(z/cs);
+V.forEach((p,i)=>{const k=gk(...p);(G.get(k)||G.set(k,[]).get(k)).push(i)});
+const onEdge=(a,b)=>{const A=V[a],B=V[b];const d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]];const L2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2];const res=[];
+  const mn=[0,1,2].map(k=>Math.floor(Math.min(A[k],B[k])/cs)),mx=[0,1,2].map(k=>Math.floor(Math.max(A[k],B[k])/cs));
+  for(let x=mn[0];x<=mx[0];x++)for(let y=mn[1];y<=mx[1];y++)for(let z=mn[2];z<=mx[2];z++){const c=G.get(x+','+y+','+z);if(!c)continue;
+    for(const i of c){if(i===a||i===b)continue;const P=V[i];const w=[P[0]-A[0],P[1]-A[1],P[2]-A[2]];const s=(w[0]*d[0]+w[1]*d[1]+w[2]*d[2])/L2;if(s<=1e-9||s>=1-1e-9)continue;
+      const e=[w[0]-s*d[0],w[1]-s*d[1],w[2]-s*d[2]];if(e[0]*e[0]+e[1]*e[1]+e[2]*e[2]<1e-10)res.push([s,i])}}
+  return res.sort((u,v)=>u[0]-v[0]).map(u=>u[1])};
+const out=[];
+for(const [a,b,c] of T){const ring=[a,...onEdge(a,b),b,...onEdge(b,c),c,...onEdge(c,a)];
+  if(ring.length===3){out.push(a,b,c);continue}
+  // solfjäder från triangelns tyngdpunkt: varje kantbit blir en egen triangel
+  const C=[0,1,2].map(k=>(V[a][k]+V[b][k]+V[c][k])/3);const ci=V.length;V.push(C);
+  for(let k=0;k<ring.length;k++)out.push(ring[k],ring[(k+1)%ring.length],ci);
+}
+const r=new Float32Array(out.length*3);out.forEach((i,k)=>{r[k*3]=V[i][0];r[k*3+1]=V[i][1];r[k*3+2]=V[i][2]});return r}
+function stlBuf(T){T=fixTri(T);const n=T.length/9,buf=new ArrayBuffer(84+n*50),dv=new DataView(buf);
   const head="Hemma 3D";for(let i=0;i<head.length;i++)dv.setUint8(i,head.charCodeAt(i));dv.setUint32(80,n,true);
   let o=84;for(let k=0;k<n;k++){o+=12;for(let j=0;j<9;j++){dv.setFloat32(o,T[k*9+j],true);o+=4}o+=2}return buf}
 function meshStep(m){const{nx,ny,c,h}=m,T=[],t=(...a)=>T.push(...a);
